@@ -55,7 +55,7 @@ References: [Eleventy on Cloudflare Pages](https://developers.cloudflare.com/pag
 - Landing page: `src/index.njk`; shared styles: `src/assets/site.css`.
 - Privacy and support: `src/privacy/index.md`, `src/support/index.md`. The approved table-first rewrite is mapped against the original disclosures in `docs/privacy-disclosures.md`. Original documents remain archived in `legacy/`; current and legacy fallback bodies stay identical. Both use the public support alias. The support page’s `../` privacy link works in the legacy fallback and renders as `/privacy/` on the new site.
 - Blog: add Markdown files in `src/blog/posts/` with `title`, `description`, and `date` front matter. The directory data supplies the layout, collection, and URL. The index, RSS summaries, and sitemap update on build. The welcome entry is explicitly a placeholder.
-- Changelog: `src/changelog.md`. It has no invented app version history.
+- Changelog: `src/changelog.md` is generated. Edit `CHANGELOG.md` in the NeuroNook app repository, then run its `Scripts/sync-changelog.sh <this-checkout>`. Do not edit this copy by hand.
 - Shared metadata: `src/_includes/base.njk` and `src/_data/site.json`.
 
 Keep all assets local. See `ASSETS.md` for screenshot provenance and Apple's badge source. `npm run check` checks output links, metadata, zero active content, and archived original integrity and current/legacy copy consistency. Lighthouse and responsive browser checks should also run when changing templates or CSS; their tools are not site dependencies.
