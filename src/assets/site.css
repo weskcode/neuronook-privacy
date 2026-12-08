@@ -80,6 +80,9 @@ img {
   text-decoration:none;
   letter-spacing:-.04em;
 }
+.wordmark picture {
+  display:contents;
+}
 .wordmark img {
   border-radius:8px;
 }
@@ -212,7 +215,12 @@ figcaption {
   gap:clamp(14px,3vw,32px);
   padding:16px 0;
 }
+.hero-screens picture {
+  display:block;
+  min-width:0;
+}
 .hero-screens img {
+  width:100%;
   min-width:0;
   height:auto;
   box-shadow:0 16px 32px #203e3214;
@@ -248,6 +256,8 @@ figcaption {
   gap:32px;
   align-items:center;
   padding-block:32px;
+  content-visibility:auto;
+  contain-intrinsic-size:auto 720px;
 }
 .story-image {
   margin:0;
@@ -255,6 +265,9 @@ figcaption {
   background:var(--paper);
   border-radius:24px;
   text-align:center;
+}
+.story-image picture,.game-card picture {
+  display:block;
 }
 .story-image img {
   width:240px;
@@ -275,6 +288,8 @@ figcaption {
 .journal-note {
   text-align:center;
   padding-block:48px 64px;
+  content-visibility:auto;
+  contain-intrinsic-size:auto 340px;
 }
 .journal-note > p:last-child {
   max-width:580px;
@@ -286,6 +301,8 @@ figcaption {
   background:var(--paper);
   text-align:center;
   max-width:none;
+  content-visibility:auto;
+  contain-intrinsic-size:auto 400px;
 }
 .closing p {
   margin-bottom:0;
@@ -528,41 +545,27 @@ figcaption {
     transform:scale(.97);
   }
   .hero-copy > * {
-    animation:rise 400ms var(--ease-out) backwards;
-  }
-  .hero-copy > :nth-child(2) {
-    animation-delay:60ms;
-  }
-  .hero-copy > :nth-child(3) {
-    animation-delay:120ms;
-  }
-  .hero-copy > :nth-child(4) {
-    animation-delay:180ms;
-  }
-  .hero-copy > :nth-child(5) {
-    animation-delay:240ms;
+    animation:rise 320ms var(--ease-out) backwards;
   }
   .center-shot {
-    animation:lift 480ms var(--ease-out) 120ms backwards;
+    animation:lift 380ms var(--ease-out) backwards;
   }
   .side-shot {
-    animation:settle 520ms var(--ease-out) 300ms backwards;
+    animation:settle 420ms var(--ease-out) 80ms backwards;
   }
   @keyframes rise {
     from {
-      opacity:0;
-      translate:0 8px;
+      translate:0 6px;
     }
   }
   @keyframes lift {
     from {
-      translate:0 12px;
+      translate:0 10px;
     }
   }
   @keyframes settle {
     from {
-      opacity:0;
-      translate:0 16px;
+      translate:0 12px;
       rotate:0deg;
     }
   }
@@ -572,16 +575,6 @@ figcaption {
   ::view-transition-old(root),::view-transition-new(root) {
     animation-duration:160ms;
     animation-timing-function:var(--ease-out);
-  }
-}
-@media(prefers-reduced-motion:reduce) {
-  .hero-copy > *,.side-shot {
-    animation:fade 200ms ease backwards;
-  }
-  @keyframes fade {
-    from {
-      opacity:0;
-    }
   }
 }
 @media screen and (prefers-color-scheme:dark) {
@@ -621,6 +614,8 @@ figcaption {
   margin:32px calc(50% - 50vw);
   padding-block:64px 48px;
   background:var(--hero-green);
+  content-visibility:auto;
+  contain-intrinsic-size:auto 760px;
 }
 .games-head {
   max-width:680px;

@@ -38,6 +38,6 @@ Mental health and wellness entries are deeply personal. NeuroNook stores your ch
 
 ## Try NeuroNook on iPhone & iPad
 
-<p><a class="store-link" href="{{ site.appStoreUrl }}"><img src="/assets/app-store-badge.svg" width="180" height="60" alt="Download NeuroNook on the App Store"></a></p>
+<p><a class="store-link" href="{{ site.appStoreUrl }}"><img src="{{ '/assets/app-store-badge.svg' | asset }}" width="180" height="60" alt="Download NeuroNook on the App Store" loading="lazy" decoding="async"></a></p>
 
 Explore more: [Best Apps for ADHD When You Keep Quitting Mood Journals](/blog/apps-for-adhd-mood-check-ins/) · [Why Blank-Page Journals Fail ADHD Brains](/blog/why-blank-page-journals-fail-adhd/) · [FAQ](/faq/)
