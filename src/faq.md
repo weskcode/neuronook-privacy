@@ -33,4 +33,4 @@ faq:
 
 Still have a question? Visit [Support](/support/) or learn more [about NeuroNook and Wesley Keetch](/about/).
 
-<p><a class="store-link" href="{{ site.appStoreUrl }}"><img src="/assets/app-store-badge.svg" width="180" height="60" alt="Download NeuroNook on the App Store"></a></p>
+<p><a class="store-link" href="{{ site.appStoreUrl }}"><img src="{{ '/assets/app-store-badge.svg' | asset }}" width="180" height="60" alt="Download NeuroNook on the App Store" loading="lazy" decoding="async"></a></p>

@@ -82,6 +82,13 @@ for (const file of pages) {
     const disk = path.join('_site', target, target.endsWith('/') ? 'index.html' : '');
     await readFile(disk);
   }
+  for (const match of html.matchAll(/\b(?:image)?srcset="([^"]+)"/g)) {
+    for (const candidate of match[1].split(',')) {
+      const target = candidate.trim().split(/\s+/)[0];
+      assert(target && target.startsWith('/'), `${file}: non-local srcset ${target}`);
+      await readFile(path.join('_site', target));
+    }
+  }
 }
 // Archive integrity and current/legacy parity remain separate from editorial wording.
 const archivedOriginals = {"privacy-original.md": "7cc0cae4a8faa6359d704111ade33f4482597794fe4165c7115e6f600d0d3645", "support-original.md": "be0fc4e3a14e5d0c44db96aa3fcb5837bbaf82f6c7921561db6fe0b0fe28d8ef"};

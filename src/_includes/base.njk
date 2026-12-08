@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preload" href="{{ '/assets/site.css' | asset }}" as="style">{% if home %}
+  <link rel="preload" as="image" type="image/avif" href="{{ '/assets/neighborhood-day-640.avif' | asset }}" fetchpriority="high">{% endif %}
   <title>{% if seoTitle %}{{ seoTitle | escape }}{% else %}{{ title | escape }}{% if title != site.name %} | {{ site.name }}{% endif %}{% endif %}</title>
   <meta name="description" content="{{ description | escape }}">
   <meta name="keywords" content="{{ (keywords or site.defaultKeywords) | escape }}">
@@ -37,7 +39,7 @@
   {% if noindex %}<meta name="robots" content="noindex">{% else %}<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">{% endif %}
   <link rel="icon" href="/assets/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="{{ '/assets/site.css' | asset }}">
   <link rel="alternate" type="application/rss+xml" title="NeuroNook notes" href="/feed.xml">
   {% if not noindex %}<script type="application/ld+json">{{ { page: page, title: (seoTitle or title), description: description, home: home, isPost: isPost, date: date, updated: updated, keywords: keywords, faq: faq } | safeJsonLd | safe }}</script>{% endif %}
 </head>
@@ -45,7 +47,7 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="header-band">
   <header class="site-header wrap">
-    <a class="wordmark" href="/" aria-label="NeuroNook home"><img src="/assets/favicon.png" alt="" width="36" height="36">NeuroNook</a>
+    <a class="wordmark" href="/" aria-label="NeuroNook home"><picture><source type="image/avif" srcset="{{ '/assets/logo-72.avif' | asset }}"><img src="{{ '/assets/favicon.png' | asset }}" alt="" width="36" height="36" decoding="async"></picture>NeuroNook</a>
     <nav aria-label="Main navigation">
       {% if home %}<a href="#how-it-works">How it works</a>{% endif %}
       {% for label, href in [['For ADHD', '/adhd/'], ['Privacy', '/privacy/'], ['Support', '/support/'], ['Notes', '/blog/'], ['Changelog', '/changelog/']] %}
