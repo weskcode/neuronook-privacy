@@ -10,9 +10,10 @@ Use Node.js 22 or later.
 npm ci
 npx @11ty/eleventy
 npm run check
+npm test
 ```
 
-Output is written to `_site/`. `npm start` runs Eleventy's local development server; its development reload script is never part of the production build.
+`npm test` covers the asset filter, the CSS minifier and the site checks in a temporary folder. Output is written to `_site/`. `npm start` runs Eleventy's local development server; its development reload script is never part of the production build.
 
 ## Cloudflare Pages settings
 
