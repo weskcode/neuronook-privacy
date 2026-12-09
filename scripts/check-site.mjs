@@ -4,6 +4,7 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 
 const read = file => readFile(file, 'utf8');
+const isLocalPath = target => /^\/(?![/\\])/.test(target);
 const postPages = [
   'blog/welcome/index.html',
   'blog/apps-for-adhd-mood-check-ins/index.html',
@@ -50,6 +51,7 @@ for (const file of pages) {
   assert(file === 'support/index.html' || !/support@neuronook\.app/i.test(html), `${file}: support address outside the support page`);
   const withoutData = html.replace(/<script type="application\/ld\+json">[^<]*<\/script>/g, '');
   assert(!/<script\b|<iframe\b|<embed\b|<style\b|\son\w+=/i.test(withoutData), `${file}: active or inline content`);
+  assert(!/<\w[^>]*\sstyle\s*=/i.test(withoutData), `${file}: inline style attribute, which the CSP blocks`);
   const isNoIndex = file === '404.html';
   assert.equal(html.includes('application/ld+json'), !isNoIndex, `${file}: structured data presence mismatch`);
   if (!isNoIndex) {
@@ -79,13 +81,14 @@ for (const file of pages) {
   for (const match of html.matchAll(/(?:href|src)="(\/[^"#]*)/g)) {
     const target = match[1].split('#')[0];
     if (!target) continue;
+    assert(isLocalPath(target), `${file}: non-local link ${target}`);
     const disk = path.join('_site', target, target.endsWith('/') ? 'index.html' : '');
     await readFile(disk);
   }
   for (const match of html.matchAll(/\b(?:image)?srcset="([^"]+)"/g)) {
     for (const candidate of match[1].split(',')) {
       const target = candidate.trim().split(/\s+/)[0];
-      assert(target && target.startsWith('/'), `${file}: non-local srcset ${target}`);
+      assert(isLocalPath(target), `${file}: non-local srcset ${target}`);
       await readFile(path.join('_site', target));
     }
   }

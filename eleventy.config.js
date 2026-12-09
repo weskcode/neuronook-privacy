@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { buildJsonLdGraph } from './src/_data/jsonLd.js';
 
@@ -26,24 +26,30 @@ function minifyCss(source) {
       i++;
       continue;
     }
-    if (ch === '/' && source[i + 1] === '*') {
-      const end = source.indexOf('*/', i + 2);
-      i = end === -1 ? source.length : end + 2;
-      const prev = out[out.length - 1] || '';
-      const next = source[i] || '';
-      if (/[\w%-]/.test(prev) && /[\w%-]/.test(next)) {
-        out += ' ';
+    if (/\s/.test(ch) || source.startsWith('/*', i)) {
+      let hasSpace = false;
+      while (i < source.length) {
+        if (/\s/.test(source[i])) {
+          hasSpace = true;
+          i++;
+        } else if (source.startsWith('/*', i)) {
+          const end = source.indexOf('*/', i + 2);
+          i = end === -1 ? source.length : end + 2;
+        } else {
+          break;
+        }
       }
-      continue;
-    }
-    if (/\s/.test(ch)) {
-      while (i < source.length && /\s/.test(source[i])) i++;
       const prev = out[out.length - 1] || '';
       const next = source[i] || '';
-      if (!prev || !next || trimAround.has(prev) || trimAround.has(next) || prev === ':') {
+      if (!prev || !next) continue;
+      if (hasSpace && prev === ':') {
+        // `--x: ;` is a valid empty value; `--x:;` is not in older browsers.
+        if (/[;}!]/.test(next)) out += ' ';
         continue;
       }
-      out += ' ';
+      if (trimAround.has(prev) || trimAround.has(next)) continue;
+      // An empty comment separates tokens without adding a descendant combinator.
+      out += hasSpace ? ' ' : '/**/';
       continue;
     }
     if (ch === '}' && out[out.length - 1] === ';') {
@@ -55,15 +61,20 @@ function minifyCss(source) {
   return out.trim();
 }
 
+function readAsset(rel) {
+  const buffer = readFileSync(path.join('src', 'assets', rel));
+  return rel === 'site.css' ? Buffer.from(minifyCss(buffer.toString('utf8')), 'utf8') : buffer;
+}
+
 export default function (eleventyConfig) {
   const assetCache = new Map();
-  let minifiedSiteCss = null;
+  const linkedFiles = new Map();
   let isIncremental = false;
 
   eleventyConfig.on('eleventy.before', ({ incremental } = {}) => {
     isIncremental = Boolean(incremental);
     assetCache.clear();
-    minifiedSiteCss = null;
+    if (!isIncremental) linkedFiles.clear();
   });
 
   eleventyConfig.on('eleventy.after', ({ dir }) => {
@@ -72,37 +83,42 @@ export default function (eleventyConfig) {
     if (!isIncremental && assetCache.size > 0) {
       rmSync(versionedDir, { recursive: true, force: true });
     }
-    mkdirSync(versionedDir, { recursive: true });
+    const writeVersioned = (fileName, buffer) => {
+      const file = path.join(versionedDir, fileName);
+      mkdirSync(path.dirname(file), { recursive: true });
+      writeFileSync(file, buffer);
+    };
     for (const { fileName, buffer } of assetCache.values()) {
-      writeFileSync(path.join(versionedDir, fileName), buffer);
+      writeVersioned(fileName, buffer);
     }
-    const cssBuffer = minifiedSiteCss ?? Buffer.from(
-      minifyCss(readFileSync(path.join('src', 'assets', 'site.css'), 'utf8')),
-      'utf8'
-    );
-    writeFileSync(path.join(outputDir, 'assets', 'site.css'), cssBuffer);
+    if (isIncremental) {
+      // Eleventy skips every page when a copied asset changes, so refresh the files those pages already link to.
+      for (const [rel, fileNames] of linkedFiles) {
+        if (!existsSync(path.join('src', 'assets', rel))) continue;
+        const buffer = readAsset(rel);
+        for (const fileName of fileNames) writeVersioned(fileName, buffer);
+      }
+    }
+    writeFileSync(path.join(outputDir, 'assets', 'site.css'), readAsset('site.css'));
   });
 
   eleventyConfig.addFilter('asset', assetPath => {
-    if (!assetPath.startsWith('/assets/')) {
-      throw new Error(`asset filter expects a /assets/ path, got: ${assetPath}`);
+    if (!assetPath.startsWith('/assets/') || path.posix.normalize(assetPath) !== assetPath) {
+      throw new Error(`asset filter expects a plain /assets/ path, got: ${assetPath}`);
     }
     const existing = assetCache.get(assetPath);
     if (existing) return existing.url;
 
     const rel = assetPath.slice('/assets/'.length);
-    const diskPath = path.join('src', 'assets', rel);
-    let buffer = readFileSync(diskPath);
-    if (rel === 'site.css') {
-      buffer = Buffer.from(minifyCss(buffer.toString('utf8')), 'utf8');
-      minifiedSiteCss = buffer;
-    }
+    const buffer = readAsset(rel);
     const hash = createHash('sha256').update(buffer).digest('hex').slice(0, 8);
     const ext = path.extname(rel);
-    const stem = rel.slice(0, -ext.length);
+    const stem = rel.slice(0, rel.length - ext.length);
     const fileName = `${stem}.${hash}${ext}`;
     const url = `/assets/v/${fileName}`;
     assetCache.set(assetPath, { url, fileName, buffer });
+    if (!linkedFiles.has(rel)) linkedFiles.set(rel, new Set());
+    linkedFiles.get(rel).add(fileName);
     return url;
   });
 
