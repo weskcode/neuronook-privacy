@@ -12,7 +12,7 @@ Source: `weskcode/NeuroNook`, historical source SHA `1614043f1d29e95d384e20c25b4
 | `day-detail*.webp` | `915A5C9A-3EF2-492A-84AF-E484ADF21498.png` | `69c0d934f2f8eedbc01d5e392dfecbb2ba3fb9c87711fb056f551a15e0c6aac2` |
 | `calendar*.webp` | `7F79206B-5D23-4A5B-B3AC-8ED10AE7C2F4.png` | `779d8343a46797399b5cf920f46b290799c4232b168f0beb4e2b35c9dab06ec8` |
 
-The original 1170 × 2532 PNGs remain in the app's preserved evidence. The website copies were resized proportionally to 480 and 960 pixels wide with Pillow's Lanczos resampling, then encoded as WebP at quality 88. This is an offline asset preparation step, not part of the Eleventy build. `screenshots.json` records provenance alongside the assets. `social.png` uses a crop of the same real neighborhood screenshot with website copy.
+The original 1170 × 2532 PNGs remain in the app's preserved evidence. The website copies were resized proportionally to 480 and 960 pixels wide with Pillow's Lanczos resampling, then encoded as WebP at quality 88. This is an offline asset preparation step, not part of the Eleventy build. `docs/screenshots.json` records provenance outside the published site assets. `social.png` uses a crop of the same real neighborhood screenshot with website copy.
 
 ### Daytime captures, November 7, 2026
 
