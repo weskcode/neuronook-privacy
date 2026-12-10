@@ -70,6 +70,8 @@ Right-sized AVIF variants were generated from the existing `*-large.webp` screen
 - `calendar-current-560.avif` and `day-detail-560.avif` (560 × 1212) shared between hero side shots and feature stories so browsers download each screenshot once at every DPR.
 - `game-*-320.avif` (320 × 696) and `game-*-500.avif` (500 × 1088) for the five mini-game carousel cards.
 
+`calendar-current-560.avif` is 50,391 bytes at quality 45. To regenerate it from `src/assets/`, run `sips -z 1212 560 -s format avif -s formatOptions 45 calendar-current-large.webp --out calendar-current-560.avif`.
+
 Keep every AVIF width and height even. ImageIO splits larger AVIFs into tiles, and Chrome cannot decode a tiled AVIF with an odd height. The first `neighborhood-day-640.avif` (640 × 1385) and `game-*-500.avif` (500 × 1087) files were blank in Chrome for that reason. On December 9, 2026, they were exported again from the same `*-large.webp` files with `sips -z <height> <width> -s format avif -s formatOptions 68`.
 
 The existing `*.webp` and `*-large.webp` files remain in `src/assets/` as WebP fallbacks and for structured-data `screenshot` URLs.
@@ -86,9 +88,11 @@ Usage: [Apple's marketing resources and identity guidelines](https://developer.a
 
 ## Self-hosted Quicksand fonts and NeuroNook illustrations, December 10, 2026
 
-Self-hosted Quicksand fonts in `src/assets/fonts/` are copied directly from `weskcode/NeuroNook` (`NeuroNook/Font/Fonts/`) under the SIL Open Font License (`OFL.txt`):
+The site loads WOFF2 versions of its self-hosted Quicksand fonts under the SIL Open Font License (`src/assets/fonts/OFL.txt`). To regenerate them, run `woff2_compress` on each source file in `src/assets/fonts/`.
 
-- `quicksand-bold.otf` (Quicksand v1 Bold) for display headings, matching the iOS app.
-- `quicksand-v3.ttf` (Quicksand v3 variable font) for body and UI copy.
+- `quicksand-bold.woff2` uses `quicksand-bold.otf` for display headings. The source matches `NeuroNook/Font/Fonts/Quicksand_Bold.otf` in `weskcode/NeuroNook`.
+- `quicksand-v3.woff2` uses the variable font `quicksand-v3.ttf` for body and UI copy.
+
+Interior pages preload the body font. The homepage skips that preload to keep bandwidth available for the hero image. On a slow first visit, `font-display: optional` lets the browser keep the fallback body font after first paint.
 
 Mascot and house illustrations in `src/assets/` (`mascot-happy`, `mascot-proud`, `mascot-calm`, `mascot-curious` at 216 × 220; `house-a` through `house-e` at 320 × 320) were composited and resized from `weskcode/NeuroNook` (`NeuroNook/Assets.xcassets/`) using macOS CoreGraphics and ImageIO (`public.avif` with transparent PNG fallbacks, sRGB, even dimensions).
