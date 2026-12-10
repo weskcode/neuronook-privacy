@@ -61,15 +61,40 @@ function minifyCss(source) {
   return out.trim();
 }
 
-function readAsset(rel) {
-  const buffer = readFileSync(path.join('src', 'assets', rel));
-  return rel === 'site.css' ? Buffer.from(minifyCss(buffer.toString('utf8')), 'utf8') : buffer;
-}
-
 export default function (eleventyConfig) {
   const assetCache = new Map();
   const linkedFiles = new Map();
   let isIncremental = false;
+
+  function readAsset(rel) {
+    const buffer = readFileSync(path.join('src', 'assets', rel));
+    if (rel !== 'site.css') return buffer;
+    const rewritten = buffer.toString('utf8').replace(
+      /url\((['"]?)(\/assets\/(?!v\/)[^)'"]+)\1\)/g,
+      (match, quote, assetPath) => `url(${quote}${versionAsset(assetPath)}${quote})`
+    );
+    return Buffer.from(minifyCss(rewritten), 'utf8');
+  }
+
+  function versionAsset(assetPath) {
+    if (!assetPath.startsWith('/assets/') || path.posix.normalize(assetPath) !== assetPath) {
+      throw new Error(`asset filter expects a plain /assets/ path, got: ${assetPath}`);
+    }
+    const existing = assetCache.get(assetPath);
+    if (existing) return existing.url;
+
+    const rel = assetPath.slice('/assets/'.length);
+    const buffer = readAsset(rel);
+    const hash = createHash('sha256').update(buffer).digest('hex').slice(0, 8);
+    const ext = path.extname(rel);
+    const stem = rel.slice(0, rel.length - ext.length);
+    const fileName = `${stem}.${hash}${ext}`;
+    const url = `/assets/v/${fileName}`;
+    assetCache.set(assetPath, { url, fileName, buffer });
+    if (!linkedFiles.has(rel)) linkedFiles.set(rel, new Set());
+    linkedFiles.get(rel).add(fileName);
+    return url;
+  }
 
   eleventyConfig.on('eleventy.before', ({ incremental } = {}) => {
     isIncremental = Boolean(incremental);
@@ -80,6 +105,7 @@ export default function (eleventyConfig) {
   eleventyConfig.on('eleventy.after', ({ dir }) => {
     const outputDir = dir?.output || '_site';
     const versionedDir = path.join(outputDir, 'assets', 'v');
+    const siteCssBuffer = readAsset('site.css');
     if (!isIncremental && assetCache.size > 0) {
       rmSync(versionedDir, { recursive: true, force: true });
     }
@@ -99,28 +125,10 @@ export default function (eleventyConfig) {
         for (const fileName of fileNames) writeVersioned(fileName, buffer);
       }
     }
-    writeFileSync(path.join(outputDir, 'assets', 'site.css'), readAsset('site.css'));
+    writeFileSync(path.join(outputDir, 'assets', 'site.css'), siteCssBuffer);
   });
 
-  eleventyConfig.addFilter('asset', assetPath => {
-    if (!assetPath.startsWith('/assets/') || path.posix.normalize(assetPath) !== assetPath) {
-      throw new Error(`asset filter expects a plain /assets/ path, got: ${assetPath}`);
-    }
-    const existing = assetCache.get(assetPath);
-    if (existing) return existing.url;
-
-    const rel = assetPath.slice('/assets/'.length);
-    const buffer = readAsset(rel);
-    const hash = createHash('sha256').update(buffer).digest('hex').slice(0, 8);
-    const ext = path.extname(rel);
-    const stem = rel.slice(0, rel.length - ext.length);
-    const fileName = `${stem}.${hash}${ext}`;
-    const url = `/assets/v/${fileName}`;
-    assetCache.set(assetPath, { url, fileName, buffer });
-    if (!linkedFiles.has(rel)) linkedFiles.set(rel, new Set());
-    linkedFiles.get(rel).add(fileName);
-    return url;
-  });
+  eleventyConfig.addFilter('asset', versionAsset);
 
   eleventyConfig.addPassthroughCopy({ 'src/assets': 'assets' });
   eleventyConfig.addPassthroughCopy({ 'src/_headers': '_headers' });
