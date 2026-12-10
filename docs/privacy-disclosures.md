@@ -21,7 +21,7 @@ The table-first policy condenses the previous policy without changing app behavi
 | App links to Apple Weather's other data sources | Weather controls |
 | Optional Plus subscription; Apple Account/payment processing; app receives no name/email/payment details | Apple / App Store table row |
 | RevenueCat confirms purchases with Apple and Plus access and, for its own analytics, counts purchases/trials; not ads/tracking | RevenueCat table row |
-| RevenueCat receives random install ID, vendor ID, device model, iOS/app versions, language, App Store country, plan/date/renewal history, IP | RevenueCat table row |
+| RevenueCat receives random install ID, device model, iOS/app versions, language, App Store country, plan/date/renewal history, IP | RevenueCat table row |
 | RevenueCat requests on app open, offer view, buying or restoration | RevenueCat table row |
 | Journal notes, answers and scores excluded from external service requests; settings excluded from weather | Paragraph after the table |
 | Apple and RevenueCat have their own privacy policies | Paragraph after the table |
