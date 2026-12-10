@@ -66,9 +66,11 @@ Not replaced: `neighborhood-day*.webp` (checked against a fresh Home launch; the
 Right-sized AVIF variants were generated from the existing `*-large.webp` screenshots and `apple-touch-icon.png` using macOS ImageIO (`public.avif`, quality 0.68 for screens, 0.72 for the header icon, sRGB, no EXIF/GPS/IPTC metadata):
 
 - `logo-72.avif` (72 × 72, derived from `apple-touch-icon.png`) for the 36 × 36 header wordmark icon, with `favicon.png` as fallback.
-- `neighborhood-day-640.avif` (640 × 1385) shared between the hero center, preload link, and first feature story.
+- `neighborhood-day-640.avif` (640 × 1386) shared between the hero center, preload link, and first feature story.
 - `calendar-current-560.avif` and `day-detail-560.avif` (560 × 1212) shared between hero side shots and feature stories so browsers download each screenshot once at every DPR.
-- `game-*-320.avif` (320 × 696) and `game-*-500.avif` (500 × 1087) for the five mini-game carousel cards.
+- `game-*-320.avif` (320 × 696) and `game-*-500.avif` (500 × 1088) for the five mini-game carousel cards.
+
+Keep every AVIF width and height even. ImageIO splits larger AVIFs into tiles, and Chrome cannot decode a tiled AVIF with an odd height. The first `neighborhood-day-640.avif` (640 × 1385) and `game-*-500.avif` (500 × 1087) files were blank in Chrome for that reason. On December 9, 2026, they were exported again from the same `*-large.webp` files with `sips -z <height> <width> -s format avif -s formatOptions 68`.
 
 The existing `*.webp` and `*-large.webp` files remain in `src/assets/` as WebP fallbacks and for structured-data `screenshot` URLs.
 
