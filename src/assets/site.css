@@ -125,8 +125,7 @@ summary:focus-visible {
 }
 
 .pill-nav a:focus-visible,
-.pill-nav summary:focus-visible,
-.skip-link:focus-visible {
+.pill-nav summary:focus-visible {
   outline-color: var(--pill-accent);
 }
 

@@ -83,6 +83,16 @@ test('CSS minifier leaves strings alone', () => {
   assert.equal(minify(`a::after { content:'/* ; */  x'; }`), `a::after{content:'/* ; */  x'}`);
 });
 
+test('site.css rewrites local font URLs to versioned /assets/v/ paths', () => {
+  mkdirSync('src/assets/fonts', { recursive: true });
+  writeFileSync('src/assets/fonts/demo.otf', 'font-bytes');
+  writeFileSync('src/assets/site.css', `@font-face { src: url('/assets/fonts/demo.otf') format('opentype'); }\n`);
+  const [cssUrl, fontUrl] = site().build(['/assets/site.css', '/assets/fonts/demo.otf']);
+  assert.match(fontUrl, /^\/assets\/v\/fonts\/demo\.[0-9a-f]{8}\.otf$/);
+  assert.equal(output(cssUrl), `@font-face{src:url('${fontUrl}') format('opentype')}`);
+  assert.equal(output(fontUrl), 'font-bytes');
+});
+
 test('an incremental asset edit reaches pages that were not rendered again', () => {
   const watch = site();
   const [first] = watch.build(['/assets/site.css'], true);

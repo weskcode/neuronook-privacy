@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <link rel="stylesheet" href="{{ '/assets/site.css' | asset }}">
-  <link rel="preload" href="/assets/fonts/quicksand-bold.otf" as="font" type="font/otf" crossorigin>{% if home %}
+  <link rel="preload" href="{{ '/assets/fonts/quicksand-bold.otf' | asset }}" as="font" type="font/otf" crossorigin>{% if home %}
   <link rel="preload" as="image" type="image/avif" href="{{ '/assets/neighborhood-day-640.avif' | asset }}" fetchpriority="high">{% endif %}
   <title>{% if seoTitle %}{{ seoTitle | escape }}{% else %}{{ title | escape }}{% if title != site.name %} | {{ site.name }}{% endif %}{% endif %}</title>
   <meta name="description" content="{{ description | escape }}">
