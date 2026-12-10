@@ -1507,32 +1507,15 @@ figcaption {
     animation: nook-mascot-bob 4.8s ease-in-out infinite alternate;
   }
 
-  .chip-1 {
-    animation: nook-fade 600ms var(--ease-out) 360ms backwards, nook-float 6.2s ease-in-out 1s infinite alternate;
+  .hero-chip {
+    animation: nook-float 6.8s ease-in-out infinite alternate;
   }
 
-  .chip-2 {
-    animation: nook-fade 600ms var(--ease-out) 440ms backwards, nook-float 7.1s ease-in-out 1.4s infinite alternate-reverse;
-  }
-
-  .chip-3 {
-    animation: nook-fade 600ms var(--ease-out) 400ms backwards, nook-float 6.6s ease-in-out 1.2s infinite alternate;
-  }
-
-  .chip-4 {
-    animation: nook-fade 600ms var(--ease-out) 480ms backwards, nook-float 7.4s ease-in-out 1.6s infinite alternate-reverse;
-  }
-
-  .chip-5 {
-    animation: nook-fade 600ms var(--ease-out) 520ms backwards, nook-float 6.8s ease-in-out 1.8s infinite alternate;
-  }
-
-  @keyframes nook-fade {
-    from {
-      scale: .94;
-      translate: 0 10px;
-    }
-  }
+  .chip-1 { animation-delay: -2s; }
+  .chip-2 { animation-delay: -7.5s; }
+  .chip-3 { animation-delay: -3s; }
+  .chip-4 { animation-delay: -9s; }
+  .chip-5 { animation-delay: -5.5s; }
 
   @keyframes nook-rise {
     from {
@@ -1566,7 +1549,7 @@ figcaption {
       translate: 0 0;
     }
     to {
-      translate: 4px -12px;
+      translate: 0 -8px;
     }
   }
 
