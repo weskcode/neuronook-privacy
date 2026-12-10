@@ -83,3 +83,12 @@ https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store
 It is served locally and links directly to https://apps.apple.com/us/app/neuronook/id6745560129. Its accessible name comes from the image alt text. The displayed badge preserves its aspect ratio and has surrounding clear space.
 
 Usage: [Apple's marketing resources and identity guidelines](https://developer.apple.com/app-store/marketing/guidelines/). Apple owns its badge and trademarks; the site footer includes the attribution.
+
+## Self-hosted Quicksand fonts and NeuroNook illustrations, December 10, 2026
+
+Self-hosted Quicksand fonts in `src/assets/fonts/` are copied directly from `weskcode/NeuroNook` (`NeuroNook/Font/Fonts/`) under the SIL Open Font License (`OFL.txt`):
+
+- `quicksand-bold.otf` (Quicksand v1 Bold) for display headings, matching the iOS app.
+- `quicksand-v3.ttf` (Quicksand v3 variable font) for body and UI copy.
+
+Mascot and house illustrations in `src/assets/` (`mascot-happy`, `mascot-proud`, `mascot-calm`, `mascot-curious` at 216 × 220; `house-a` through `house-e` at 320 × 320) were composited and resized from `weskcode/NeuroNook` (`NeuroNook/Assets.xcassets/`) using macOS CoreGraphics and ImageIO (`public.avif` with transparent PNG fallbacks, sRGB, even dimensions).
