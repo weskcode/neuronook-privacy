@@ -4,8 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <link rel="stylesheet" href="{{ '/assets/site.css' | asset }}">
-  <link rel="preload" href="{{ '/assets/fonts/quicksand-bold.otf' | asset }}" as="font" type="font/otf" crossorigin>{% if home %}
-  <link rel="preload" as="image" type="image/avif" href="{{ '/assets/neighborhood-day-640.avif' | asset }}" fetchpriority="high">{% endif %}
+  {% if home %}<link rel="preload" as="image" type="image/avif" href="{{ '/assets/neighborhood-day-640.avif' | asset }}" fetchpriority="high">{% endif %}
+  <link rel="preload" href="{{ '/assets/fonts/quicksand-bold.woff2' | asset }}" as="font" type="font/woff2" crossorigin>
+  {% if not home %}<link rel="preload" href="{{ '/assets/fonts/quicksand-v3.woff2' | asset }}" as="font" type="font/woff2" crossorigin>{% endif %}
   <title>{% if seoTitle %}{{ seoTitle | escape }}{% else %}{{ title | escape }}{% if title != site.name %} | {{ site.name }}{% endif %}{% endif %}</title>
   <meta name="description" content="{{ description | escape }}">
   <meta name="keywords" content="{{ (keywords or site.defaultKeywords) | escape }}">
