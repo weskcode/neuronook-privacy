@@ -19,7 +19,7 @@ updated: 2026-12-10
     <li class="hero-chip chip-2"><span class="chip-dot dot-coral"></span>Mood</li>
     <li class="hero-chip chip-3"><span class="chip-dot dot-amber"></span>Energy</li>
     <li class="hero-chip chip-4"><span class="chip-dot dot-slate"></span>No streak guilt</li>
-    <li class="hero-chip chip-5"><span class="chip-dot dot-forest"></span>Stays on device</li>
+    <li class="hero-chip chip-5"><span class="chip-dot dot-forest"></span>Private by default</li>
   </ul>
 
   <div class="hero-copy wrap">
@@ -41,7 +41,7 @@ updated: 2026-12-10
       <div class="hero-screens">
         <picture class="side-shot side-left">
           <source type="image/avif" srcset="{{ '/assets/calendar-current-560.avif' | asset }}">
-          <img src="{{ '/assets/calendar-current.webp' | asset }}" srcset="{{ '/assets/calendar-current.webp' | asset }} 480w, {{ '/assets/calendar-current-large.webp' | asset }} 960w" sizes="(min-width: 800px) 260px, 220px" width="480" height="1039" alt="NeuroNook calendar screen for revisiting past daily mood check-ins and journal notes" decoding="async" fetchpriority="low">
+          <img src="{{ '/assets/calendar-current.webp' | asset }}" srcset="{{ '/assets/calendar-current.webp' | asset }} 480w, {{ '/assets/calendar-current-large.webp' | asset }} 960w" sizes="(min-width: 800px) 260px, 220px" width="480" height="1039" alt="NeuroNook calendar screen for revisiting past daily mood check-ins and journal notes" loading="lazy" decoding="async" fetchpriority="low">
         </picture>
         <picture class="center-shot">
           <source type="image/avif" srcset="{{ '/assets/neighborhood-day-640.avif' | asset }}">
@@ -49,7 +49,7 @@ updated: 2026-12-10
         </picture>
         <picture class="side-shot side-right">
           <source type="image/avif" srcset="{{ '/assets/day-detail-560.avif' | asset }}">
-          <img src="{{ '/assets/day-detail.webp' | asset }}" srcset="{{ '/assets/day-detail.webp' | asset }} 480w, {{ '/assets/day-detail-large.webp' | asset }} 960w" sizes="(min-width: 800px) 260px, 220px" width="480" height="1039" alt="NeuroNook daily house summary, wellness snapshot, and optional reflection note" decoding="async" fetchpriority="low">
+          <img src="{{ '/assets/day-detail.webp' | asset }}" srcset="{{ '/assets/day-detail.webp' | asset }} 480w, {{ '/assets/day-detail-large.webp' | asset }} 960w" sizes="(min-width: 800px) 260px, 220px" width="480" height="1039" alt="NeuroNook daily house summary, wellness snapshot, and optional reflection note" loading="lazy" decoding="async" fetchpriority="low">
         </picture>
       </div>
       <div class="hero-world" aria-hidden="true">
@@ -153,7 +153,7 @@ updated: 2026-12-10
   <div class="trust-head">
     <p class="eyebrow">Yours to keep</p>
     <h2 id="privacy-title">A journal that stays close.</h2>
-    <p>Built to keep your check-ins calm, local, and under your control. Read our <a href="/privacy/">privacy policy</a> or browse the <a href="/faq/">FAQ</a>.</p>
+    <p>See the <a href="/privacy/">privacy policy</a> for optional iCloud Backup, weather, and purchases, or read our <a href="/faq/">FAQ</a>.</p>
   </div>
   <ul class="trust-grid">
     <li class="trust-card">
@@ -162,7 +162,7 @@ updated: 2026-12-10
     </li>
     <li class="trust-card">
       <h3>No account or tracking</h3>
-      <p>No sign-up wall, no ads, and no analytics SDKs following your entries around.</p>
+      <p>No sign-up wall, no ads, and no analytics tracking your journal.</p>
     </li>
     <li class="trust-card">
       <h3>Built for real days</h3>

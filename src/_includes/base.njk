@@ -60,7 +60,6 @@
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg>
         </summary>
         <div class="pill-drawer">
-          {% if home %}<a href="#how-it-works">How it works</a>{% endif %}
           {% for label, href in [['For ADHD', '/adhd/'], ['FAQ', '/faq/'], ['Privacy', '/privacy/'], ['Notes', '/blog/'], ['Changelog', '/changelog/'], ['Support', '/support/'], ['About', '/about/']] %}
           <a href="{{ href }}"{% if page.url == href or (href == '/blog/' and isPost) %} aria-current="page"{% endif %}>{{ label }}</a>
           {% endfor %}

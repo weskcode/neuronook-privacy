@@ -124,6 +124,17 @@ summary:focus-visible {
   border-radius: 6px;
 }
 
+.pill-nav a:focus-visible,
+.pill-nav summary:focus-visible,
+.skip-link:focus-visible {
+  outline-color: var(--pill-accent);
+}
+
+:target,
+.prose [id] {
+  scroll-margin-top: 88px;
+}
+
 img {
   max-width: 100%;
   height: auto;
@@ -1394,31 +1405,28 @@ figcaption {
 
 @media (hover: hover) and (pointer: fine) {
   .nav-download {
-    transition: background-color 160ms ease, transform 200ms var(--ease-spring);
+    transition: background-color 160ms ease;
   }
 
   .nav-download:hover {
     background: var(--pill-cta-hover);
-    transform: translateY(-1px);
   }
 
   .cta-pill {
-    transition: transform 240ms var(--ease-spring), box-shadow 220ms var(--ease-out);
+    transition: box-shadow 220ms var(--ease-out);
   }
 
   .cta-pill:hover {
-    transform: translateY(-3px) scale(1.015);
     box-shadow: 0 24px 44px -14px var(--cta-shadow);
   }
 
   .game-card,
   .trust-card {
-    transition: transform 240ms var(--ease-out), box-shadow 240ms var(--ease-out);
+    transition: box-shadow 240ms var(--ease-out);
   }
 
   .game-card:hover,
   .trust-card:hover {
-    transform: translateY(-4px);
     box-shadow: 0 24px 44px -20px var(--glass-shadow), 0 0 0 1px var(--glass-ring);
   }
 
@@ -1430,6 +1438,33 @@ figcaption {
 /* Pure-CSS Motion & Progressive Scroll Reveals (Zero JS) */
 
 @media (prefers-reduced-motion: no-preference) {
+  @media (hover: hover) and (pointer: fine) {
+    .nav-download {
+      transition: background-color 160ms ease, transform 200ms var(--ease-spring);
+    }
+
+    .nav-download:hover {
+      transform: translateY(-1px);
+    }
+
+    .cta-pill {
+      transition: transform 240ms var(--ease-spring), box-shadow 220ms var(--ease-out);
+    }
+
+    .cta-pill:hover {
+      transform: translateY(-3px) scale(1.015);
+    }
+
+    .game-card,
+    .trust-card {
+      transition: transform 240ms var(--ease-out), box-shadow 240ms var(--ease-out);
+    }
+
+    .game-card:hover,
+    .trust-card:hover {
+      transform: translateY(-4px);
+    }
+  }
   .cta-pill:active,
   .nav-download:active,
   .store-link:active {
