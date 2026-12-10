@@ -4,7 +4,7 @@ title: Frequently Asked Questions
 description: Common questions about NeuroNook, including ADHD-friendly daily check-ins, on-device privacy, NeuroNook Plus pricing, iPad and Spanish support, and developer Wesley Keetch.
 keywords: NeuroNook FAQ, is NeuroNook good for ADHD, NeuroNook vs Neuro.Nook Brain Games, NeuroNook privacy, Wesley Keetch NeuroNook
 permalink: /faq/
-updated: 2026-11-13
+updated: 2026-12-10
 faq:
   - q: "What is NeuroNook?"
     a: "NeuroNook (NeuroNook: Mood Journal on the Apple App Store) is a private wellness journal and daily mood check-in app for iPhone and iPad. Instead of facing a blank page, you answer nine short construction-themed mini-games across sleep, stress, mood, motivation, social connection, and energy to add a house to a seven-day neighborhood."
@@ -13,7 +13,7 @@ faq:
   - q: "How is NeuroNook different from Neuro.Nook Brain Games?"
     a: "NeuroNook (neuronook.app, App Store ID 6745560129) is an ad-free, private mood journal and daily wellness check-in app created by Wesley Keetch for iPhone and iPad. It is completely separate from Neuro.Nook Brain Games by Epic Genius LLC."
   - q: "Does NeuroNook store my journal in the cloud or track me?"
-    a: "No. Your check-ins, scores, and journal notes stay on your device, protected by iOS file encryption. NeuroNook has no user accounts, no ads, and no analytics SDKs of its own. Optional Live Weather sends a rounded location to Apple WeatherKit, and optional Plus subscriptions are verified via StoreKit and RevenueCat."
+    a: "Not unless you turn on optional iCloud Backup. By default, your check-ins, scores, and journal notes stay on your device, protected by iOS file encryption; if you enable iCloud Backup, a copy goes to your own private iCloud. NeuroNook has no user accounts, no ads, and no analytics SDKs of its own. Optional Live Weather sends a rounded location to Apple WeatherKit, and optional Plus subscriptions are verified via StoreKit and RevenueCat."
   - q: "Is NeuroNook free? What does NeuroNook Plus include?"
     a: "NeuroNook is free to download and includes daily check-ins, optional journal notes, Calendar history, trends, Learning Center articles, JSON/PDF exports, Today's House and Lock Screen widgets, and reminders. Optional NeuroNook Plus adds Live Weather on your street, the full-week Street Strip widget, all avatar hats and faces, and up to three custom questions."
   - q: "Which devices and languages does NeuroNook support?"

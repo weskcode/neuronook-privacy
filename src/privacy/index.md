@@ -6,7 +6,7 @@ description: How NeuroNook stores your journal on your device and handles option
 
 # Privacy
 
-_Last updated: November 17, 2026_
+_Last updated: November 18, 2026_
 
 NeuroNook has no accounts, ads or tracking. Your check-ins and journal stay on your device unless you turn on iCloud Backup, which copies them to your own private iCloud. You choose any sharing.
 
@@ -33,6 +33,10 @@ Journal notes, check-in answers and scores are never sent to Apple Weather or Re
 Location permission is optional. The app works without it; with permission, approximate location sets sunrise/sunset locally. NeuroNook does not store location. Live Weather, part of NeuroNook Plus, is the only time location leaves the device, and only the latest weather reading is kept.
 
 Turning off Live Weather in **Settings → Weather** stops requests and deletes that reading. Apple states that forecast location is not associated with personally identifiable information or tracked between requests, and is used only for forecasts. The app links to Apple Weather’s other data sources.
+
+## App Lock (optional)
+
+App Lock is optional and stays off until you turn it on in **Settings → Privacy**. It asks iOS to check your Face ID, Touch ID or device passcode. NeuroNook only learns whether iOS accepted it. It never receives or stores your face, your fingerprint or your passcode. The App Lock setting stays on this device and is not part of an iCloud Backup.
 
 ## Points and decorations (when enabled)
 

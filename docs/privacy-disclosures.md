@@ -13,6 +13,7 @@ The table-first policy condenses the previous policy without changing app behavi
 | Weather off by default and part of NeuroNook Plus; Apple Weather/WeatherKit receives rounded location and network address | Apple Weather table row and Weather controls |
 | iCloud Backup (Plus, off until turned on in Settings → Data Management): copy of all stored data and settings to the private CloudKit database about daily and on Back Up Now; developers cannot read it | Apple iCloud (CloudKit) table row |
 | Backups stop if Plus ends, last backup stays restorable; restore needs the same Apple Account; automatic backups pause on a different iCloud account | Sharing and deletion |
+| App Lock (optional, off until enabled in Settings → Privacy): uses iOS Face ID, Touch ID or passcode; app learns pass/fail only; setting stays on-device and excluded from iCloud Backup | App Lock (optional) |
 | About 11 km / 7 mi rounding; about every 30 minutes while open | Apple Weather table row |
 | No stored location; only latest weather reading retained | Weather controls |
 | Turning off Live Weather in Settings → Weather stops requests and deletes saved reading | Weather controls |

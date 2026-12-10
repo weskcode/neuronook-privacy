@@ -106,11 +106,12 @@ for (const [file, destination] of [['index.md', 'privacy'], ['support/index.md',
 }
 const policy = await read('_site/privacy/index.html');
 assert(policy.includes('<th scope="col" role="columnheader">Service</th>') && policy.includes('<th scope="col" role="columnheader">Information and purpose</th>'), 'privacy service table must retain semantic headers');
-for (const service of ['WeatherKit', 'RevenueCat', 'App Store']) assert(policy.includes(service), `privacy: missing ${service} disclosure`);
+for (const service of ['WeatherKit', 'RevenueCat', 'App Store', 'App Lock']) assert(policy.includes(service), `privacy: missing ${service} disclosure`);
 assert((await read('_config.yml')).includes('  - legacy/**\n'), 'exclude archived contents without hiding the legacy.html layout');
 const legacyLayout = await read('_layouts/legacy.html');
 assert(legacyLayout.includes('{% if site.redirects_enabled %}<meta http-equiv="refresh" content="0; url={{ page.redirect_target }}">'));
 assert(legacyLayout.includes('rel="canonical" href="{{ page.redirect_target }}"'));
+assert(legacyLayout.includes('<meta name="referrer" content="no-referrer">'), 'legacy layout missing no-referrer meta');
 assert((await read('_config.yml')).includes('redirects_enabled: true'), 'legacy redirects must stay enabled after domain activation');
 for (const [route, email] of [['privacy', 'weskcode@duck.com'], ['support', 'support@neuronook.app']]) {
   const html = await read(`_site/${route}/index.html`);
@@ -152,9 +153,17 @@ assert(securityTxt.includes('Expires:'), 'security.txt missing expiry');
 const headers = await read('_site/_headers');
 assert(headers.includes('X-Frame-Options: DENY'), 'headers missing X-Frame-Options');
 assert(headers.includes('Cross-Origin-Resource-Policy: same-origin'), 'headers missing CORP');
-assert(headers.includes('preload'), 'headers missing HSTS preload');
+assert(headers.includes('! Access-Control-Allow-Origin'), 'headers must detach global wildcard CORS');
+for (const corsPath of ['/feed.xml', '/sitemap.xml', '/robots.txt', '/llms.txt', '/.well-known/*']) {
+  assert(headers.includes(`${corsPath}\n  Access-Control-Allow-Origin: *`), `headers missing wildcard CORS for ${corsPath}`);
+}
+const hstsLine = headers.match(/^\s*Strict-Transport-Security:.*$/m)?.[0] || '';
+assert(hstsLine.includes('max-age=31536000; includeSubDomains') && !hstsLine.includes('preload'), 'headers HSTS must match live Cloudflare policy without preload');
+assert(!headers.includes("img-src 'self' data:") && headers.includes("connect-src 'none'"), 'headers CSP must stay tightly scoped');
+assert(!headers.includes('interest-cohort'), 'headers must not use retired interest-cohort');
 const assets = await readdir('_site/assets');
 assert(!assets.some(name => /\.(?:js|mjs)$/.test(name)));
+assert(!assets.includes('screenshots.json'), 'internal screenshots.json must not be published in _site/assets');
 const pkg = JSON.parse(await read('package.json'));
 assert.deepEqual(Object.keys(pkg.devDependencies), ['@11ty/eleventy']);
 console.log(`PASS: ${pages.length} pages, local links/assets, approved policy/support, legacy redirects, SEO metadata, JSON-LD, llms.txt, RSS, sitemap, robots and headers`);
