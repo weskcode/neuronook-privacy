@@ -19,7 +19,7 @@ Email [support@neuronook.app](mailto:support@neuronook.app) for help, bugs or pr
 ## Quick answers
 
 - **Is my journal on a server?** No. NeuroNook has no accounts and no server for your journal, so support cannot look up, restore or delete your entries for you.
-- **Which devices work?** iPhone and iPad. The [FAQ](https://neuronook.app/faq/) lists the iOS versions and languages.
+- **Which devices work?** iPhone and iPad. An Android version is coming soon. The [FAQ](https://neuronook.app/faq/) lists the iOS versions and languages.
 - **What does NeuroNook cost?** The app is free to download. The [FAQ](https://neuronook.app/faq/) explains what is free and what Plus adds.
 
 ## Subscriptions and refunds

@@ -42,4 +42,6 @@ Mental health and wellness entries are deeply personal. NeuroNook stores your ch
 
 <p><a class="store-link" href="{{ ct | storeLink }}"><img src="{{ '/assets/app-store-badge.svg' | asset }}" width="180" height="60" alt="Download NeuroNook on the App Store" loading="lazy" decoding="async"></a></p>
 
+{% include "soon-badge.njk" %}
+
 Explore more: [Best Apps for ADHD When You Keep Quitting Mood Journals](/blog/apps-for-adhd-mood-check-ins/) · [Why Blank-Page Journals Fail ADHD Brains](/blog/why-blank-page-journals-fail-adhd/) · [25 Daily Check-In Questions](/blog/daily-check-in-questions-to-ask-yourself/) · [Start a Mood Journal Without Writing](/blog/start-a-mood-journal-when-you-hate-writing/) · [When You Can’t Name the Feeling](/blog/mood-tracking-when-you-cannot-name-the-feeling/) · [What Makes a Mood Journal Game Help](/blog/gamified-mood-journal-what-helps/) · [FAQ](/faq/)

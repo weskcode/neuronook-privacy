@@ -531,6 +531,30 @@ figcaption {
   color: var(--muted);
 }
 
+.soon-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  margin: 12px 0 0;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: var(--kicker-bg);
+  border: 1px solid var(--kicker-border);
+  color: var(--ink-soft);
+  font-size: .84rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.hero-actions .soon-badge {
+  margin: 0;
+}
+
+.closing-card .soon-badge {
+  margin: 16px auto 0;
+}
+
 /* Floating Hero Check-In Chips (Desktop Only) */
 
 .hero-chips {

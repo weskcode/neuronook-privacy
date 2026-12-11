@@ -145,6 +145,11 @@ for (const [route, email] of [['privacy', 'weskcode@duck.com'], ['support', 'sup
   assert(route !== 'support' || !html.includes('href="mailto:weskcode@duck.com"'), 'support: stale contact email');
 }
 assert((await read('_site/support/index.html')).includes('href="/privacy/"'), 'support privacy link must reach the moved policy');
+const { androidNote } = JSON.parse(await read('src/_data/site.json'));
+for (const file of ['index.html', 'home/b/index.html', 'adhd/index.html', 'blog/welcome/index.html']) {
+  const shown = (await read(`_site/${file}`)).includes('class="soon-badge"');
+  assert.equal(shown, Boolean(androidNote), `${file}: the Android badge must follow androidNote in site.json`);
+}
 const sitemap = await read('_site/sitemap.xml');
 for (const route of [
   '/',

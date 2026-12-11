@@ -24,7 +24,7 @@ faq:
   - q: "Is NeuroNook free? What does NeuroNook Plus include?"
     a: "NeuroNook is free to download. The free app includes daily check-ins, optional journal notes, Calendar history, exports, and reminders. Version 1.1 adds free Learning Center articles, the Today's House and Lock Screen widgets, and export as CSV, JSON, or PDF. Optional NeuroNook Plus, also coming in version 1.1, adds more mini-games, Trends charts, Live Weather on your street, daily iCloud Backup, the full-week Street Strip widget, all avatar hats and faces, and up to three custom questions."
   - q: "Which devices and languages does NeuroNook support?"
-    a: "NeuroNook runs on iPhone and iPad. The version on the App Store today needs iOS 18.2 or iPadOS 18.2 or later. Version 1.1 will need iOS 26 or iPadOS 26 or later. The app is in English today, with Spanish, Japanese and Chinese coming in version 1.1."
+    a: "NeuroNook runs on iPhone and iPad. An Android version is coming soon and is not available yet. The version on the App Store today needs iOS 18.2 or iPadOS 18.2 or later. Version 1.1 will need iOS 26 or iPadOS 26 or later. The app is in English today, with Spanish, Japanese and Chinese coming in version 1.1."
   - q: "Who created NeuroNook?"
     a: "NeuroNook was created by independent iOS developer Wesley Keetch (weskcode), who also builds privacy-first and ADHD-friendly utilities such as Nudge and CheatSheet."
 ct: faq
