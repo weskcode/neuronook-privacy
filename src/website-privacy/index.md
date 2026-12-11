@@ -66,4 +66,4 @@ If you email [Support](/support/) or send a privacy question, we receive your em
 
 ## Questions
 
-Email [weskcode@duck.com](mailto:weskcode@duck.com). If we change what we count, we will change this page first.
+Email [support@neuronook.app](mailto:support@neuronook.app). If we change what we count, we will change this page first.

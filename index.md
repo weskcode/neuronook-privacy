@@ -62,4 +62,4 @@ This policy covers the app. Our website, neuronook.app, uses its own cookieless 
 
 ## Contact
 
-Questions? Email [weskcode@duck.com](mailto:weskcode@duck.com).
+Questions? Email [support@neuronook.app](mailto:support@neuronook.app).
