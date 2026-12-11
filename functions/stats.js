@@ -1,5 +1,6 @@
 import homeTest from '../src/_data/homeTest.js';
 import { SECURITY_HEADERS } from './_lib/request.js';
+import { isStatsOwner } from './_lib/stats-access.js';
 import { judge, rate } from './_lib/verdict.js';
 
 const SHOWN = 25;
@@ -7,21 +8,6 @@ const RANGES = { 7: '7 days', 28: '28 days', 90: '90 days', all: 'All time' };
 const number = new Intl.NumberFormat('en');
 const percent = (part, whole) => whole ? `${(part / whole * 100).toFixed(1)}%` : '–';
 const escape = text => String(text).replace(/[&<>"']/g, char => `&#${char.charCodeAt(0)};`);
-
-async function allowed(request, password) {
-  if (!password || password.length < 16) return false;
-  const [scheme, value] = (request.headers.get('Authorization') || '').split(' ');
-  if (scheme !== 'Basic' || !value) return false;
-  let given = '';
-  try {
-    given = new TextDecoder().decode(Uint8Array.from(atob(value), char => char.charCodeAt(0)));
-  } catch {
-    return false;
-  }
-  const digest = async text => new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)));
-  const [left, right] = await Promise.all([digest(given.slice(given.indexOf(':') + 1)), digest(password)]);
-  return left.reduce((difference, byte, index) => difference | (byte ^ right[index]), 0) === 0;
-}
 
 const bar = (part, whole, label) =>
   `<svg class="bar" role="img" aria-label="${escape(label)}" height="10"><title>${escape(label)}</title><rect class="track" width="100%" height="10" rx="4"/><rect class="fill" width="${whole ? Math.max(part / whole * 100, part ? 1 : 0).toFixed(2) : 0}%" height="10" rx="4"/></svg>`;
@@ -127,10 +113,8 @@ export async function onRequestGet({ request, env }) {
     'Cache-Control': 'no-store',
     'X-Robots-Tag': 'noindex',
   };
-  if (!env.STATS_DB || !env.STATS_PASSWORD) return new Response('The results page is not set up.', { status: 503, headers });
-  if (!await allowed(request, env.STATS_PASSWORD)) {
-    return new Response('Sign in to see the results.', { status: 401, headers: { ...headers, 'WWW-Authenticate': 'Basic realm="NeuroNook results", charset="UTF-8"' } });
-  }
+  if (!await isStatsOwner(request, env)) return new Response('Not found.', { status: 404, headers });
+  if (!env.STATS_DB) return new Response('The results page is not set up.', { status: 503, headers });
 
   const today = new Date().toISOString().slice(0, 10);
   const asked = new URL(request.url).searchParams.get('days');

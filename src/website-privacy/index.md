@@ -2,7 +2,7 @@
 layout: page.njk
 title: Website Privacy
 seoTitle: "Website Privacy: What neuronook.app Counts | NeuroNook"
-description: What neuronook.app counts when you visit, what it never collects, and how to opt out. No cookies, no ads and no third-party trackers.
+description: What neuronook.app counts, how to opt out, and what we receive when you email support.
 updated: 2026-12-11
 ct: website-privacy
 ---
@@ -27,9 +27,9 @@ We keep daily totals, such as "40 views of the homepage" or "3 download taps fro
 
 Each one is a separate total, and nothing in the database links one to another. On a quiet day with a single visit, the totals for that day describe that one visit. They still hold no name, number or address for the visitor. If you reload a page, we count it again.
 
-A tap opens the App Store. Apple does not tell us who you are. It can show us how many downloads came from each page's link, once enough people have used that link.
+A tap opens the App Store. Apple does not tell us who you are. The counter records taps. It cannot see whether you install the app.
 
-## What we never do
+## What the counter and public pages do not do
 
 - Set cookies, or save anything in your browser.
 - Show ads, or load anything from another company.
@@ -46,7 +46,7 @@ We sometimes test versions of the animation at the top of the homepage. Everyone
 
 ## How long we keep the totals
 
-We keep daily totals for two years. The counter deletes older ones. Cloudflare can keep recovery copies of the database for up to 30 days after that.
+When the counter saves a new view or tap, it deletes totals older than two years. If the counter stops receiving events, older totals can stay in the database until counting resumes. Cloudflare can keep database recovery copies for up to 30 days.
 
 ## How to opt out
 
@@ -59,6 +59,10 @@ This switches off our counter only. Cloudflare still handles your visit, as desc
 Cloudflare delivers this website and holds the totals for us. Like any web host, it receives your IP address, the address of the page you open, your browser's name and version, and sometimes the site that linked to you. It uses them to send you pages and to block attacks, under its own [privacy policy](https://www.cloudflare.com/privacypolicy/).
 
 Cloudflare also keeps its own traffic statistics from its servers, such as requests by country and visitor numbers. We can see those totals in our Cloudflare account. They need no script or cookie, and the opt-out above does not change them.
+
+## If you email us
+
+We receive your email address, your message, and any details or attachments you include. We use that information to answer your question or troubleshoot your request. Please leave out journal entries and other sensitive information.
 
 ## Questions
 

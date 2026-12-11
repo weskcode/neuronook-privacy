@@ -60,6 +60,8 @@ for (const file of [...pages, ...variants]) {
     assert(!/noindex/i.test(html), `${file}: noindex here could remove the homepage from search`);
     assert(html.includes('name="pause"'), `${file}: the animation needs a pause control`);
     assert(html.includes(`ct=home-${arm}&`), `${file}: download links must name the homepage variant`);
+    assert.equal([...html.matchAll(/<img[^>]+src="\/assets\/v\/app-store-badge\.[0-9a-f]{8}\.svg"/g)].length, 1, `${file}: one official App Store badge required`);
+    assert(!html.includes('class="apple-mark"'), `${file}: standalone Apple logo`);
   }
   assert(html.includes('name="apple-itunes-app" content="app-id=6745560129"'), `${file}: smart banner missing`);
   assert(html.includes('rel="canonical" href="https://neuronook.app/'), `${file}: canonical missing`);
