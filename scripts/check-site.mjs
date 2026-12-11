@@ -85,7 +85,9 @@ for (const file of [...pages, ...variants]) {
   const withoutData = html.replace(/<script type="application\/ld\+json">[^<]*<\/script>/g, '').replace(COUNTER, '');
   assert(!/<script\b|<iframe\b|<embed\b|<style\b|\son\w+=/i.test(withoutData), `${file}: active or inline content`);
   assert(!/<\w[^>]*\sstyle\s*=/i.test(withoutData), `${file}: inline style attribute, which the CSP blocks`);
-  assert((html.match(/<input type="radio" name="pal-[^>]*>/g) || []).every(radio => radio.includes('tabindex="-1"')), `${file}: a mascot tap radio must stay out of the Tab order`);
+  const palRadios = html.match(/<input\b[^>]*\bname=["']?pal-[^>]*>/g) || [];
+  assert(palRadios.every(radio => /\btabindex=["']?-1\b/.test(radio)), `${file}: a mascot tap radio must stay out of the Tab order`);
+  assert(file !== 'index.html' || palRadios.length > 0, `${file}: the mascot tap radios are missing, so the Tab-order check has nothing to read`);
   const isNoIndex = file === '404.html';
   assert.equal(html.includes('application/ld+json'), !isNoIndex, `${file}: structured data presence mismatch`);
   if (!isNoIndex) {
