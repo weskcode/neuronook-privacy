@@ -148,3 +148,9 @@ Everything in `src/assets/scene/` is NeuroNook's own game art, resized to WebP w
 | `sun`, `moon`, `road` | `Sun`, `Moon` and a strip of `LightModeRoad` |
 
 The animation is an illustration. It is faster than the app and leaves out the app's screens. The house for each day follows the app's own rule: a higher check-in score draws a more complete house.
+
+### Watermarks and hero frames, December 11, 2026
+
+The eight website screenshots carry a small NeuroNook wordmark. The WebP and AVIF thumbnails and the 960 px WebP previews contain the mark in the image pixels. The original app captures are the unmarked source.
+
+The Calendar uses a Sage iPhone 17 frame. The neighborhood uses a Black iPhone 18 Pro frame. Day detail uses a Cloud White iPhone Air frame. The 480 and 720 px WebP composites use [Screeny’s iPhone frames](https://getscreeny.app/frames) and the same watermarked captures. The enlarged views show the unframed 960 px images. Screeny lists the bezels as free for mockups, store listings, posts, and client work. We checked the terms on December 11, 2026. The website ships the composed screenshots. [Screeny’s usage terms](https://getscreeny.app/frames#using-these)
