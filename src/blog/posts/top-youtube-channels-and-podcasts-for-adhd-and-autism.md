@@ -1,9 +1,11 @@
 ---
 title: Top YouTube Channels, Podcasts, and Resources for ADHD & Autism
-description: A curated roundup of trusted YouTube channels, podcasts, and educational resources for ADHD, autism, and AuDHD adults—plus how NeuroNook brings brief guides into your daily routine.
+seoTitle: Best ADHD and Autism YouTube Channels and Podcasts
+description: Trusted YouTube channels, podcasts and learning resources for adults with ADHD, autism or both, with a short note on what each one is good for.
 date: 2026-11-13
-updated: 2026-11-13
+updated: 2026-12-10
 keywords: ADHD YouTube channels, autism YouTube channels, ADHD podcasts, neurodivergent resources, AuDHD creators, NeuroNook
+ct: note-channels
 ---
 
 Finding clear, practical, and neurodiversity-affirming information online can take a lot of sifting. Whether you are newly exploring ADHD, autism, or AuDHD—or just looking for everyday strategies that respect how your brain works—these creators, podcasts, and resources are a solid place to start.

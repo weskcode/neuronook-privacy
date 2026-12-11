@@ -1,9 +1,11 @@
 ---
 title: "How to Start a Mood Journal When You Hate Writing"
+seoTitle: How to Start a Mood Journal If You Hate Writing
 description: You can keep a mood journal without writing paragraphs. Five low-effort ways to log your mood, and tips for a habit that takes under a minute a day.
 date: 2026-11-15
-updated: 2026-11-15
+updated: 2026-12-10
 keywords: how to start a mood journal, mood journal without writing, journaling without writing, mood tracker for people who hate journaling, easy mood journal, NeuroNook
+ct: note-no-writing
 ---
 
 Many mood journals ask for a paragraph a day. If writing feels like a chore, that is the first thing you will drop. A mood journal does not need sentences. It needs the same small record, made on most days.
@@ -48,4 +50,4 @@ Every finished check-in adds a house to your seven-day neighborhood, and the Cal
 
 NeuroNook is free to start. NeuroNook Plus is an optional subscription that adds more mini-games, Trends charts, and other extras. Your journal stays on your device, and you do not need an account.
 
-NeuroNook is for personal reflection and general wellness. It is not a medical device and does not diagnose or treat anything. You can get it on the [App Store]({{ site.appStoreUrl }}).
+NeuroNook is for personal reflection and general wellness. It is not a medical device and does not diagnose or treat anything. You can get it on the [App Store]({{ ct | storeLink }}).

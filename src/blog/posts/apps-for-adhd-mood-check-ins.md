@@ -1,9 +1,11 @@
 ---
 title: Best Apps for ADHD When You Keep Quitting Mood Journals
+seoTitle: Best ADHD Apps When You Keep Quitting Journals
 description: A practical guide to choosing an ADHD-friendly mood check-in or journaling app when blank pages, long forms, and rigid streaks keep making you quit.
 date: 2026-11-11
-updated: 2026-11-13
+updated: 2026-12-10
 keywords: apps for ADHD, ADHD mood tracker, ADHD journal app, best ADHD apps iPhone, daily check-in app ADHD, NeuroNook
+ct: note-adhd-apps
 ---
 
 If you have ADHD and a graveyard of half-used journaling apps on your phone, you are not undisciplined—most trackers were simply designed around steady executive function and long written entries.
@@ -23,7 +25,7 @@ Before downloading another app, look for four practical traits that reduce drop-
 
 Different brains click with different formats. These are the main approaches worth trying on iPhone and iPad:
 
-- **Tactile & playful check-ins ([NeuroNook]({{ site.appStoreUrl }})):** Built specifically to skip the blank page, [NeuroNook](/adhd/) turns nine daily questions about sleep, stress, mood, motivation, connection, and energy into quick construction mini-games. Every check-in adds a house to a seven-day neighborhood street, notes are optional, and all journal data stays on your device.
+- **Tactile & playful check-ins ([NeuroNook]({{ ct | storeLink }})):** Built specifically to skip the blank page, [NeuroNook](/adhd/) turns nine daily questions about sleep, stress, mood, motivation, connection, and energy into quick construction mini-games. Every check-in adds a house to a seven-day neighborhood street, notes are optional, and all journal data stays on your device.
 - **One-tap micro-trackers (like Daylio):** Good if you want fast icon-based mood logging with custom activity tags and quick daily snapshots.
 - **Emotion-word grids (like How We Feel):** Helpful when you struggle to name what you are feeling and want a clean visual vocabulary to narrow down an emotion.
 - **Built-in system tools (Apple Health State of Mind):** Convenient if you already live inside Apple Health and want simple pleasant-to-unpleasant check-ins alongside sleep data.

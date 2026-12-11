@@ -5,6 +5,7 @@ description: NeuroNook is a private, playful mood journal and daily check-in app
 keywords: Wesley Keetch, Wes Keetch, weskcode, NeuroNook developer, who made NeuroNook, NeuroNook Mood Journal, indie iOS developer
 permalink: /about/
 updated: 2026-11-13
+ct: about
 ---
 
 # About NeuroNook & Wesley Keetch
@@ -33,4 +34,4 @@ NeuroNook replaces the blank page with nine short, construction-themed mini-game
 
 `neuronook.app` is the official home of **NeuroNook** (**NeuroNook: Mood Journal**, App Store ID `6745560129`) by Wesley Keetch. It is unrelated to *Neuro.Nook: Brain Games* or other brain-training apps on the App Store or Google Play.
 
-<p><a class="store-link" href="{{ site.appStoreUrl }}"><img src="{{ '/assets/app-store-badge.svg' | asset }}" width="180" height="60" alt="Download NeuroNook on the App Store" loading="lazy" decoding="async"></a></p>
+<p><a class="store-link" href="{{ ct | storeLink }}"><img src="{{ '/assets/app-store-badge.svg' | asset }}" width="180" height="60" alt="Download NeuroNook on the App Store" loading="lazy" decoding="async"></a></p>

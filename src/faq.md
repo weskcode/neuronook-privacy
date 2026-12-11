@@ -1,7 +1,8 @@
 ---
 layout: page.njk
 title: Frequently Asked Questions
-description: Common questions about NeuroNook, including ADHD-friendly daily check-ins, on-device privacy, NeuroNook Plus pricing, iPad and Spanish support, and developer Wesley Keetch.
+seoTitle: "NeuroNook FAQ: ADHD, Privacy, Pricing and Devices"
+description: Answers about NeuroNook for ADHD, on-device privacy, what is free and what Plus adds, supported devices and languages, and who makes the app.
 keywords: NeuroNook FAQ, is NeuroNook good for ADHD, NeuroNook vs Neuro.Nook Brain Games, NeuroNook privacy, Wesley Keetch NeuroNook
 permalink: /faq/
 updated: 2026-12-10
@@ -15,11 +16,12 @@ faq:
   - q: "Does NeuroNook store my journal in the cloud or track me?"
     a: "Not unless you turn on optional iCloud Backup. By default, your check-ins, scores, and journal notes stay on your device, protected by iOS file encryption; if you enable iCloud Backup, a copy goes to your own private iCloud. NeuroNook has no user accounts, no ads, and no analytics SDKs of its own. Optional Live Weather sends a rounded location to Apple WeatherKit, and optional Plus subscriptions are verified via StoreKit and RevenueCat."
   - q: "Is NeuroNook free? What does NeuroNook Plus include?"
-    a: "NeuroNook is free to download and includes daily check-ins, optional journal notes, Calendar history, trends, Learning Center articles, JSON/PDF exports, Today's House and Lock Screen widgets, and reminders. Optional NeuroNook Plus adds Live Weather on your street, the full-week Street Strip widget, all avatar hats and faces, and up to three custom questions."
+    a: "NeuroNook is free to download and includes daily check-ins, optional journal notes, Calendar history, Learning Center articles, JSON/PDF exports, Today's House and Lock Screen widgets, and reminders. Optional NeuroNook Plus, coming in version 1.1, adds more mini-games, Trends charts, Live Weather on your street, daily iCloud Backup, the full-week Street Strip widget, all avatar hats and faces, and up to three custom questions."
   - q: "Which devices and languages does NeuroNook support?"
-    a: "NeuroNook supports iPhone and iPad running iOS 26.0 or iPadOS 26.0 or later, and is localized in both English and Spanish following your system language."
+    a: "NeuroNook supports iPhone and iPad running iOS 26.0 or iPadOS 26.0 or later. The app is in English today, with Spanish, Japanese and Chinese coming in version 1.1."
   - q: "Who created NeuroNook?"
     a: "NeuroNook was created by independent iOS developer Wesley Keetch (weskcode), who also builds privacy-first and ADHD-friendly utilities such as Nudge and CheatSheet."
+ct: faq
 ---
 
 # Frequently Asked Questions
@@ -33,4 +35,4 @@ faq:
 
 Still have a question? Visit [Support](/support/) or learn more [about NeuroNook and Wesley Keetch](/about/).
 
-<p><a class="store-link" href="{{ site.appStoreUrl }}"><img src="{{ '/assets/app-store-badge.svg' | asset }}" width="180" height="60" alt="Download NeuroNook on the App Store" loading="lazy" decoding="async"></a></p>
+<p><a class="store-link" href="{{ ct | storeLink }}"><img src="{{ '/assets/app-store-badge.svg' | asset }}" width="180" height="60" alt="Download NeuroNook on the App Store" loading="lazy" decoding="async"></a></p>

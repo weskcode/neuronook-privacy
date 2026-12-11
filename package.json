@@ -6,7 +6,7 @@
     "build": "eleventy",
     "start": "eleventy --serve",
     "check": "node scripts/check-site.mjs",
-    "test": "node --test scripts/build.test.mjs"
+    "test": "node --test scripts/*.test.mjs"
   },
   "devDependencies": {
     "@11ty/eleventy": "^3.1.2"

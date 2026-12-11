@@ -133,6 +133,15 @@ summary:focus-visible {
   scroll-margin-top: 88px;
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 img {
   max-width: 100%;
   height: auto;
@@ -1179,6 +1188,15 @@ figcaption {
 .store-link img {
   width: 180px;
   height: 60px;
+}
+
+.read-next {
+  margin-top: 2.5rem;
+}
+
+.read-next h2 {
+  margin: 0 0 .5rem;
+  font-size: 1.3rem;
 }
 
 .post-cta {

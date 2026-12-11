@@ -1,9 +1,11 @@
 ---
 title: "25 Daily Check-In Questions to Ask Yourself (Sleep, Stress, Mood and More)"
+seoTitle: 25 Daily Check-In Questions to Ask Yourself
 description: 25 short daily check-in questions on sleep, stress, mood, motivation, social connection and energy, with tips to answer them in about a minute.
 date: 2026-11-15
-updated: 2026-11-15
+updated: 2026-12-10
 keywords: daily check-in questions, self check-in questions, daily self check-in, mood check-in questions, journal questions, daily reflection questions, NeuroNook
+ct: note-questions
 ---
 
 A daily check-in is a short set of questions you ask yourself at about the same time each day. The questions below cover six areas: sleep, stress, mood, motivation, social connection and energy. Pick a few, or use all 25.
@@ -76,4 +78,4 @@ Instead of typing, you answer by playing a short construction mini-game, such as
 
 ![The NeuroNook Calendar, with one house for each day of the month](/assets/calendar.webp)
 
-NeuroNook is for personal reflection and general wellness. It is not a medical device and does not diagnose or treat anything. You can get it on the [App Store]({{ site.appStoreUrl }}).
+NeuroNook is for personal reflection and general wellness. It is not a medical device and does not diagnose or treat anything. You can get it on the [App Store]({{ ct | storeLink }}).

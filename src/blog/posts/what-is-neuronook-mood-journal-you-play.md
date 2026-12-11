@@ -1,9 +1,11 @@
 ---
 title: "What Is NeuroNook? A Mood Journal You Play on iPhone and iPad"
+seoTitle: "What Is NeuroNook? The Mood Journal You Play"
 description: NeuroNook is a private mood journal for iPhone and iPad. You answer nine short construction mini-games each day and watch a neighborhood of houses grow.
 date: 2026-11-15
-updated: 2026-11-15
+updated: 2026-12-10
 keywords: NeuroNook, NeuroNook app, NeuroNook Mood Journal, what is NeuroNook, mood journal iPhone, daily check-in app, private mood journal
+ct: note-what-is
 ---
 
 NeuroNook (listed as NeuroNook: Mood Journal on the App Store) is a daily check-in journal for iPhone and iPad. You answer nine questions by playing short construction mini-games, and each finished check-in adds a house to your street.
@@ -28,9 +30,9 @@ You can look back at a day, read the note you left, and export your journal when
 
 ## What is free and what is Plus
 
-The core app is free. It includes the daily check-in with 10 mini-games, optional notes, Calendar history, exports, the Today's House widget, Lock Screen widgets, reminders you set yourself, and the reading guides in the Learning Center.
+The core app is free. It includes the daily check-in with 7 mini-games, optional notes, Calendar history, exports, the Today's House widget, Lock Screen widgets, reminders you set yourself, and the reading guides in the Learning Center.
 
-NeuroNook Plus is an optional subscription, monthly or yearly. It adds 14 more mini-games, Live Weather on your street, the Street Strip widget with your last seven days, Trends charts of your check-ins, a daily backup to your own private iCloud, every hat and face for your avatar, and up to three questions of your own. The app shows the price and any free trial before you subscribe.
+NeuroNook Plus is an optional subscription, monthly or yearly, that comes with version 1.1. It adds 28 more mini-games, Live Weather on your street, the Street Strip widget with your last seven days, Trends charts of your check-ins, a daily backup to your own private iCloud, every hat and face for your avatar, and up to three questions of your own. The app shows the price and any free trial before you subscribe.
 
 ## Privacy
 
@@ -42,8 +44,8 @@ Two apps have similar names. NeuroNook: Mood Journal is the app described here. 
 
 ## Who it is for
 
-I made NeuroNook first for neurodiverse people, and for anyone who has tried a mood journal and quit. It works on iPhone and iPad with iOS 26 or later, in English and Spanish, and follows your system language.
+I made NeuroNook first for neurodiverse people, and for anyone who has tried a mood journal and quit. It works on iPhone and iPad with iOS 26 or later. The app is in English today, with Spanish, Japanese and Chinese coming in version 1.1.
 
 NeuroNook is for personal reflection and general wellness. It is not a medical device, and it does not diagnose or treat anything.
 
-You can find it on the [App Store]({{ site.appStoreUrl }}).
+You can find it on the [App Store]({{ ct | storeLink }}).

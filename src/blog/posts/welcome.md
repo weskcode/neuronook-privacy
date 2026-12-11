@@ -1,9 +1,11 @@
 ---
 title: "Meet NeuroNook: A Private Wellness Journal for No-Blank-Page Days"
+seoTitle: "Meet NeuroNook: A Mood Journal With No Blank Page"
 description: How Wesley Keetch built NeuroNook—a playful, on-device mood journal and daily check-in app for iPhone and iPad that replaces blank pages with quick mini-games.
 date: 2026-10-29
-updated: 2026-11-13
+updated: 2026-12-10
 keywords: NeuroNook, NeuroNook app, Wesley Keetch, weskcode, mood journal iPhone, private wellness journal, daily check-in app
+ct: note-welcome
 ---
 
 Most mood journals fail for a simple reason: they ask you to start from nothing on the exact days when you have the least energy to spare.
@@ -24,6 +26,6 @@ When you finish, your answers add an illustrated house to your seven-day neighbo
 
 ## Who builds NeuroNook
 
-NeuroNook is developed independently by [Wesley Keetch](/about/) (`@weskcode`) for iPhone and iPad (iOS 26.0 or later), with English and Spanish support and system Reduce Motion support.
+NeuroNook is developed independently by [Wesley Keetch](/about/) (`@weskcode`) for iPhone and iPad (iOS 26.0 or later), with system Reduce Motion support. The app is in English today, with Spanish, Japanese and Chinese coming in version 1.1.
 
 If you ever need help or want to share feedback, you can reach me anytime on the [Support](/support/) page or follow updates via [RSS](/feed.xml).

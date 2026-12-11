@@ -1,9 +1,11 @@
 ---
 title: Why Blank-Page Journals Fail ADHD Brains (And What Works Instead)
-description: Executive dysfunction, task paralysis, and trouble naming feelings make blank-page journals hard for ADHD brains. Here is what low-friction daily check-ins look like instead.
+seoTitle: Why Blank-Page Journals Fail ADHD Brains
+description: Task paralysis and trouble naming feelings make blank-page journals hard with ADHD. See what a low-friction daily check-in looks like instead.
 date: 2026-11-12
-updated: 2026-11-13
+updated: 2026-12-10
 keywords: ADHD journaling, blank page anxiety, executive dysfunction journal, no blank page mood tracker, ADHD check-in app, NeuroNook
+ct: note-blank-page
 ---
 
 You buy a fresh notebook or download a beautifully minimal journal app. You write two thoughtful entries, skip a chaotic Wednesday, feel a wave of guilt on Friday, and never open it again.

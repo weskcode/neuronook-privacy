@@ -1,0 +1,51 @@
+{%- macro art(name, class) %}{% set box = { brick: [120, 77], hammer: [120, 122], nail: [50, 100], pipe: [140, 50], moon: [160, 172], sun: [160, 160], mascot: [215, 219] }[name] or ([215, 219] if 'face' in name else [440, 440]) %}<img{% if class %} class="{{ class }}"{% endif %} src="{{ ('/assets/scene/' + name + '.webp') | asset }}" width="{{ box[0] }}" height="{{ box[1] }}" alt="" decoding="async">{% endmacro -%}
+{%- macro dots(count) %}{% for dot in range(count) %}<i></i>{% endfor %}{% endmacro -%}
+{%- set days = [
+  { key: 'lot', house: 'lot', face: 'face-curious', kicker: 'Before your check-in', title: 'How’s your foundation today?', text: 'Let’s check in.', brick: 'Empty lot' },
+  { key: 'tough', house: 'house-a-tough', face: 'face-hopeful', kicker: 'Score under 4', title: 'A Tough Day', text: 'Your house might need some care today. Go gently with yourself.', brick: 'Tough day' },
+  { key: 'steady', house: 'house-a-steady', face: 'face-happy', kicker: 'Score 4 to under 8', title: 'A Steady Day', text: 'Your house is holding steady. Keep it up!', brick: 'Steady day' },
+  { key: 'great', house: 'house-a-great', face: 'face-very-happy', kicker: 'Score 8 to 10', title: 'A Great Day', text: 'A strong little house for today!', brick: 'Great day' }
+] -%}
+{%- set week = [
+  { day: 'Mon', house: 'house-a-steady', lit: true },
+  { day: 'Tue', house: 'house-b-great', lit: true },
+  { day: 'Wed', house: 'house-c-tough' },
+  { day: 'Thu', house: 'house-d-great', lit: true },
+  { day: 'Fri', house: 'house-e-steady', lit: true },
+  { day: 'Sat', house: 'house-a-great', lit: true },
+  { day: 'Today', house: 'lot' }
+] -%}
+{%- macro house(day) %}{{ art(day.house) }}
+  {%- if day.key == 'lot' %}<svg class="plan" viewBox="0 0 100 100"><path pathLength="1" d="M4 96V34L50 5L96 34V96Z"/><path pathLength="1" d="M40 93V60H60V93M12 45H33V65H12ZM69 55H89V75H69Z"/></svg>
+  {%- elif day.key == 'tough' %}<div class="cloud"><b></b>{{ dots(5) }}</div>
+  {%- elif day.key == 'great' %}{{ art('house-a-great-lit', 'glow') }}{% for star in range(7) %}<svg class="star" viewBox="0 0 20 20"><path d="M10 0L12.6 7.4L20 10L12.6 12.6L10 20L7.4 12.6L0 10L7.4 7.4Z"/></svg>{% endfor %}
+  {%- endif %}{% endmacro -%}
+{%- macro props() %}<div class="props">{% for prop in ['brick', 'nail', 'pipe', 'hammer', 'brick'] %}<i>{{ art(prop) }}</i>{% endfor %}</div>{% endmacro -%}
+{%- macro caption(day, class) %}<div class="cap {{ class }}"><span>{{ day.kicker }}</span><strong>{{ day.title }}</strong><p>{{ day.text }}</p></div>{% endmacro -%}
+{%- macro loop() %}<div class="scene auto"><div class="house"><div class="land">{% for day in days %}<div class="v v{{ loop.index0 }}">{{ house(day) }}</div>{% endfor %}</div><div class="dust">{{ dots(12) }}</div>{{ props() }}</div><div class="nook"><div class="hop">{{ art('mascot') }}{% for day in days %}{{ art(day.face, 'v v' + loop.index0) }}{% endfor %}</div></div></div>{% endmacro -%}
+{%- macro captions() %}<div class="caps auto" aria-hidden="true">{% for day in days %}{{ caption(day, 'v v' + loop.index0) }}{% endfor %}</div>{% endmacro -%}
+<figure class="show show-{{ arm }}">
+  <div class="stage" aria-hidden="true">
+    <div class="sky"><div class="sun">{{ art('sun') }}</div><u class="puff puff-1"></u><u class="puff puff-2"></u></div><div class="grass"></div><div class="road"></div>
+    {%- if arm == 'a' %}
+    {{ loop() }}
+    {%- elif arm == 'b' %}
+    <div class="all-four">{{ loop() }}</div>
+    {% for day in days %}<div class="scene one s-{{ day.key }}"><div class="house"><div class="land"><div>{{ house(day) }}</div></div><div class="dust">{{ dots(12) }}</div>{{ props() }}</div><div class="nook"><div class="hop">{{ art('mascot') }}{{ art(day.face) }}</div></div></div>{% endfor %}
+    {%- else %}
+    <div class="row">{% for lot in week %}<div class="lot"><div class="drop">{{ art(lot.house) }}</div><div class="dust">{{ dots(12) }}</div></div>{% endfor %}</div>
+    <div class="night"></div><div class="moon">{{ art('moon') }}</div><div class="stars">{{ dots(16) }}</div>
+    <div class="row">{% for lot in week %}<div class="lot">{% if lot.lit %}{{ art(lot.house + '-lit', 'lit') }}{% endif %}<em>{{ lot.day }}</em></div>{% endfor %}</div>
+    {%- endif %}
+  </div>
+  {%- if arm == 'a' %}
+  {{ captions() }}
+  {%- elif arm == 'b' %}
+  <div class="caps"><div class="all-four">{{ captions() }}</div>{% for day in days %}{{ caption(day, 'one s-' + day.key) }}{% endfor %}</div>
+  <fieldset><legend class="sr-only">Pick a day</legend>{% for day in days %}<label class="brick"><input type="radio" name="day" value="{{ day.key }}">{{ day.brick }}</label>{% endfor %}<label class="brick"><input type="radio" name="day" value="auto" checked>Play all four</label></fieldset>
+  {%- else %}
+  <div class="caps"><div class="cap"><span>Your week</span><strong>A week becomes a neighborhood</strong><p>Even a tough day still gets a house.</p></div></div>
+  {%- endif %}
+  <label class="pause"><input type="checkbox" name="pause">Pause motion</label>
+  <figcaption class="sr-only">{% if arm == 'c' %}A cartoon of one week in NeuroNook. Each day drops a house onto the street, and the windows light up at night.{% else %}A cartoon of one house in NeuroNook. A check-in turns the empty lot into a battered, a patched or a finished house, to match the day.{% endif %}</figcaption>
+</figure>

@@ -1,7 +1,10 @@
 ---
 layout: page.njk
 title: Privacy Policy
-description: How NeuroNook stores your journal on your device and handles optional iCloud Backup, weather and purchases.
+seoTitle: "NeuroNook Privacy Policy: How the App Handles Your Data"
+description: How the NeuroNook app keeps your journal on your device, and how it handles optional iCloud Backup, Live Weather and purchases.
+updated: 2026-11-18
+ct: privacy
 ---
 
 # Privacy

@@ -20,7 +20,6 @@ const personNode = {
     site.author.profiles.x,
     site.author.profiles.linkedin,
     site.author.profiles.littlelink,
-    site.appStoreUrl,
   ],
 };
 
@@ -47,7 +46,7 @@ const appNode = {
   operatingSystem: 'iOS 26.0 or later, iPadOS 26.0 or later',
   applicationCategory: 'HealthApplication',
   applicationSubCategory: 'Mood Journal & Wellness Check-In',
-  inLanguage: ['en', 'es'],
+  inLanguage: 'en',
   isAccessibleForFree: true,
   author: { '@id': `${site.url}/#person` },
   creator: { '@id': `${site.url}/#person` },
@@ -58,9 +57,9 @@ const appNode = {
     'Nine quick construction-themed mini-games covering sleep, stress, mood, motivation, social connection, and energy',
     'No blank-page pressure with optional private journal notes',
     'Seven-day illustrated neighborhood street that grows with each completed check-in',
-    'Calendar view, wellness trends, and built-in Learning Center with ADHD Support and Autism Awareness guides',
+    'Calendar view and built-in Learning Center with ADHD Support and Autism Awareness guides',
     'Local-first on-device storage with no accounts, no ads, and no tracking',
-    'Reduce Motion accessibility support and full English and Spanish localization',
+    'Reduce Motion accessibility support',
     'Home Screen and Lock Screen widgets, gentle reminders, and JSON or PDF export',
   ],
   image: `${site.url}/assets/social.png`,

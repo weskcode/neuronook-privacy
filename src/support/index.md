@@ -1,7 +1,10 @@
 ---
 layout: page.njk
 title: Support
-description: Get help with NeuroNook, report a bug, or ask a privacy question.
+seoTitle: NeuroNook Support for iPhone and iPad
+description: Get help with the NeuroNook mood journal app. Email us about a problem, a bug or a privacy question, and see what to include so we can help.
+updated: 2026-11-20
+ct: support
 ---
 
 # Support

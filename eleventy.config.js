@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { buildJsonLdGraph } from './src/_data/jsonLd.js';
+import site from './src/_data/site.json' with { type: 'json' };
 
 function minifyCss(source) {
   let out = '';
@@ -68,7 +69,7 @@ export default function (eleventyConfig) {
 
   function readAsset(rel) {
     const buffer = readFileSync(path.join('src', 'assets', rel));
-    if (rel !== 'site.css') return buffer;
+    if (path.extname(rel) !== '.css') return buffer;
     const rewritten = buffer.toString('utf8').replace(
       /url\((['"]?)(\/assets\/(?!v\/)[^)'"]+)\1\)/g,
       (match, quote, assetPath) => `url(${quote}${versionAsset(assetPath)}${quote})`
@@ -129,6 +130,19 @@ export default function (eleventyConfig) {
   });
 
   eleventyConfig.addFilter('asset', versionAsset);
+
+  // The three notes after this one, then around to the first, so every note gets links.
+  eleventyConfig.addFilter('readNext', (posts, url) => {
+    const here = posts.findIndex(post => post.url === url);
+    return [1, 2, 3].map(step => posts[(here + step) % posts.length]);
+  });
+
+  // App Store Connect reports a campaign (`ct`) only when the provider token (`pt`) is also there.
+  eleventyConfig.addFilter('storeLink', campaign => {
+    if (!/^[a-z0-9-]{1,30}$/.test(campaign || '')) throw new Error(`App Store link needs a campaign name in \`ct\`, got: ${campaign}`);
+    const provider = site.appStoreProvider ? `pt=${site.appStoreProvider}&` : '';
+    return `${site.appStoreUrl}?${provider}ct=${campaign}&mt=8`;
+  });
 
   eleventyConfig.addPassthroughCopy({ 'src/assets': 'assets' });
   eleventyConfig.addPassthroughCopy({ 'src/_headers': '_headers' });
