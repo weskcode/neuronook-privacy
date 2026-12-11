@@ -1,9 +1,11 @@
 ---
 title: Top YouTube Channels, Podcasts, and Resources for ADHD & Autism
-description: A curated roundup of trusted YouTube channels, podcasts, and educational resources for ADHD, autism, and AuDHD adults—plus how NeuroNook brings brief guides into your daily routine.
+seoTitle: Best ADHD and Autism YouTube Channels and Podcasts
+description: Trusted YouTube channels, podcasts and learning resources for adults with ADHD, autism or both, with a short note on what each one is good for.
 date: 2026-11-13
-updated: 2026-11-13
+updated: 2026-12-10
 keywords: ADHD YouTube channels, autism YouTube channels, ADHD podcasts, neurodivergent resources, AuDHD creators, NeuroNook
+ct: note-channels
 ---
 
 Finding clear, practical, and neurodiversity-affirming information online can take a lot of sifting. Whether you are newly exploring ADHD, autism, or AuDHD—or just looking for everyday strategies that respect how your brain works—these creators, podcasts, and resources are a solid place to start.
@@ -25,6 +27,6 @@ Finding clear, practical, and neurodiversity-affirming information online can ta
 
 Good information helps you understand *why* certain days feel heavy—and a gentle daily check-in helps you notice your own patterns over time.
 
-Inside [NeuroNook](/adhd/), the built-in **Learning Center** includes short, readable guides on topics like *ADHD Support* and *Autism Awareness* right alongside your daily construction-game check-ins, Calendar history, and Trends—all kept privately on your iPhone or iPad by [Wesley Keetch](/about/).
+[NeuroNook](/adhd/), the mood journal I make, asks nine short questions a day and stores your answers on your iPhone or iPad. Version 1.1 adds a **Learning Center** with short guides on topics like *ADHD Support* and *Autism Awareness*. You can read more about me on the [about page](/about/).
 
 *Note: Educational creators, podcasts, and wellness apps like NeuroNook are great companions for self-understanding, not a substitute for professional medical or clinical care.*

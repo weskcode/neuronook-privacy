@@ -1,6 +1,6 @@
 # NeuroNook website
 
-A static Eleventy site for https://neuronook.app. The generated pages use no client-side JavaScript, cookies, analytics, external fonts, embeds, or CDN assets. Eleventy is the only direct dependency.
+An Eleventy site for https://neuronook.app. The pages use no cookies, external fonts, embeds, or CDN assets. The only client-side script is our own visit counter, `src/assets/count.js`. Three small Cloudflare Pages Functions pick the homepage option, store the counts and show the results. `docs/website-counter.md` covers setup, limits and the kill switch. Eleventy is the only direct dependency.
 
 ## Build locally
 
@@ -13,7 +13,7 @@ npm run check
 npm test
 ```
 
-`npm test` covers the asset filter, the CSS minifier and the site checks in a temporary folder. Output is written to `_site/`. `npm start` runs Eleventy's local development server; its development reload script is never part of the production build.
+`npm test` covers the asset filter, the CSS minifier, the Functions, and the site checks in a temporary folder. Output is written to `_site/`. `npm start` runs Eleventy's local development server; its development reload script is never part of the production build.
 
 ## Cloudflare Pages settings
 
@@ -26,9 +26,10 @@ npm test
 | Build command | `npx @11ty/eleventy` |
 | Build output directory | `_site` |
 | Environment variable | `NODE_VERSION=22` |
-| Functions / bindings / secrets | None |
+| Functions | `functions/`, on `/`, `/count` and `/stats` only (`src/_routes.json`) |
+| Bindings and secrets | `STATS_DB` and `STATS_PASSWORD`, see `docs/website-counter.md` |
 
-Leave Cloudflare Web Analytics, Zaraz, Rocket Loader, Email Address Obfuscation, Auto Minify JavaScript (if available), and every other script-injecting feature disabled. Do not enable challenges for ordinary visitors. Serve the static output directly, including `_headers` and `404.html`. No GitHub Actions workflow is needed.
+Leave Cloudflare Web Analytics, Zaraz, Rocket Loader, Email Address Obfuscation, Auto Minify JavaScript (if available), and every other script-injecting feature disabled. Do not enable challenges for ordinary visitors. Serve every other address directly from the static output, including `_headers` and `404.html`. No GitHub Actions workflow is needed.
 
 ### Connect neuronook.app
 
@@ -37,7 +38,7 @@ Leave Cloudflare Web Analytics, Zaraz, Rocket Loader, Email Address Obfuscation,
 3. Wait for the domain and HTTPS certificate to become active. Confirm `/`, `/privacy/`, `/support/`, `/blog/`, `/changelog/`, `/feed.xml`, and an unknown URL. Check the response headers and confirm the Network panel shows only same-origin assets with no cookies.
 4. Keep GitHub Pages enabled on `main`, root `/`, with no custom domain. This PR preserves the full old privacy and support pages. Their shared Jekyll layout has the canonical URLs and a meta-refresh gated by `redirects_enabled`, initially `false`. Merge the site PR only with owner approval, then let Cloudflare build `main` and verify the custom domain. The old pages keep serving their original content throughout this setup.
 5. Only after both new destination pages return successful HTTPS responses, prepare a separate activation PR changing `_config.yml` to `redirects_enabled: true`. Get owner approval to merge that activation PR. This enables meta-refresh redirects at the old GitHub Pages root and `/support/` while retaining the full original content as fallback. Verify both legacy URLs afterward. Do not enable the switch before the new domain is live.
-6. Check the visible email links on Support and Privacy and confirm no `/cdn-cgi/` scripts, email-obfuscation markup, analytics, cookies, or third-party requests were injected. A CSP that blocks injected scripts does not replace turning the injection features off.
+6. Check the visible email links on Support and Privacy and confirm no `/cdn-cgi/` scripts, email-obfuscation markup, third-party analytics, cookies, or third-party requests were injected. A CSP that blocks injected scripts does not replace turning the injection features off.
 
 ### Launch gate and account settings
 
@@ -53,10 +54,11 @@ References: [Eleventy on Cloudflare Pages](https://developers.cloudflare.com/pag
 
 ## Edit content
 
-- Landing page: `src/index.njk`; shared styles: `src/assets/site.css`.
+- Landing page: the markup is in `src/_includes/home.njk`. `src/index.njk` builds one copy for each homepage option in `src/_data/homeTest.js`; the first option is `/`. Animation: `src/_includes/scene.njk` and `src/assets/scene.css`. Shared styles: `src/assets/site.css`.
+- App Store links: set `ct` in the page's front matter. See `docs/seo-plan.md` for the main query of each page and the lines to change when the app ships a new version.
 - Privacy and support: `src/privacy/index.md`, `src/support/index.md`. The approved table-first rewrite is mapped against the original disclosures in `docs/privacy-disclosures.md`. Original documents remain archived in `legacy/`; current and legacy fallback bodies stay identical. Both use the public support alias. The support page’s `../` privacy link works in the legacy fallback and renders as `/privacy/` on the new site.
-- Blog: add Markdown files in `src/blog/posts/` with `title`, `description`, and `date` front matter. The directory data supplies the layout, collection, and URL. The index, RSS summaries, and sitemap update on build. The welcome entry is explicitly a placeholder.
+- Blog: add Markdown files in `src/blog/posts/` with `title`, `description`, and `date` front matter. The directory data supplies the layout, collection, and URL. The index, RSS summaries, and sitemap update on build.
 - Changelog: `src/changelog.md` is generated. Edit `CHANGELOG.md` in the NeuroNook app repository, then run its `Scripts/sync-changelog.sh <this-checkout>`. Do not edit this copy by hand.
 - Shared metadata: `src/_includes/base.njk` and `src/_data/site.json`.
 
-Keep all assets local. See `ASSETS.md` for screenshot provenance and Apple's badge source. `npm run check` checks output links, metadata, zero active content, and archived original integrity and current/legacy copy consistency. Lighthouse and responsive browser checks should also run when changing templates or CSS; their tools are not site dependencies.
+Keep all assets local. See `ASSETS.md` for screenshot provenance and Apple's badge source. `npm run check` checks output links, metadata, no active content except the counter, and archived original integrity and current/legacy copy consistency. Lighthouse and responsive browser checks should also run when changing templates or CSS; their tools are not site dependencies.

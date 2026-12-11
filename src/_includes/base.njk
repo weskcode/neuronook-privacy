@@ -1,24 +1,23 @@
-<!doctype html>
+{% set path = '/' if home else page.url %}<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <link rel="stylesheet" href="{{ '/assets/site.css' | asset }}">
-  {% if home %}<link rel="preload" as="image" type="image/avif" href="{{ '/assets/neighborhood-day-640.avif' | asset }}" fetchpriority="high">{% endif %}
+  {% if home %}<link rel="stylesheet" href="{{ '/assets/scene.css' | asset }}">{% endif %}
   <link rel="preload" href="{{ '/assets/fonts/quicksand-bold.woff2' | asset }}" as="font" type="font/woff2" crossorigin>
   {% if not home %}<link rel="preload" href="{{ '/assets/fonts/quicksand-v3.woff2' | asset }}" as="font" type="font/woff2" crossorigin>{% endif %}
   <title>{% if seoTitle %}{{ seoTitle | escape }}{% else %}{{ title | escape }}{% if title != site.name %} | {{ site.name }}{% endif %}{% endif %}</title>
   <meta name="description" content="{{ description | escape }}">
-  <meta name="keywords" content="{{ (keywords or site.defaultKeywords) | escape }}">
   <meta name="author" content="{{ site.author.name }}">
-  <link rel="canonical" href="{{ site.url }}{{ page.url }}">
+  <link rel="canonical" href="{{ site.url }}{{ path }}">
   <link rel="author" href="{{ site.url }}/about/">
   <meta property="og:type" content="{% if isPost %}article{% else %}website{% endif %}">
   <meta property="og:site_name" content="{{ site.name }}">
   <meta property="og:locale" content="en_US">
   <meta property="og:title" content="{{ (seoTitle or title) | escape }}">
   <meta property="og:description" content="{{ description | escape }}">
-  <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+  <meta property="og:url" content="{{ site.url }}{{ path }}">
   <meta property="og:image" content="{{ site.url }}/assets/social.png">
   {% if isPost %}<meta property="article:published_time" content="{{ date | isoDate }}">
   {% if updated %}<meta property="article:modified_time" content="{{ updated | isoDate }}">{% endif %}
@@ -43,6 +42,7 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="alternate" type="application/rss+xml" title="NeuroNook notes" href="/feed.xml">
   {% if not noindex %}<script type="application/ld+json">{{ { page: page, title: (seoTitle or title), description: description, home: home, isPost: isPost, date: date, updated: updated, keywords: keywords, faq: faq } | safeJsonLd | safe }}</script>{% endif %}
+  {% if counter.on %}<script type="module" src="{{ '/assets/count.js' | asset }}"></script>{% endif %}
 </head>
 <body{% if home %} class="home"{% endif %}>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -55,7 +55,7 @@
         <a href="{{ href }}"{% if page.url == href or (href == '/blog/' and isPost) %} aria-current="page"{% endif %}>{{ label }}</a>
         {% endfor %}
       </div>
-      <a class="nav-download" href="{{ site.appStoreUrl }}">Get app</a>
+      <a class="nav-download" href="{{ ct | storeLink }}">Get app</a>
       <details class="pill-menu">
         <summary aria-label="Open navigation menu">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg>
@@ -85,7 +85,7 @@
         </nav>
       </div>
       <div class="footer-meta">
-        <p class="footer-byline">No analytics, cookies or third-party assets. <a href="{{ site.author.profiles.github }}" rel="me noopener">GitHub</a> · <a href="{{ site.author.profiles.x }}" rel="me noopener">X</a> · <a href="{{ site.author.profiles.littlelink }}" rel="me noopener">Links</a></p>
+        <p class="footer-byline">{% if counter.on %}No cookies or third-party assets. <a href="/website-privacy/">What this site counts</a> ·{% else %}No analytics, cookies or third-party assets.{% endif %} <a href="{{ site.author.profiles.github }}" rel="me noopener">GitHub</a> · <a href="{{ site.author.profiles.x }}" rel="me noopener">X</a> · <a href="{{ site.author.profiles.littlelink }}" rel="me noopener">Links</a></p>
         <p class="legal">Apple and the Apple logo are trademarks of Apple Inc. App Store is a service mark of Apple Inc.</p>
       </div>
     </div>

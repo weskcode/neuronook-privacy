@@ -4,18 +4,19 @@ title: About NeuroNook & Wesley Keetch
 description: NeuroNook is a private, playful mood journal and daily check-in app for iPhone and iPad built by independent software developer Wesley Keetch (weskcode).
 keywords: Wesley Keetch, Wes Keetch, weskcode, NeuroNook developer, who made NeuroNook, NeuroNook Mood Journal, indie iOS developer
 permalink: /about/
-updated: 2026-11-13
+updated: 2026-12-10
+ct: about
 ---
 
 # About NeuroNook & Wesley Keetch
 
-**NeuroNook** (`NeuroNook: Mood Journal` on the Apple App Store) is a private, local-first wellness journal for iPhone and iPad created by **Wesley Keetch** (`@weskcode`).
+**NeuroNook** is a private wellness journal that keeps your entries on your device. It runs on iPhone and iPad, and it is made by **Wesley Keetch** (`@weskcode`).
 
 ## Why NeuroNook exists
 
 Traditional mood trackers and journaling apps often fail right when you need them most—on tired, distracted, or overwhelmed days. Staring at a blank page can feel like homework, and many popular wellness apps ask for accounts, send telemetry, or punish you for missing a day.
 
-NeuroNook replaces the blank page with nine short, construction-themed mini-games covering sleep, stress, mood, motivation, social connection, and energy. Finishing a check-in builds a house on a seven-day neighborhood street, turning daily reflection into something tangible and low-pressure while keeping every entry on your device.
+NeuroNook replaces the blank page with nine short questions about sleep, stress, mood, motivation, social connection, and energy. You answer each one with a small construction game. Finishing a check-in builds a house on a seven-day neighborhood street, and your entries are stored on your device.
 
 ## About Wesley Keetch (`weskcode`)
 
@@ -31,6 +32,6 @@ NeuroNook replaces the blank page with nine short, construction-themed mini-game
 
 ## Note on similarly named apps
 
-`neuronook.app` is the official home of **NeuroNook** (**NeuroNook: Mood Journal**, App Store ID `6745560129`) by Wesley Keetch. It is unrelated to *Neuro.Nook: Brain Games* or other brain-training apps on the App Store or Google Play.
+`neuronook.app` is the official home of **NeuroNook** (App Store ID `6745560129`) by Wesley Keetch. It is unrelated to *Neuro.Nook: Brain Games* or other brain-training apps on the App Store or Google Play.
 
-<p><a class="store-link" href="{{ site.appStoreUrl }}"><img src="{{ '/assets/app-store-badge.svg' | asset }}" width="180" height="60" alt="Download NeuroNook on the App Store" loading="lazy" decoding="async"></a></p>
+<p><a class="store-link" href="{{ ct | storeLink }}"><img src="{{ '/assets/app-store-badge.svg' | asset }}" width="180" height="60" alt="Download NeuroNook on the App Store" loading="lazy" decoding="async"></a></p>

@@ -2,8 +2,12 @@ import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
+import { SECURITY_HEADERS } from '../functions/_lib/request.js';
+import counter from '../src/_data/counter.js';
+import homeTest from '../src/_data/homeTest.js';
 
 const read = file => readFile(file, 'utf8');
+const COUNTER = /<script type="module" src="\/assets\/v\/count\.[0-9a-f]{8}\.js"><\/script>/g;
 const isLocalPath = target => /^\/(?![/\\])/.test(target);
 const postPages = [
   'blog/welcome/index.html',
@@ -13,6 +17,9 @@ const postPages = [
   'blog/what-is-neuronook-mood-journal-you-play/index.html',
   'blog/daily-check-in-questions-to-ask-yourself/index.html',
   'blog/start-a-mood-journal-when-you-hate-writing/index.html',
+  'blog/private-mood-tracker-no-account/index.html',
+  'blog/mood-tracking-when-you-cannot-name-the-feeling/index.html',
+  'blog/gamified-mood-journal-what-helps/index.html',
 ];
 const pages = [
   'index.html',
@@ -21,20 +28,38 @@ const pages = [
   'faq/index.html',
   'privacy/index.html',
   'support/index.html',
+  'website-privacy/index.html',
   'blog/index.html',
   ...postPages,
   'changelog/index.html',
   '404.html',
 ];
+const [firstArm, ...otherArms] = homeTest.arms;
+const variants = otherArms.map(arm => `home/${arm}/index.html`);
 const titles = new Set();
 const descriptions = new Set();
-for (const file of pages) {
+const campaigns = new Set();
+for (const file of [...pages, ...variants]) {
   const html = await read(`_site/${file}`);
+  const isVariant = variants.includes(file);
+  const isHome = isVariant || file === 'index.html';
   const title = html.match(/<title>(.*?)<\/title>/s)?.[1];
   const description = html.match(/<meta name="description" content="([^"]+)"/s)?.[1];
-  assert(title && !titles.has(title), `${file}: title must be unique`);
-  assert(description && !descriptions.has(description), `${file}: description must be unique`);
+  assert(title && titles.has(title) === isVariant, `${file}: title must be unique, or match / on a homepage variant`);
+  assert(description && descriptions.has(description) === isVariant, `${file}: description must be unique, or match / on a homepage variant`);
   titles.add(title); descriptions.add(description);
+  if (file !== '404.html') {
+    assert(title.length <= 65, `${file}: title is too long for a search result`);
+    assert(description.length <= 160, `${file}: description is too long for a search result`);
+  }
+  if (isHome) {
+    const arm = isVariant ? file.split('/')[1] : firstArm;
+    assert(html.includes('rel="canonical" href="https://neuronook.app/"'), `${file}: every homepage variant must be canonical to /`);
+    assert(html.includes(`class="show show-${arm}"`), `${file}: wrong homepage variant`);
+    assert(!/noindex/i.test(html), `${file}: noindex here could remove the homepage from search`);
+    assert(html.includes('name="pause"'), `${file}: the animation needs a pause control`);
+    assert(html.includes(`ct=home-${arm}&`), `${file}: download links must name the homepage variant`);
+  }
   assert(html.includes('name="apple-itunes-app" content="app-id=6745560129"'), `${file}: smart banner missing`);
   assert(html.includes('rel="canonical" href="https://neuronook.app/'), `${file}: canonical missing`);
   assert(html.includes('name="author" content="Wesley Keetch"'), `${file}: author meta missing`);
@@ -49,7 +74,14 @@ for (const file of pages) {
   assert.equal((html.match(/<h1\b/g) || []).length, 1, `${file}: one h1 required`);
   assert(!/gmail\.com/i.test(html), `${file}: private contact address`);
   assert(file === 'support/index.html' || !/support@neuronook\.app/i.test(html), `${file}: support address outside the support page`);
-  const withoutData = html.replace(/<script type="application\/ld\+json">[^<]*<\/script>/g, '');
+  const storeLinks = [...html.matchAll(/href="(https:\/\/apps\.apple\.com\/[^"]*id6745560129[^"]*)"/g)].map(match => match[1].replaceAll('&amp;', '&'));
+  const [campaign, ...extraCampaigns] = new Set(storeLinks.map(link => new URL(link).searchParams.get('ct')));
+  assert(/^[a-z0-9-]{1,30}$/.test(campaign || '') && !extraCampaigns.length, `${file}: App Store links need one campaign name per page`);
+  assert(!campaigns.has(campaign), `${file}: campaign ${campaign} is already used by another page`);
+  campaigns.add(campaign);
+  assert.equal((html.match(COUNTER) || []).length, counter.on ? 1 : 0, `${file}: the counter must load once, or not at all when it is off`);
+  assert.equal(html.includes('No analytics, cookies'), !counter.on, `${file}: the footer must tell the truth about the counter`);
+  const withoutData = html.replace(/<script type="application\/ld\+json">[^<]*<\/script>/g, '').replace(COUNTER, '');
   assert(!/<script\b|<iframe\b|<embed\b|<style\b|\son\w+=/i.test(withoutData), `${file}: active or inline content`);
   assert(!/<\w[^>]*\sstyle\s*=/i.test(withoutData), `${file}: inline style attribute, which the CSP blocks`);
   const isNoIndex = file === '404.html';
@@ -62,7 +94,7 @@ for (const file of pages) {
     assert(types.includes('WebSite') && types.includes('Person') && types.includes('MobileApplication'), `${file}: missing base graph nodes`);
     const person = graph.find(node => node['@type'] === 'Person');
     assert.equal(person?.name, 'Wesley Keetch', `${file}: Person name mismatch`);
-    if (file !== 'index.html') {
+    if (!isHome) {
       assert(types.includes('BreadcrumbList'), `${file}: BreadcrumbList missing`);
     }
     if (postPages.includes(file)) {
@@ -119,6 +151,11 @@ for (const [route, email] of [['privacy', 'weskcode@duck.com'], ['support', 'sup
   assert(route !== 'support' || !html.includes('href="mailto:weskcode@duck.com"'), 'support: stale contact email');
 }
 assert((await read('_site/support/index.html')).includes('href="/privacy/"'), 'support privacy link must reach the moved policy');
+const { androidNote } = JSON.parse(await read('src/_data/site.json'));
+for (const file of ['index.html', 'home/b/index.html', 'adhd/index.html', 'blog/welcome/index.html']) {
+  const shown = (await read(`_site/${file}`)).includes('class="soon-badge"');
+  assert.equal(shown, Boolean(androidNote), `${file}: the Android badge must follow androidNote in site.json`);
+}
 const sitemap = await read('_site/sitemap.xml');
 for (const route of [
   '/',
@@ -127,6 +164,7 @@ for (const route of [
   '/faq/',
   '/privacy/',
   '/support/',
+  '/website-privacy/',
   '/blog/',
   '/blog/welcome/',
   '/blog/apps-for-adhd-mood-check-ins/',
@@ -135,11 +173,14 @@ for (const route of [
   '/blog/what-is-neuronook-mood-journal-you-play/',
   '/blog/daily-check-in-questions-to-ask-yourself/',
   '/blog/start-a-mood-journal-when-you-hate-writing/',
+  '/blog/private-mood-tracker-no-account/',
+  '/blog/mood-tracking-when-you-cannot-name-the-feeling/',
+  '/blog/gamified-mood-journal-what-helps/',
   '/changelog/',
 ]) {
   assert(sitemap.includes(`https://neuronook.app${route}</loc><lastmod>`), `sitemap missing route or lastmod: ${route}`);
 }
-assert(!sitemap.includes('404.html'));
+assert(!sitemap.includes('404.html') && !sitemap.includes('/home/'), 'sitemap must list only real pages');
 assert((await read('_site/feed.xml')).includes('<guid>https://neuronook.app/blog/welcome/</guid>'));
 assert((await read('_site/feed.xml')).includes('<author>weskcode@duck.com (Wesley Keetch)</author>'));
 assert((await read('_site/robots.txt')).includes('Sitemap: https://neuronook.app/sitemap.xml'));
@@ -159,11 +200,20 @@ for (const corsPath of ['/feed.xml', '/sitemap.xml', '/robots.txt', '/llms.txt',
 }
 const hstsLine = headers.match(/^\s*Strict-Transport-Security:.*$/m)?.[0] || '';
 assert(hstsLine.includes('max-age=31536000; includeSubDomains') && !hstsLine.includes('preload'), 'headers HSTS must match live Cloudflare policy without preload');
-assert(!headers.includes("img-src 'self' data:") && headers.includes("connect-src 'none'"), 'headers CSP must stay tightly scoped');
+assert(!headers.includes("img-src 'self' data:") && headers.includes("script-src 'self'; object-src 'none'; connect-src 'self';"), 'headers CSP must stay tightly scoped');
 assert(!headers.includes('interest-cohort'), 'headers must not use retired interest-cohort');
+const previewRule = 'https://:project.pages.dev/*\n  X-Robots-Tag: noindex';
+assert(headers.includes(previewRule), 'the pages.dev copy of the site must stay out of search');
+assert(!/noindex|\/home/i.test(headers.replace(previewRule, '')), 'headers must not hide any page on neuronook.app');
 const assets = await readdir('_site/assets');
-assert(!assets.some(name => /\.(?:js|mjs)$/.test(name)));
+assert.deepEqual(assets.filter(name => /\.(?:js|mjs)$/.test(name)), ['count.js'], 'the counter must be the only script');
+const counterCode = await read('_site/assets/count.js');
+assert(!/cookie|localStorage|sessionStorage|indexedDB|caches|https?:/i.test(counterCode.replace(/^\s*\/\/.*$/gm, '')), 'the counter must store nothing and contact no other site');
+const pageHeaders = headers.split(/\n(?=\S)/)[0].trimEnd();
+const copied = Object.entries(SECURITY_HEADERS).map(([name, value]) => `  ${name}: ${value}`);
+assert.deepEqual(copied, pageHeaders.split('\n').slice(2), 'Functions must send the same security headers as _headers');
+assert.deepEqual(JSON.parse(await read('_site/_routes.json')).include, ['/', '/count', '/stats'], 'Functions must run on three addresses only');
 assert(!assets.includes('screenshots.json'), 'internal screenshots.json must not be published in _site/assets');
 const pkg = JSON.parse(await read('package.json'));
 assert.deepEqual(Object.keys(pkg.devDependencies), ['@11ty/eleventy']);
-console.log(`PASS: ${pages.length} pages, local links/assets, approved policy/support, legacy redirects, SEO metadata, JSON-LD, llms.txt, RSS, sitemap, robots and headers`);
+console.log(`PASS: ${pages.length} pages, ${variants.length} homepage variants, local links/assets, approved policy/support, legacy redirects, SEO metadata, JSON-LD, llms.txt, RSS, sitemap, robots and headers`);

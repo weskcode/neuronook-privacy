@@ -3,9 +3,11 @@
   "appName": "NeuroNook: Mood Journal",
   "url": "https://neuronook.app",
   "appStoreUrl": "https://apps.apple.com/us/app/neuronook/id6745560129",
+  "appStoreProvider": "",
   "appStoreId": "6745560129",
+  "androidNote": "Coming to Android soon",
   "email": "weskcode@duck.com",
-  "updated": "2026-11-13",
+  "updated": "2026-12-10",
   "defaultKeywords": "NeuroNook, NeuroNook app, mood journal, daily check-in, ADHD app, apps for ADHD, neurodivergent journal, private wellness journal, iPhone mood tracker, iPad wellness app, Wesley Keetch",
   "author": {
     "name": "Wesley Keetch",

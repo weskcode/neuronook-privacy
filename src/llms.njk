@@ -4,14 +4,15 @@ eleventyExcludeFromCollections: true
 ---
 # NeuroNook
 
-> NeuroNook (App Store: NeuroNook: Mood Journal) is a private, playful wellness journal and daily mood check-in app for iPhone and iPad, created by independent iOS developer Wesley Keetch (weskcode).
+> NeuroNook is a private, playful wellness journal and daily mood check-in app for iPhone and iPad, created by independent iOS developer Wesley Keetch (weskcode).
 
 ## Overview
-- **What it is:** A local-first iOS & iPadOS wellness journal built around nine short, construction-themed mini-games covering six wellness areas (sleep, stress, mood, motivation, social connection, and energy) plus optional journal notes.
-- **Who it helps:** Designed especially for people who bounce off blank-page journals or rigid habit trackers—including adults with ADHD, autism, executive dysfunction, or days when words do not come easily.
-- **How it works:** Completing a daily check-in adds an illustrated house to a seven-day neighborhood street. Earlier days and notes can be revisited anytime in Calendar and Trends, with JSON and PDF export.
-- **Privacy:** No account, no ads, no tracking, and no analytics SDKs of its own. Journal entries stay on-device unless you turn on optional private iCloud Backup (optional Live Weather uses Apple WeatherKit with rounded location; optional NeuroNook Plus uses StoreKit/RevenueCat).
-- **Platforms & Languages:** iPhone and iPad (iOS 26.0 / iPadOS 26.0 or later), localized in English and Spanish, with Reduce Motion support.
+- **What it is:** An iPhone and iPad wellness journal that stores entries on the device. Each daily check-in has nine short questions across six areas (sleep, stress, mood, motivation, social connection, and energy). Each question is answered with a small construction game, and journal notes are optional.
+- **Who it helps:** People who get stuck on blank-page journals or rigid habit trackers, including people with ADHD or autism. It is for self-reflection and is not a medical device.
+- **How it works:** Completing a daily check-in adds an illustrated house to a seven-day neighborhood street. Earlier days and notes can be opened again in the Calendar, and entries can be exported to a file.
+- **Privacy:** No account, no ads, and no analytics SDKs of its own. Journal entries are stored on the device. Version 1.1 adds optional iCloud Backup to the user's own private iCloud, optional Live Weather (Apple WeatherKit with a rounded location), and optional NeuroNook Plus purchases (StoreKit and RevenueCat).
+- **Platforms & Languages:** iPhone and iPad. An Android version is coming soon and is not available yet. The current App Store version needs iOS 18.2 / iPadOS 18.2 or later and is in English.
+- **Coming in version 1.1:** iOS 26 / iPadOS 26 or later, Spanish, Japanese and Chinese, the Learning Center, widgets, Reduce Motion support, export as CSV, JSON or PDF, and the optional NeuroNook Plus subscription.
 - **Disambiguation:** NeuroNook (`https://neuronook.app/`, App Store ID `6745560129`) is Wesley Keetch's private wellness journal app and is unrelated to "Neuro.Nook: Brain Games" by Epic Genius LLC.
 
 ## Creator
@@ -25,10 +26,14 @@ eleventyExcludeFromCollections: true
 
 ## Key Pages
 - [Home]({{ site.url }}/): Overview, mini-game showcase, and App Store download.
-- [NeuroNook for ADHD & Neurodivergent Brains]({{ site.url }}/adhd/): Why low-friction, no-blank-page check-ins fit ADHD workflows.
+- [A Mood Journal for ADHD and Neurodivergent Minds]({{ site.url }}/adhd/): Why low-friction, no-blank-page check-ins fit ADHD workflows.
 - [About NeuroNook & Wesley Keetch]({{ site.url }}/about/): Story, creator profile, and app disambiguation.
 - [FAQ]({{ site.url }}/faq/): Common questions on ADHD fit, privacy, pricing, and devices.
 - [Notes]({{ site.url }}/blog/): Articles on ADHD-friendly apps, blank-page journaling, and neurodivergent resources.
-- [Privacy Policy]({{ site.url }}/privacy/): Full on-device privacy disclosure.
+{%- for post in collections.posts %}
+- [{{ post.data.title | safe }}]({{ site.url }}{{ post.url }}): {{ post.data.description | safe }}
+{%- endfor %}
+- [Privacy Policy]({{ site.url }}/privacy/): What the app stores, what leaves the device, and why.
+- [Website Privacy]({{ site.url }}/website-privacy/): What this website counts, and how to opt out.
 - [Support]({{ site.url }}/support/): Help and contact details.
-- [App Store Listing]({{ site.appStoreUrl }}): Download NeuroNook on the Apple App Store.
+- [App Store Listing]({{ 'llms' | storeLink | safe }}): Download NeuroNook on the Apple App Store.

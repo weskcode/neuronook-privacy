@@ -1,9 +1,11 @@
 ---
 title: Why Blank-Page Journals Fail ADHD Brains (And What Works Instead)
-description: Executive dysfunction, task paralysis, and trouble naming feelings make blank-page journals hard for ADHD brains. Here is what low-friction daily check-ins look like instead.
+seoTitle: Why Blank-Page Journals Fail ADHD Brains
+description: Task paralysis and trouble naming feelings make blank-page journals hard with ADHD. See what a low-friction daily check-in looks like instead.
 date: 2026-11-12
-updated: 2026-11-13
+updated: 2026-12-10
 keywords: ADHD journaling, blank page anxiety, executive dysfunction journal, no blank page mood tracker, ADHD check-in app, NeuroNook
+ct: note-blank-page
 ---
 
 You buy a fresh notebook or download a beautifully minimal journal app. You write two thoughtful entries, skip a chaotic Wednesday, feel a wave of guilt on Friday, and never open it again.
@@ -26,9 +28,9 @@ Writing in a plain text log rarely gives your brain a clear signal that you fini
 
 ## What works better for ADHD check-ins
 
-- **Break reflection into bite-sized questions:** Focused prompts across sleep, stress, mood, motivation, connection, and energy make it easy to answer honestly in seconds.
+- **Break reflection into bite-sized questions:** Focused prompts across sleep, stress, mood, motivation, connection, and energy give you one small thing to answer at a time.
 - **Lead with tactile interaction:** Moving a slider, tapping a tile, or completing a mini-game engages your hands before you have to think about phrasing.
 - **Make writing optional:** Treat a short note as a bonus when you actually have something to say, never as the price of admission.
 - **Show gentle visual progress:** Watching a seven-day neighborhood of houses grow day by day gives your check-ins a tangible shape without punishing you for taking a break.
 
-That is the exact idea behind [NeuroNook](/adhd/)—a private iPhone and iPad wellness journal by [Wesley Keetch](/about/) where every daily check-in is played through nine quick construction games and stored locally on your device.
+That is the exact idea behind [NeuroNook](/adhd/), a private iPhone and iPad wellness journal by [Wesley Keetch](/about/) that asks nine short questions a day. You answer each one with a small construction game, and your answers are stored on your device.

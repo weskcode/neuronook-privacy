@@ -32,3 +32,5 @@ The table-first policy condenses the previous policy without changing app behavi
 | Public support alias, without exposing its private forwarding destination | Contact |
 
 The support page still requests device/iOS details and warns against sending journal entries or personal notes. Homepage blurbs preserve the construction games, seven-day neighborhood, journal/calendar and privacy themes.
+
+Added on 2026-12-11: the section "This website" is new text. It scopes the policy to the app and points to `/website-privacy/` for the website counter.
