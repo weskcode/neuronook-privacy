@@ -13,6 +13,7 @@
     <li class="hero-chip chip-3">Energy</li>
     <li class="hero-chip chip-4">No streak guilt</li>
     <li class="hero-chip chip-5">Private by default</li>
+    <li class="hero-chip chip-6">Stress</li>
   </ul>
 
   <div class="hero-copy wrap">
@@ -34,13 +35,13 @@
   <figure class="hero-scene wrap">
     <div class="hero-stage">
       <div class="hero-screens">
-        {% call screenshot.trigger("calendar-current", "side-shot") %}
+        {% call screenshot.trigger("calendar-current", "side-shot side-left") %}
           <img src="{{ '/assets/calendar-current-iphone-480.webp' | asset }}" srcset="{{ '/assets/calendar-current-iphone-480.webp' | asset }} 480w, {{ '/assets/calendar-current-iphone-720.webp' | asset }} 720w" sizes="min(234px, 24vw)" width="480" height="982" alt="NeuroNook calendar screen for revisiting past daily mood check-ins and journal notes" loading="lazy" decoding="async">
         {% endcall %}
         {% call screenshot.trigger("neighborhood-day", "center-shot") %}
           <img src="{{ '/assets/neighborhood-day-iphone-480.webp' | asset }}" srcset="{{ '/assets/neighborhood-day-iphone-480.webp' | asset }} 480w, {{ '/assets/neighborhood-day-iphone-720.webp' | asset }} 720w" sizes="(min-width: 800px) 300px, 250px" width="480" height="982" alt="NeuroNook illustrated neighborhood street on iPhone with one house built for each daily check-in" loading="lazy" decoding="async">
         {% endcall %}
-        {% call screenshot.trigger("day-detail", "side-shot") %}
+        {% call screenshot.trigger("day-detail", "side-shot side-right") %}
           <img src="{{ '/assets/day-detail-iphone-480.webp' | asset }}" srcset="{{ '/assets/day-detail-iphone-480.webp' | asset }} 480w, {{ '/assets/day-detail-iphone-720.webp' | asset }} 720w" sizes="min(234px, 24vw)" width="480" height="1002" alt="NeuroNook daily house summary, wellness snapshot, and optional reflection note" loading="lazy" decoding="async">
         {% endcall %}
       </div>

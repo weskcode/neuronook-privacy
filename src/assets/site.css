@@ -50,6 +50,7 @@
   --chip-amber: #e29927;
   --chip-slate: #4191b1;
   --chip-forest: #284b38;
+  --chip-terracotta: #b54724;
 
   --road-glow: rgba(255, 255, 255, 0.72);
   --road-stroke: rgba(255, 253, 247, 0.85);
@@ -583,15 +584,22 @@ figcaption {
   white-space: nowrap;
 }
 
-.chip-1 { --chip-color: var(--chip-sage); top: 136px; left: 3%; rotate: -5deg; }
-.chip-2 { --chip-color: var(--chip-coral); top: 254px; left: 7%; rotate: 3deg; }
-.chip-3 { --chip-color: var(--chip-amber); top: 146px; right: 4%; rotate: 5deg; }
-.chip-4 { --chip-color: var(--chip-slate); top: 274px; right: 3%; rotate: -3deg; }
+.chip-1 { --chip-color: var(--chip-sage); top: 124px; left: 6%; rotate: -9deg; }
+.chip-2 { --chip-color: var(--chip-coral); top: 250px; left: 10%; rotate: 7deg; }
+.chip-3 { --chip-color: var(--chip-amber); top: 132px; right: 7%; rotate: 8deg; }
+.chip-4 { --chip-color: var(--chip-slate); top: 262px; right: 2%; rotate: -7deg; }
 .chip-5 {
-  top: 382px;
-  left: 4%;
-  rotate: -2deg;
+  top: 388px;
+  left: 2%;
+  rotate: -5deg;
   background: var(--chip-forest);
+  color: var(--pill-ink);
+}
+.chip-6 {
+  top: 396px;
+  right: 9%;
+  rotate: 6deg;
+  background: var(--chip-terracotta);
   color: var(--pill-ink);
 }
 
@@ -627,6 +635,14 @@ figcaption {
   display: none;
   width: 26%;
   max-width: 248px;
+}
+
+.side-left {
+  rotate: -5deg;
+}
+
+.side-right {
+  rotate: 5deg;
 }
 
 .center-shot {
@@ -1576,6 +1592,14 @@ figcaption {
     animation: nook-rise 560ms var(--ease-out) 310ms backwards;
   }
 
+  .center-shot {
+    animation: nook-lift 620ms var(--ease-out) 240ms backwards;
+  }
+
+  .side-shot {
+    animation: nook-settle 680ms var(--ease-out) 340ms backwards;
+  }
+
   .hero-house-left {
     animation: nook-pop 640ms var(--ease-spring) 420ms backwards;
   }
@@ -1604,10 +1628,25 @@ figcaption {
   .chip-3 { animation-delay: -3s; }
   .chip-4 { animation-delay: -9s; }
   .chip-5 { animation-delay: -5.5s; }
+  .chip-6 { animation-delay: -4s; }
 
   @keyframes nook-rise {
     from {
       translate: 0 14px;
+    }
+  }
+
+  @keyframes nook-lift {
+    from {
+      translate: 0 18px;
+      scale: .97;
+    }
+  }
+
+  @keyframes nook-settle {
+    from {
+      translate: 0 22px;
+      rotate: 0deg;
     }
   }
 
