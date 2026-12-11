@@ -62,7 +62,7 @@ Cloudflare also keeps its own traffic statistics from its servers, such as reque
 
 ## If you email us
 
-We receive your email address, your message, and any details or attachments you include. We use that information to answer your question or troubleshoot your request. Please leave out journal entries and other sensitive information.
+If you email [Support](/support/) or send a privacy question, we receive your email address, your message, and any details or attachments you include. We use that information to answer your question or troubleshoot your request. Please leave out journal entries and other sensitive information.
 
 ## Questions
 

@@ -301,7 +301,7 @@ async function statsAccess(t) {
   const key = await crypto.subtle.exportKey('jwk', pair.publicKey);
   const tokenIssuer = t.mock.method(globalThis, 'fetch', async (url, options) => {
     assert.equal(url, `${env.STATS_ACCESS_TEAM}/cdn-cgi/access/certs`);
-    assert.equal(options.redirect, 'error');
+    assert.equal(options.redirect, 'manual');
     return Response.json({ keys: [{ ...key, kid: 'test-key' }] });
   });
   const token = async (claims = {}, header = {}) => {
@@ -355,6 +355,8 @@ test('the results page denies requests without a verified owner session', async 
   assert.equal(tokenIssuer.mock.callCount(), 2);
 
   tokenIssuer.mock.mockImplementation(async () => new Response(null, { status: 503 }));
+  assert.equal((await open(db, { jwt: good })).status, 404);
+  tokenIssuer.mock.mockImplementation(async () => Response.redirect('https://other.example/certs'));
   assert.equal((await open(db, { jwt: good })).status, 404);
   assert.equal(db.prepare.mock.callCount(), 0);
 });

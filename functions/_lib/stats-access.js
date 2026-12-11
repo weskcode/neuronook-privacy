@@ -27,8 +27,8 @@ export async function isStatsOwner(request, { STATS_ACCESS_TEAM, STATS_ACCESS_AU
       !Array.isArray(aud) || !aud.includes(STATS_ACCESS_AUD) || email !== STATS_OWNER_EMAIL ||
       !Number.isFinite(exp) || exp <= now || !Number.isFinite(nbf) || nbf > now) return false;
 
-    const response = await fetch(`${STATS_ACCESS_TEAM}/cdn-cgi/access/certs`, { redirect: 'error' });
-    if (!response.ok) return false;
+    const response = await fetch(`${STATS_ACCESS_TEAM}/cdn-cgi/access/certs`, { redirect: 'manual' });
+    if (response.status !== 200) return false;
     const { keys } = await response.json();
     const jwk = keys.find(key => key.kid === kid && key.kty === 'RSA');
     if (!jwk) return false;

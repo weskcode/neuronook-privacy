@@ -56,7 +56,8 @@ Make these changes in the NeuroNook Cloudflare project. Use the Production envir
 4. In the Pages project's **Settings → Variables and Secrets**, set `STATS_ACCESS_TEAM` to your full team origin, such as `https://example.cloudflareaccess.com`, without a trailing slash. Set `STATS_ACCESS_AUD` to the [application's AUD tag](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/authorization-cookie/application-token/). Store `STATS_OWNER_EMAIL` as a secret. Use the exact verified address from the Access identity provider. These settings replace `STATS_PASSWORD`.
 5. In **Settings → Runtime**, set Functions to **Fail open** so the static site stays up at the daily free limit. The dashboard has no static copy.
 6. In the neuronook.app zone, check whether a rate-limiting rule covers `/count`. If your plan and rule allocation permit it, use a rule that blocks an IP address after 20 requests to that path in 10 seconds.
-7. After the owner-approved merge deploys, open `https://neuronook.app/stats` in a signed-out browser. It must ask for an Access sign-in without showing any totals. Sign in with your approved email and confirm the dashboard loads. Check that another account is denied. Check that the Pages host and preview URLs show no dashboard. The public homepage should still load without a sign-in.
+7. After the owner-approved merge deploys, open `https://neuronook.app/stats` in a signed-out browser. It must ask for an Access sign-in without showing any totals. Sign in with your approved email and confirm the dashboard loads. Check that another account is denied. The public homepage should still load without a sign-in. If you add the environment settings after the deploy, redeploy before you check.
+8. Check `/stats` on the Pages host, previews, and older production deployment URLs. The current build serves the dashboard only on `neuronook.app`. If an older deployment still offers the password sign-in, restrict access to that deployment. Once the new sign-in works and no old dashboard is accessible, remove the unused `STATS_PASSWORD` secret from the project settings if it exists.
 
 Leave the Preview environment without these settings. The dashboard also rejects requests on hosts other than `neuronook.app`. The Function checks the [signed Access token](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/authorization-cookie/validating-json/) before it reads D1.
 
@@ -89,7 +90,7 @@ To delete the numbers, delete the D1 database.
 
 The counter runs only on the website. Apple's privacy label covers data collected from the app, so the label stays as it is. Do not open a page of this site inside an in-app web view: that would put the script inside the app.
 
-The app's policy at `/privacy/` needs no change to be true. Since 2026-12-11 it points to this page with one section, before its contact section:
+The app's policy at `/privacy/` links to Website privacy for the collection and retention details. The current wording appears in the "This website" section before the contact section:
 
 > ## This website
 >
