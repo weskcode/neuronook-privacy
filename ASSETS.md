@@ -2,19 +2,23 @@
 
 ## Real app screenshots
 
-The three screenshot sets in `src/assets/` are resized WebP copies of actual NeuroNook UI test attachments. No app controls, text, scores, or device frames were drawn or replaced. The example entries are synthetic fixtures; the detail screen visibly says “Mock entry for Oct 27, 2026.” Inspection found no personal journal content or identifying user information in these selected screens.
+The eight homepage screens are the [build 34 captures](#build-34-captures-december-10-2026). The sections before it record earlier sets.
+
+### Captures, October 28, 2026
+
+The three October screenshot sets are resized WebP copies of actual NeuroNook UI test attachments. No app controls, text, scores, or device frames were drawn or replaced. The example entries are synthetic fixtures; the detail screen, replaced on December 10, 2026, said “Mock entry for Oct 27, 2026.” Inspection found no personal journal content or identifying user information in these selected screens.
 
 Source: `weskcode/NeuroNook`, historical source SHA `1614043f1d29e95d384e20c25b4b44c6ab0ca446`, U5 generation 8, `g8-en-light-default`. The test attachment manifest timestamps are **October 28, 2026 UTC**, as also documented in `reports/U5.md` section 19 of the October 26 program's evidence. These are recent historical captures, not a verification of the current app candidate. Device: iPhone 17e, iOS 27.0, English, light appearance, default text size; the neighborhood itself shows its nighttime sky.
 
 | Website asset | Original attachment | SHA-256 of original PNG |
 | --- | --- | --- |
 | `neighborhood*.webp` | `9D6A544B-312F-415C-95C9-BEACD20F80E0.png` | `33581e74c6dc8a9e853fd347ebddb6bac8cd8fe5a8cd76e36009bd352e0a5afa` |
-| `day-detail*.webp` | `915A5C9A-3EF2-492A-84AF-E484ADF21498.png` | `69c0d934f2f8eedbc01d5e392dfecbb2ba3fb9c87711fb056f551a15e0c6aac2` |
+| `day-detail*.webp` (superseded December 10, 2026) | `915A5C9A-3EF2-492A-84AF-E484ADF21498.png` | `69c0d934f2f8eedbc01d5e392dfecbb2ba3fb9c87711fb056f551a15e0c6aac2` |
 | `calendar*.webp` | `7F79206B-5D23-4A5B-B3AC-8ED10AE7C2F4.png` | `779d8343a46797399b5cf920f46b290799c4232b168f0beb4e2b35c9dab06ec8` |
 
 The original 1170 × 2532 PNGs remain in the app's preserved evidence. The website copies were resized proportionally to 480 and 960 pixels wide with Pillow's Lanczos resampling, then encoded as WebP at quality 88. This is an offline asset preparation step, not part of the Eleventy build. `docs/screenshots.json` records provenance outside the published site assets. `social.png` uses a crop of the same real neighborhood screenshot with website copy.
 
-### Daytime captures, November 7, 2026
+### Daytime captures, November 7, 2026 (superseded December 10, 2026)
 
 `neighborhood-day*.webp` and, until November 9, 2026, `calendar-current*.webp` are resized copies of screenshots taken from the running app on **November 7, 2026** at about 3 PM Eastern, so the neighborhood scene shows its daytime sky. Source: `weskcode/NeuroNook` at `799d41f4d4206e0fdadf59230193beb090f1264a` (`feature/cloud-batch-20261106-b2`, one commit past `develop`), a Debug simulator build. Device: iPhone 17e, iOS 27.2, English, light appearance, default text size, status bar fixed at 9:41. The app was launched with `--uitesting --uitesting-screenshots -themeMode light -selectedAvatar Face-VeryHappy -selectedAvatarOverlay Hat-HardHatYellow`. That seeds the in-memory mock journal and shows the hard-hat avatar on the profile button at the top left, and nothing was written to the app's stored settings. No app controls, text, scores, or device frames were drawn or replaced. The seeded entries are synthetic and the mock data fills every day of the month, including days after the capture date. The mock journal draws random scores on every launch, so the Home capture is from a launch whose Today entry scored 8 out of 10, which draws the complete house with an intact roof; the other houses in it are random.
 
@@ -23,7 +27,7 @@ The original 1170 × 2532 PNGs remain in the app's preserved evidence. The websi
 | `neighborhood-day*.webp` | `home-day-perfect.png` | `9c60e8ca0a0d63f8624b0fa4f6a04517bd18e08aa52c07740fe3750e15a77926` |
 | `calendar-current*.webp` | `calendar-day.png` | Superseded November 9, 2026 (see below). Earlier original: `6a547946907736db1d520f21a29e6e7aa65ff14e67343dc59223b2f374987fbc` |
 
-The 1170 × 2532 originals are kept outside this repository, in `~/.codex/task-artifacts/neuronook-homepage-20261107/capture/`. `calendar-day.png` there is the original of the replaced Calendar capture. They were resized the same way as the October set. The homepage still uses `day-detail*.webp` from October 28, whose neighborhood header shows the night sky, so the page shows both. `neighborhood*.webp`, `calendar*.webp` and `social.png` are the October captures and no longer appear in the homepage markup (`social.png` is still the social preview image).
+The 1170 × 2532 originals are kept outside this repository, in `~/.codex/task-artifacts/neuronook-homepage-20261107/capture/`. `calendar-day.png` there is the original of the replaced Calendar capture. They were resized the same way as the October set. `neighborhood*.webp`, `calendar*.webp` and `social.png` are the October captures and no longer appear in the homepage markup (`social.png` is still the social preview image).
 
 ### Mini-game captures, November 7, 2026 (superseded November 9, 2026)
 
@@ -39,7 +43,7 @@ The five files below were replaced on November 9, 2026; this section records how
 | `game-plug*.webp` | `game-plug.png` | `44b505948dfa44824ff298751d95ea1fb0c516804b66bec8f1c1d45162faaba3` |
 | `game-roof*.webp` | `game-roof.png` | `866e551e34b2f084c5c3f5cb3095f5e8715e2ddecaa1d9ffc8c172d8f8636c8f` |
 
-### Refresh, November 9, 2026
+### Refresh, November 9, 2026 (superseded December 10, 2026)
 
 `calendar-current*.webp`, `game-brick*.webp`, `game-pipes*.webp`, `game-foundation*.webp`, `game-plug*.webp` and `game-roof*.webp` were replaced with new captures because the app's screens had changed since November 7: the Calendar has a Trends button in its top-right corner and a scrolling grass background, Plumbing now shows a pipe with a gap to fit, Foundation uses the real house art, and the Brick and Plug screens were restyled. Source: `weskcode/NeuroNook` at `a06418b35394ba9cafc6ffb9cffc06924d74b603` (`develop`). The Debug simulator build was the one the release-verification run produced from that revision, not a separate build for these captures. Both devices ran iOS 27.2, English, light appearance, default text size, status bar fixed at 9:41. The captures were driven through `agent-device`, not drawn or edited.
 
