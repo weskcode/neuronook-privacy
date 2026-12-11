@@ -56,16 +56,14 @@
         {% endfor %}
       </div>
       <a class="nav-download" href="{{ ct | storeLink }}">Get app</a>
-      <details class="pill-menu">
-        <summary aria-label="Open navigation menu">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg>
-        </summary>
-        <div class="pill-drawer">
-          {% for label, href in [['For ADHD', '/adhd/'], ['FAQ', '/faq/'], ['Privacy', '/privacy/'], ['Notes', '/blog/'], ['Changelog', '/changelog/'], ['Support', '/support/'], ['About', '/about/']] %}
-          <a href="{{ href }}"{% if page.url == href or (href == '/blog/' and isPost) %} aria-current="page"{% endif %}>{{ label }}</a>
-          {% endfor %}
-        </div>
-      </details>
+      <button class="pill-menu" type="button" popovertarget="site-menu" aria-label="Menu">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg>
+      </button>
+      <div class="pill-drawer" id="site-menu" popover>
+        {% for label, href in [['For ADHD', '/adhd/'], ['FAQ', '/faq/'], ['Privacy', '/privacy/'], ['Notes', '/blog/'], ['Changelog', '/changelog/'], ['Support', '/support/'], ['About', '/about/']] %}
+        <a href="{{ href }}"{% if page.url == href or (href == '/blog/' and isPost) %} aria-current="page"{% endif %}>{{ label }}</a>
+        {% endfor %}
+      </div>
     </nav>
   </header>
   <main id="main" class="{% if home %}home-main{% else %}wrap document{% endif %}" tabindex="-1">{{ content | safe }}</main>
