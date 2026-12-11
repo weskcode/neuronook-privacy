@@ -133,3 +133,18 @@ The site loads WOFF2 versions of its self-hosted Quicksand fonts under the SIL O
 Interior pages preload the body font. The homepage skips that preload to keep bandwidth available for the hero image. On a slow first visit, `font-display: optional` lets the browser keep the fallback body font after first paint.
 
 Mascot and house illustrations in `src/assets/` (`mascot-happy`, `mascot-proud`, `mascot-calm`, `mascot-curious` at 216 × 220; `house-a` through `house-e` at 320 × 320) were composited and resized from `weskcode/NeuroNook` (`NeuroNook/Assets.xcassets/`) using macOS CoreGraphics and ImageIO (`public.avif` with transparent PNG fallbacks, sRGB, even dimensions).
+
+## Homepage animation art, December 10, 2026
+
+Everything in `src/assets/scene/` is NeuroNook's own game art, resized to WebP with `sharp` from `NeuroNook/Assets.xcassets/` in `weskcode/NeuroNook`. No picture was drawn or generated for the website.
+
+| File | App asset |
+| --- | --- |
+| `house-<letter>-great`, `-steady`, `-tough` | `House<LETTER>-complete`, `-damaged`, `-WORST`, at 440 × 440 |
+| `house-*-lit` | Made from the matching house: its window pixels, filled with one warm color |
+| `lot` | `emptyLot` |
+| `mascot`, `face-*` | `CharacterBlankFace`, `Face-Curious`, `Face-Hopeful`, `Face-Happy`, `Face-VeryHappy` |
+| `brick`, `pipe`, `nail`, `hammer` | The pieces from the Brick, Plumbing and Hammer games |
+| `sun`, `moon`, `road` | `Sun`, `Moon` and a strip of `LightModeRoad` |
+
+The animation is an illustration. It is faster than the app and leaves out the app's screens. The house for each day follows the app's own rule: a higher check-in score draws a more complete house.
