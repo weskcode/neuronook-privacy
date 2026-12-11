@@ -13,7 +13,7 @@ One line per change: what changed, the query it aims at, and the result when the
 | 2026-12-10 | App facts now match the live App Store version | brand queries | | |
 | 2026-12-10 | `noindex` on the `pages.dev` copy of the site | none | | |
 | 2026-12-10 | One App Store campaign name per page | none | | |
-| 2026-12-11 | "Coming to Android soon" badge near the download buttons, with one sentence in the FAQ, support page and `llms.txt`. The badge text is `androidNote` in `src/_data/site.json`; leave it empty to hide the badge, and edit the three sentences by hand | none | | |
+| 2026-12-11 | "Coming soon to Android" badge near the download links. Set `androidNote` in `src/_data/site.json` to `null` to hide the badge. Edit the separate Android mentions in the FAQ, support page, and `llms.txt` by hand | none | | |
 | 2026-12-11 | Cookieless visit counter and hourly homepage rotation | none | | |
 | 2026-12-11 | App privacy policy points to the Website privacy page | none | | |
 

@@ -698,10 +698,10 @@ figcaption {
 }
 
 .screenshot-view {
-  display: none;
   position: fixed;
   inset: 0;
   width: min(calc(100% - 24px), 600px);
+  max-width: none;
   max-height: calc(100dvh - 24px);
   margin: auto;
   padding: 0;
@@ -711,10 +711,6 @@ figcaption {
   border-radius: 18px;
   background: var(--paper);
   color: var(--ink);
-}
-
-.screenshot-view:popover-open {
-  display: block;
 }
 
 .screenshot-view::backdrop {
@@ -746,16 +742,6 @@ figcaption {
 
 .screenshot-view img {
   width: 100%;
-}
-
-@supports not selector(:popover-open) {
-  .hero-screen-hint {
-    display: none;
-  }
-
-  .screenshot-trigger {
-    cursor: auto;
-  }
 }
 
 /* Stories & Alternating Glass Stages */

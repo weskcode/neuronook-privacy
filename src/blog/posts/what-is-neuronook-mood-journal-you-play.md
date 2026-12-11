@@ -27,7 +27,7 @@ The Home screen shows your last seven days as a row of houses. Each house reflec
 You can look back at a day, read the note you left, and export your journal whenever you choose.
 
 {% import "screenshot.njk" as screenshot %}
-{% call screenshot.trigger("game-brick", "Lay the bricks", "post-screenshot") %}
+{% call screenshot.trigger("game-brick", "post-screenshot") %}
 <img src="{{ '/assets/game-brick.webp' | asset }}" width="480" height="1044" alt="A NeuroNook check-in question about mood, answered with a brick in the wall" loading="lazy" decoding="async">
 {% endcall %}
 {{ screenshot.view("game-brick", "Lay the bricks", "A NeuroNook check-in question about mood, answered with a brick in the wall") }}
