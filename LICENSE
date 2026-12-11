@@ -1,0 +1,21 @@
+Copyright (c) 2026 Wesley Keetch. All rights reserved.
+
+This repository holds the source of https://neuronook.app. It is public so
+that anyone can read how the site works. It is not open source.
+
+No permission is granted to copy, change, publish, sell or reuse the
+NeuroNook name, app icon, mascot, artwork, screenshots, page design, text or
+code, in whole or in part, without written permission from the copyright
+holder, except for the uses that the terms page allows: links, short quotes
+with credit, and unchanged screenshots and the app icon in writing about
+NeuroNook. The terms page is https://neuronook.app/terms/.
+
+Parts that belong to others keep their own terms:
+
+- The Quicksand font files in src/assets/fonts/ are under the SIL Open Font
+  License 1.1. See src/assets/fonts/OFL.txt.
+- Apple, the Apple logo, iPhone, iPad and App Store are trademarks of Apple
+  Inc. The App Store badge is used under Apple's marketing guidelines.
+- Packages installed from package.json keep their own licenses.
+
+To ask for permission, write to weskcode@duck.com.

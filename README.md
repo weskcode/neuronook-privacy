@@ -62,3 +62,7 @@ References: [Eleventy on Cloudflare Pages](https://developers.cloudflare.com/pag
 - Shared metadata: `src/_includes/base.njk` and `src/_data/site.json`.
 
 Keep all assets local. See `ASSETS.md` for screenshot provenance and Apple's badge source. `npm run check` checks output links, metadata, no active content except the counter, and archived original integrity and current/legacy copy consistency. Lighthouse and responsive browser checks should also run when changing templates or CSS; their tools are not site dependencies.
+
+## Rights
+
+This repository is public so that anyone can read how the site works. It is not open source. The name, art, screenshots, text and code are all rights reserved, except for the uses that the terms page allows; see [LICENSE](LICENSE) and the site's [terms of use](https://neuronook.app/terms/). The Quicksand font keeps its own license in `src/assets/fonts/OFL.txt`.
