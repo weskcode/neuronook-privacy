@@ -1,0 +1,15 @@
+{% macro trigger(name, title, className = '') %}
+<button class="screenshot-trigger{% if className %} {{ className }}{% endif %}" type="button" popovertarget="screenshot-{{ name }}" aria-label="Enlarge {{ title }} screenshot">
+  {{ caller() }}
+</button>
+{% endmacro %}
+
+{% macro view(name, title, description) %}
+<dialog class="screenshot-view" id="screenshot-{{ name }}" popover aria-labelledby="screenshot-{{ name }}-title">
+  <div class="screenshot-view-toolbar">
+    <strong id="screenshot-{{ name }}-title">{{ title }}</strong>
+    <button type="button" popovertarget="screenshot-{{ name }}" popovertargetaction="hide" autofocus>Close</button>
+  </div>
+  <img src="{{ ('/assets/' + name + '-large.webp') | asset }}" width="960" height="2088" alt="{{ description }}" loading="lazy" decoding="async">
+</dialog>
+{% endmacro %}

@@ -87,6 +87,10 @@ NeuroNook asks nine of these kinds of questions each day, one at a time, across 
 
 Instead of typing, you answer with a small construction game, such as tapping a brick to fill a gap in a wall. Each finished check-in adds a house to your seven-day neighborhood. NeuroNook Plus, coming in version 1.1, lets you add up to three questions of your own, such as "Did you go outside today?"
 
-<p><img src="{{ '/assets/calendar-current.webp' | asset }}" width="480" height="1044" alt="The NeuroNook Calendar, with one house for each day of the month" loading="lazy" decoding="async"></p>
+{% import "screenshot.njk" as screenshot %}
+{% call screenshot.trigger("calendar-current", "Calendar", "post-screenshot") %}
+<img src="{{ '/assets/calendar-current.webp' | asset }}" width="480" height="1044" alt="The NeuroNook Calendar, with one house for each day of the month" loading="lazy" decoding="async">
+{% endcall %}
+{{ screenshot.view("calendar-current", "Calendar", "The NeuroNook Calendar, with one house for each day of the month") }}
 
 NeuroNook is for personal reflection and general wellness. It is not a medical device and does not diagnose or treat anything. You can get it on the [App Store]({{ ct | storeLink }}).

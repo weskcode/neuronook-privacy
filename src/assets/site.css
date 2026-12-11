@@ -45,11 +45,11 @@
   --line: #c4ceb9;
   --white: #ffffff;
 
-  --dot-sage: #7fa06a;
-  --dot-coral: #dd623b;
-  --dot-amber: #e29927;
-  --dot-slate: #4191b1;
-  --dot-forest: #284b38;
+  --chip-sage: #7fa06a;
+  --chip-coral: #dd623b;
+  --chip-amber: #e29927;
+  --chip-slate: #4191b1;
+  --chip-forest: #284b38;
 
   --road-glow: rgba(255, 255, 255, 0.72);
   --road-stroke: rgba(255, 253, 247, 0.85);
@@ -530,19 +530,23 @@ figcaption {
 }
 
 .soon-badge {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  width: fit-content;
+  display: grid;
+  gap: 2px;
+  width: min(100%, 180px);
   margin: 12px 0 0;
-  padding: 5px 13px;
-  border-radius: 999px;
-  background: var(--kicker-bg);
-  border: 1px solid var(--kicker-border);
-  color: var(--ink-soft);
-  font-size: .84rem;
+  padding: 8px 12px;
+  border: 1px solid var(--ink-soft);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: .78rem;
   font-weight: 700;
-  line-height: 1.4;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.soon-badge strong {
+  font-size: 1.18rem;
 }
 
 .hero-actions .soon-badge {
@@ -570,38 +574,26 @@ figcaption {
 
 .hero-chip {
   position: absolute;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 9px 15px;
+  padding: 10px 16px;
   border-radius: 999px;
-  background: var(--glass-bg-strong);
-  border: 1px solid var(--glass-border);
-  box-shadow: 0 14px 28px -12px var(--glass-shadow), 0 0 0 1px var(--glass-ring);
-  color: var(--ink);
+  background: color-mix(in srgb, var(--chip-color) 70%, var(--pill-cta-bg));
+  color: var(--pill-cta-ink);
   font-size: .86rem;
   font-weight: 700;
   white-space: nowrap;
 }
 
-.chip-dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  flex-shrink: 0;
+.chip-1 { --chip-color: var(--chip-sage); top: 136px; left: 3%; rotate: -5deg; }
+.chip-2 { --chip-color: var(--chip-coral); top: 254px; left: 7%; rotate: 3deg; }
+.chip-3 { --chip-color: var(--chip-amber); top: 146px; right: 4%; rotate: 5deg; }
+.chip-4 { --chip-color: var(--chip-slate); top: 274px; right: 3%; rotate: -3deg; }
+.chip-5 {
+  top: 382px;
+  left: 4%;
+  rotate: -2deg;
+  background: var(--chip-forest);
+  color: var(--pill-ink);
 }
-
-.dot-sage { background: var(--dot-sage); }
-.dot-coral { background: var(--dot-coral); }
-.dot-amber { background: var(--dot-amber); }
-.dot-slate { background: var(--dot-slate); }
-.dot-forest { background: var(--dot-forest); }
-
-.chip-1 { top: 136px; left: 3%; rotate: -5deg; }
-.chip-2 { top: 254px; left: 7%; rotate: 3deg; }
-.chip-3 { top: 146px; right: 4%; rotate: 5deg; }
-.chip-4 { top: 274px; right: 3%; rotate: -3deg; }
-.chip-5 { top: 382px; left: 4%; rotate: -2deg; }
 
 /* Hero Scene: Real Screenshots + NeuroNook Mascot & Houses */
 
@@ -612,7 +604,7 @@ figcaption {
 
 .hero-stage {
   position: relative;
-  padding-bottom: clamp(28px, 5vw, 48px);
+  padding-bottom: clamp(76px, 12vw, 140px);
 }
 
 .hero-screens {
@@ -623,32 +615,18 @@ figcaption {
   padding-block: 10px 20px;
 }
 
-.hero-screens picture {
-  display: block;
+.hero-screens .screenshot-trigger {
   min-width: 0;
 }
 
 .hero-screens img {
   width: 100%;
-  min-width: 0;
-  height: auto;
-  border-radius: 22px;
-  border: 1px solid var(--glass-border);
-  box-shadow: 0 28px 54px -22px var(--shot-shadow), 0 0 0 1px var(--glass-ring);
 }
 
 .hero-screens .side-shot {
   display: none;
   width: 26%;
   max-width: 248px;
-}
-
-.side-left {
-  rotate: -5deg;
-}
-
-.side-right {
-  rotate: 5deg;
 }
 
 .center-shot {
@@ -686,6 +664,98 @@ figcaption {
 .hero-house-right {
   width: clamp(76px, 16vw, 148px);
   translate: 0 6px;
+}
+
+.hero-screen-hint {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: .88rem;
+}
+
+.screenshot-trigger {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  border-radius: 16px;
+  cursor: zoom-in;
+}
+
+.screenshot-trigger:focus-visible,
+.screenshot-view button:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.game-card .screenshot-trigger {
+  display: block;
+  width: 100%;
+}
+
+.post-screenshot {
+  display: block;
+  max-width: 100%;
+  margin-block: 1em;
+}
+
+.screenshot-view {
+  display: none;
+  position: fixed;
+  inset: 0;
+  width: min(calc(100% - 24px), 600px);
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.screenshot-view:popover-open {
+  display: block;
+}
+
+.screenshot-view::backdrop {
+  background: var(--pill-bg);
+}
+
+.screenshot-view-toolbar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 12px;
+  background: var(--paper);
+}
+
+.screenshot-view button {
+  min-height: 44px;
+  border: 0;
+  border-radius: 999px;
+  padding-inline: 12px;
+  background: var(--wash);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.screenshot-view img {
+  width: 100%;
+}
+
+@supports not selector(:popover-open) {
+  .hero-screen-hint {
+    display: none;
+  }
+
+  .screenshot-trigger {
+    cursor: auto;
+  }
 }
 
 /* Stories & Alternating Glass Stages */
@@ -1520,14 +1590,6 @@ figcaption {
     animation: nook-rise 560ms var(--ease-out) 310ms backwards;
   }
 
-  .center-shot {
-    animation: nook-lift 620ms var(--ease-out) 240ms backwards;
-  }
-
-  .side-shot {
-    animation: nook-settle 680ms var(--ease-out) 340ms backwards;
-  }
-
   .hero-house-left {
     animation: nook-pop 640ms var(--ease-spring) 420ms backwards;
   }
@@ -1560,20 +1622,6 @@ figcaption {
   @keyframes nook-rise {
     from {
       translate: 0 14px;
-    }
-  }
-
-  @keyframes nook-lift {
-    from {
-      translate: 0 18px;
-      scale: .97;
-    }
-  }
-
-  @keyframes nook-settle {
-    from {
-      translate: 0 22px;
-      rotate: 0deg;
     }
   }
 
@@ -1670,7 +1718,6 @@ figcaption {
     --terracotta-warm: #ff825b;
     --focus: #ffd0bf;
     --line: rgba(246, 241, 231, 0.14);
-    --dot-forest: #76c493;
 
     --road-glow: rgba(255, 156, 122, 0.08);
     --road-stroke: rgba(255, 156, 122, 0.11);

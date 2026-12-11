@@ -5,7 +5,10 @@
   "appStoreUrl": "https://apps.apple.com/us/app/neuronook/id6745560129",
   "appStoreProvider": "",
   "appStoreId": "6745560129",
-  "androidNote": "Coming to Android soon",
+  "androidNote": {
+    "status": "Coming soon to",
+    "platform": "Android"
+  },
   "copyrightYear": "2026",
   "email": "weskcode@duck.com",
   "updated": "2026-12-10",
