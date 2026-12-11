@@ -1,3 +1,4 @@
+{%- import "pal.njk" as pal -%}
 <svg class="nook-road" viewBox="0 0 1200 4200" preserveAspectRatio="none" aria-hidden="true" focusable="false">
   <path class="nook-road-glow" d="M 600 -80 C 980 280, 1060 660, 620 1040 C 170 1420, 150 1860, 620 2220 C 1060 2560, 1020 3020, 580 3420 C 260 3700, 320 3980, 600 4260"/>
   <path class="nook-road-lane" d="M 600 -80 C 980 280, 1060 660, 620 1040 C 170 1420, 150 1860, 620 2220 C 1060 2560, 1020 3020, 580 3420 C 260 3700, 320 3980, 600 4260"/>
@@ -51,10 +52,7 @@
           <source type="image/avif" srcset="{{ '/assets/house-a.avif' | asset }}">
           <img src="{{ '/assets/house-a.png' | asset }}" width="320" height="320" alt="" decoding="async">
         </picture>
-        <picture class="hero-prop hero-mascot">
-          <source type="image/avif" srcset="{{ '/assets/mascot-happy.avif' | asset }}">
-          <img src="{{ '/assets/mascot-happy.png' | asset }}" width="216" height="220" alt="" decoding="async">
-        </picture>
+        {{ pal.mascot('happy', 'hero', 'hero-prop hero-mascot', true) }}
         <picture class="hero-prop hero-house-right">
           <source type="image/avif" srcset="{{ '/assets/house-c.avif' | asset }}">
           <img src="{{ '/assets/house-c.png' | asset }}" width="320" height="320" alt="" decoding="async">
@@ -77,10 +75,7 @@
         <source type="image/avif" srcset="{{ '/assets/neighborhood-day-640.avif' | asset }}">
         <img src="{{ '/assets/neighborhood-day.webp' | asset }}" srcset="{{ '/assets/neighborhood-day.webp' | asset }} 480w, {{ '/assets/neighborhood-day-large.webp' | asset }} 960w" sizes="(min-width: 800px) 270px, 230px" width="480" height="1044" alt="A seven-day NeuroNook neighborhood built from daily mood check-ins" loading="lazy" decoding="async">
       </picture>
-      <picture class="stage-mascot mascot-bottom-right" aria-hidden="true">
-        <source type="image/avif" srcset="{{ '/assets/mascot-proud.avif' | asset }}">
-        <img src="{{ '/assets/mascot-proud.png' | asset }}" width="216" height="220" alt="" loading="lazy" decoding="async">
-      </picture>
+      {{ pal.mascot('proud', 'build', 'stage-mascot mascot-bottom-right') }}
     </figure>
     <div class="story-copy">
       <p class="eyebrow">Play &amp; build</p>
@@ -111,10 +106,7 @@
         <source type="image/avif" srcset="{{ '/assets/day-detail-560.avif' | asset }}">
         <img src="{{ '/assets/day-detail.webp' | asset }}" srcset="{{ '/assets/day-detail.webp' | asset }} 480w, {{ '/assets/day-detail-large.webp' | asset }} 960w" sizes="(min-width: 800px) 270px, 230px" width="480" height="1044" alt="NeuroNook daily house entry and optional journal reflection note" loading="lazy" decoding="async">
       </picture>
-      <picture class="stage-mascot mascot-bottom-left" aria-hidden="true">
-        <source type="image/avif" srcset="{{ '/assets/mascot-calm.avif' | asset }}">
-        <img src="{{ '/assets/mascot-calm.png' | asset }}" width="216" height="220" alt="" loading="lazy" decoding="async">
-      </picture>
+      {{ pal.mascot('calm', 'note', 'stage-mascot mascot-bottom-left') }}
     </figure>
     <div class="story-copy">
       <p class="eyebrow">A few words</p>
@@ -129,10 +121,7 @@
         <source type="image/avif" srcset="{{ '/assets/calendar-current-560.avif' | asset }}">
         <img src="{{ '/assets/calendar-current.webp' | asset }}" srcset="{{ '/assets/calendar-current.webp' | asset }} 480w, {{ '/assets/calendar-current-large.webp' | asset }} 960w" sizes="(min-width: 800px) 270px, 230px" width="480" height="1044" alt="NeuroNook calendar view for returning to past daily check-ins and notes" loading="lazy" decoding="async">
       </picture>
-      <picture class="stage-mascot mascot-bottom-right" aria-hidden="true">
-        <source type="image/avif" srcset="{{ '/assets/mascot-curious.avif' | asset }}">
-        <img src="{{ '/assets/mascot-curious.png' | asset }}" width="216" height="220" alt="" loading="lazy" decoding="async">
-      </picture>
+      {{ pal.mascot('curious', 'calendar', 'stage-mascot mascot-bottom-right') }}
     </figure>
     <div class="story-copy">
       <p class="eyebrow">Look back</p>
@@ -191,7 +180,7 @@
     <div class="closing-neighborhood" aria-hidden="true">
       <picture class="mini-house mh-1"><source type="image/avif" srcset="{{ '/assets/house-d.avif' | asset }}"><img src="{{ '/assets/house-d.png' | asset }}" width="320" height="320" alt="" loading="lazy" decoding="async"></picture>
       <picture class="mini-house mh-2"><source type="image/avif" srcset="{{ '/assets/house-a.avif' | asset }}"><img src="{{ '/assets/house-a.png' | asset }}" width="320" height="320" alt="" loading="lazy" decoding="async"></picture>
-      <picture class="closing-mascot"><source type="image/avif" srcset="{{ '/assets/mascot-happy.avif' | asset }}"><img src="{{ '/assets/mascot-happy.png' | asset }}" width="216" height="220" alt="" loading="lazy" decoding="async"></picture>
+      {{ pal.mascot('happy', 'closing', 'closing-mascot') }}
       <picture class="mini-house mh-3"><source type="image/avif" srcset="{{ '/assets/house-c.avif' | asset }}"><img src="{{ '/assets/house-c.png' | asset }}" width="320" height="320" alt="" loading="lazy" decoding="async"></picture>
       <picture class="mini-house mh-4"><source type="image/avif" srcset="{{ '/assets/house-b.avif' | asset }}"><img src="{{ '/assets/house-b.png' | asset }}" width="320" height="320" alt="" loading="lazy" decoding="async"></picture>
       <picture class="mini-house mh-5"><source type="image/avif" srcset="{{ '/assets/house-e.avif' | asset }}"><img src="{{ '/assets/house-e.png' | asset }}" width="320" height="320" alt="" loading="lazy" decoding="async"></picture>
