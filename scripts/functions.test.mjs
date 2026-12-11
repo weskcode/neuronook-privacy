@@ -18,7 +18,6 @@ counter.on = true;
 
 const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 26_1 like Mac OS X) AppleWebKit/605.1.15 Version/26.1 Mobile/15E148 Safari/604.1';
 const MAC = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 Version/26.1 Safari/605.1.15';
-const PASSWORD = 'a-long-test-password';
 const file = name => readFileSync(new URL(name, import.meta.url), 'utf8');
 
 // The part of the D1 interface that the Functions use.
@@ -289,17 +288,87 @@ test('one burst of visits, good or bad, does not decide the test', () => {
   }
 });
 
-test('the results page needs the password and shows the totals', async () => {
+async function statsAccess(t) {
+  const env = {
+    STATS_ACCESS_TEAM: 'https://test.cloudflareaccess.com',
+    STATS_ACCESS_AUD: 'neuronook-stats',
+    STATS_OWNER_EMAIL: 'owner@example.com',
+  };
+  const alg = { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' };
+  const pair = await crypto.subtle.generateKey({
+    ...alg, modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]),
+  }, true, ['sign', 'verify']);
+  const key = await crypto.subtle.exportKey('jwk', pair.publicKey);
+  const tokenIssuer = t.mock.method(globalThis, 'fetch', async (url, options) => {
+    assert.equal(url, `${env.STATS_ACCESS_TEAM}/cdn-cgi/access/certs`);
+    assert.equal(options.redirect, 'manual');
+    return Response.json({ keys: [{ ...key, kid: 'test-key' }] });
+  });
+  const token = async (claims = {}, header = {}) => {
+    const encode = value => Buffer.from(JSON.stringify(value)).toString('base64url');
+    const now = Math.floor(Date.now() / 1000);
+    const payload = {
+      aud: [env.STATS_ACCESS_AUD], iss: env.STATS_ACCESS_TEAM, email: env.STATS_OWNER_EMAIL,
+      exp: now + 60, nbf: now - 1, type: 'app', ...claims,
+    };
+    const signed = `${encode({ alg: 'RS256', kid: 'test-key', ...header })}.${encode(payload)}`;
+    const signature = await crypto.subtle.sign(alg, pair.privateKey, new TextEncoder().encode(signed));
+    return `${signed}.${Buffer.from(signature).toString('base64url')}`;
+  };
+  const open = (STATS_DB, options = {}) => onRequestGet({
+    request: new Request(options.url ?? 'https://neuronook.app/stats?days=7', {
+      headers: options.jwt ? { 'Cf-Access-Jwt-Assertion': options.jwt } : {},
+    }),
+    env: { ...env, STATS_DB, ...options.env },
+  });
+  return { open, token, tokenIssuer };
+}
+
+test('the results page denies requests without a verified owner session', async t => {
+  const { open, token, tokenIssuer } = await statsAccess(t);
+  const db = { prepare: t.mock.fn() };
+  const good = await token();
+  const cases = [
+    {},
+    { jwt: 'invalid.token' },
+    { jwt: good, url: 'https://preview.pages.dev/stats' },
+    { jwt: good, env: { STATS_OWNER_EMAIL: '' } },
+    { jwt: good, env: { STATS_ACCESS_TEAM: 'https://example.com' } },
+    { jwt: await token({ email: 'someone-else@example.com' }) },
+    { jwt: await token({ aud: ['another-app'] }) },
+    { jwt: await token({ iss: 'https://other.cloudflareaccess.com' }) },
+    { jwt: await token({ exp: 0 }) },
+    { jwt: await token({ nbf: Math.floor(Date.now() / 1000) + 60 }) },
+    { jwt: await token({ type: 'org' }) },
+    { jwt: await token({}, { alg: 'HS256' }) },
+    { jwt: await token({}, { kid: 'unrecognized' }) },
+    { jwt: good.replace(/\.[^.]+$/, '.AQ') },
+  ];
+  for (const options of cases) {
+    const denied = await open(db, options);
+    assert.equal(denied.status, 404);
+    assert.equal(denied.headers.get('Cache-Control'), 'no-store');
+    assert.equal(denied.headers.get('WWW-Authenticate'), null);
+    assert.equal(await denied.text(), 'Not found.');
+  }
+  assert.equal(db.prepare.mock.callCount(), 0);
+  assert.equal(tokenIssuer.mock.callCount(), 2);
+
+  tokenIssuer.mock.mockImplementation(async () => new Response(null, { status: 503 }));
+  assert.equal((await open(db, { jwt: good })).status, 404);
+  tokenIssuer.mock.mockImplementation(async () => Response.redirect('https://other.example/certs'));
+  assert.equal((await open(db, { jwt: good })).status, 404);
+  assert.equal(db.prepare.mock.callCount(), 0);
+});
+
+test('the results page shows totals only to the signed-in owner', async t => {
   const db = database();
   for (const body of [view, view, tap]) await post(body, { STATS_DB: db });
-  const open = (password, env = { STATS_DB: db, STATS_PASSWORD: PASSWORD }) => onRequestGet({
-    request: request('/stats?days=7', password === undefined ? {} : { headers: { Authorization: `Basic ${btoa(`owner:${password}`)}` } }), env,
-  });
-  for (const wrong of [undefined, 'wrong', '', `${PASSWORD}x`]) assert.equal((await open(wrong)).status, 401);
-  assert.equal((await open('short', { STATS_DB: db, STATS_PASSWORD: 'short' })).status, 401);
-  assert.equal((await open(PASSWORD, { STATS_DB: db })).status, 503);
+  const { open, token } = await statsAccess(t);
+  const jwt = await token();
+  assert.equal((await open(undefined, { jwt })).status, 503);
 
-  const page = await open(PASSWORD);
+  const page = await open(db, { jwt });
   assert.equal(page.status, 200);
   assert.equal(page.headers.get('Cache-Control'), 'no-store');
   assert.equal(page.headers.get('X-Robots-Tag'), 'noindex');
@@ -314,20 +383,23 @@ test('the results page covers the end of a test, many names and a database error
   const today = new Date().toISOString().slice(0, 10);
   for (let index = 0; index < 300; index++) db.add(today, 'referrer', `site${index}.example`, 1);
   for (const row of results({ a: 0.16, b: 0.16, c: 0.05 })) db.add(row.day, row.kind, row.name, row.n);
-  const open = STATS_DB => onRequestGet({ request: request('/stats', { headers: { Authorization: `Basic ${btoa(`owner:${PASSWORD}`)}` } }), env: { STATS_DB, STATS_PASSWORD: PASSWORD } });
+  const { open, token } = await statsAccess(t);
+  const show = async STATS_DB => open(STATS_DB, {
+    jwt: await token(), url: 'https://neuronook.app/stats',
+  });
 
   t.mock.timers.enable({ apis: ['Date'], now: Date.parse('2027-02-01') });
-  let html = await (await open(db)).text();
+  let html = await (await show(db)).text();
   assert.match(html, /No clear winner[^]*separate: A\. One; B\. Two\. Drop C\. Three/);
   t.mock.timers.reset();
 
   homeTest.arms = ['b'];
-  html = await (await open(db)).text();
+  html = await (await show(db)).text();
   assert.match(html, /The test is over\.<\/strong> Everyone gets B\. Two/);
   assert.match(html, /275 more not shown/);
 
   const errors = t.mock.method(console, 'error', () => {});
-  const broken = await open({ ...db, batch: async () => { throw new Error('daily limit'); } });
+  const broken = await show({ ...db, batch: async () => { throw new Error('daily limit'); } });
   assert.equal(broken.status, 503);
   assert.equal(errors.mock.callCount(), 1);
 });

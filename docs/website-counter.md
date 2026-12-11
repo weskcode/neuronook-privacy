@@ -2,7 +2,7 @@
 
 A small first-party counter for neuronook.app. It answers three questions: which pages people open, where they come from, and which page or homepage option leads to more App Store taps. The public explanation is `src/website-privacy/index.md`. Keep the two in step.
 
-Nothing here works until the owner creates the Cloudflare resources below. Without them, `/count` answers 204 and stores nothing, and `/stats` says it is not set up. The homepage options rotate as soon as the Functions are deployed.
+Without the production D1 binding, `/count` returns 204 and stores nothing. The homepage options can still rotate. The dashboard requires a Cloudflare Access sign-in for the owner.
 
 ## What it stores
 
@@ -46,19 +46,20 @@ Checked December 10, 2026. Sizes are the compressed script.
 
 Every vendor that takes a position says its tool usually needs no consent banner. That is the vendor's view, not a ruling. Rules differ by country. UK guidance asks for a simple way to object in addition to browser settings, which this site does not have yet. This note is not legal advice.
 
-## Set it up
+## Set up counting and owner access
 
-Each step changes Cloudflare, so each needs the owner. Do steps 1 to 6 before the merge, because the rotation starts with the first deploy.
+Make these changes in the NeuroNook Cloudflare project. Use the Production environment for the D1 binding and Access settings.
 
-1. In **Storage & Databases → D1**, create a database named `neuronook-counts`.
-2. Open its console and run the statement in `functions/schema.sql`.
-3. In the Pages project, open **Settings → Bindings** for Production. Add a D1 binding named `STATS_DB` that points to the database.
-4. In **Settings → Variables and Secrets** for Production, add a secret named `STATS_PASSWORD` with at least 16 characters. Use one from a password manager.
-5. In **Settings → Runtime**, set Functions to **Fail open**, so that the site stays up if the daily free limit is reached.
-6. In the neuronook.app zone, open the **Security rules** page and select **Create rule → Rate limiting rules**. When the URI path equals `/count`, block an IP address after 20 requests in 10 seconds. The free plan includes one such rule, so check first that it is not already used.
-7. Merge, which deploys. Open `/stats` and sign in with any user name and that password.
+1. In **Storage & Databases → D1**, find `neuronook-counts`. If the database does not exist, create it and run `functions/schema.sql` in its console. Preserve any existing database and totals.
+2. In the Pages project, open **Settings → Bindings**. Confirm the D1 binding is named `STATS_DB` and points to that database.
+3. In **Zero Trust → Access controls → Applications**, add a [self-hosted application](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/self-hosted-public-app/). Protect only `neuronook.app/stats`. Use one **Allow** policy whose **Include** rule lists only your exact sign-in email. Choose a login method for that account. Keep any **Bypass** policy and public path override off this application.
+4. In the Pages project's **Settings → Variables and Secrets**, set `STATS_ACCESS_TEAM` to your full team origin, such as `https://example.cloudflareaccess.com`, without a trailing slash. Set `STATS_ACCESS_AUD` to the [application's AUD tag](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/authorization-cookie/application-token/). Store `STATS_OWNER_EMAIL` as a secret. Use the exact verified address from the Access identity provider. These settings replace `STATS_PASSWORD`.
+5. In **Settings → Runtime**, set Functions to **Fail open** so the static site stays up at the daily free limit. The dashboard has no static copy.
+6. In the neuronook.app zone, check whether a rate-limiting rule covers `/count`. If your plan and rule allocation permit it, use a rule that blocks an IP address after 20 requests to that path in 10 seconds.
+7. After the owner-approved merge deploys, open `https://neuronook.app/stats` in a signed-out browser. It must ask for an Access sign-in without showing any totals. Sign in with your approved email and confirm the dashboard loads. Check that another account is denied. The public homepage should still load without a sign-in. If you add the environment settings after the deploy, redeploy before you check.
+8. Check `/stats` on the Pages host, previews, and older production deployment URLs. The current build serves the dashboard only on `neuronook.app`. If an older deployment still offers the password sign-in, restrict access to that deployment. Once the new sign-in works and no old dashboard is accessible, remove the unused `STATS_PASSWORD` secret from the project settings if it exists.
 
-Leave the Preview environment without these settings. Preview copies then count nothing.
+Leave the Preview environment without these settings. The dashboard also rejects requests on hosts other than `neuronook.app`. The Function checks the [signed Access token](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/authorization-cookie/validating-json/) before it reads D1.
 
 The free plan allows 100,000 Function requests and 100,000 written rows each day. A view writes up to five rows, so the row limit is reached first, at about 20,000 views a day.
 
@@ -89,7 +90,7 @@ To delete the numbers, delete the D1 database.
 
 The counter runs only on the website. Apple's privacy label covers data collected from the app, so the label stays as it is. Do not open a page of this site inside an in-app web view: that would put the script inside the app.
 
-The app's policy at `/privacy/` needs no change to be true. Since 2026-12-11 it points to this page with one section, before its contact section:
+The app's policy at `/privacy/` links to Website privacy for the collection and retention details. The current wording appears in the "This website" section before the contact section:
 
 > ## This website
 >

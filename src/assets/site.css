@@ -489,6 +489,11 @@ figcaption {
   gap: 10px;
 }
 
+.hero-store-link {
+  display: block;
+  margin-block: 5px;
+}
+
 .cta-pill {
   display: inline-flex;
   align-items: center;
@@ -509,13 +514,6 @@ figcaption {
 
 .cta-pill:hover {
   text-decoration: none;
-}
-
-.apple-mark {
-  width: 20px;
-  height: 20px;
-  flex-shrink: 0;
-  translate: 0 -1px;
 }
 
 .hero-devices {

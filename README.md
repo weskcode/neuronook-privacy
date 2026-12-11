@@ -27,7 +27,7 @@ npm test
 | Build output directory | `_site` |
 | Environment variable | `NODE_VERSION=22` |
 | Functions | `functions/`, on `/`, `/count` and `/stats` only (`src/_routes.json`) |
-| Bindings and secrets | `STATS_DB` and `STATS_PASSWORD`, see `docs/website-counter.md` |
+| Counter and private dashboard | [Production bindings and Cloudflare Access setup](docs/website-counter.md#set-up-counting-and-owner-access) |
 
 Leave Cloudflare Web Analytics, Zaraz, Rocket Loader, Email Address Obfuscation, Auto Minify JavaScript (if available), and every other script-injecting feature disabled. Do not enable challenges for ordinary visitors. Serve every other address directly from the static output, including `_headers` and `404.html`. No GitHub Actions workflow is needed.
 
