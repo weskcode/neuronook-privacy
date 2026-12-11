@@ -60,7 +60,11 @@ NeuroNook is built around the same idea. Each day it asks nine questions across 
 
 Every finished check-in adds a house to your seven-day neighborhood, and the Calendar keeps one house for each earlier day. If you want to compare days, the Calendar shows a month at a glance.
 
-<p><img src="{{ '/assets/neighborhood-day.webp' | asset }}" width="480" height="1044" alt="The NeuroNook neighborhood, with one house for each day you checked in" loading="lazy" decoding="async"></p>
+{% import "screenshot.njk" as screenshot %}
+{% call screenshot.trigger("neighborhood-day", "post-screenshot") %}
+<img src="{{ '/assets/neighborhood-day.webp' | asset }}" width="480" height="1044" alt="The NeuroNook neighborhood, with one house for each day you checked in" loading="lazy" decoding="async">
+{% endcall %}
+{{ screenshot.view("neighborhood-day", "Neighborhood", "The NeuroNook neighborhood, with one house for each day you checked in") }}
 
 NeuroNook is free to start. NeuroNook Plus, coming in version 1.1, is an optional subscription that adds more mini-games, Trends charts, and other extras. Your journal is stored on your device, and you do not need an account.
 

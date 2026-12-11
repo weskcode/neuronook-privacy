@@ -90,6 +90,14 @@ for (const file of [...pages, ...variants]) {
   const palRadios = html.match(/<input\b[^>]*\bname=["']?pal-[^>]*>/g) || [];
   assert(palRadios.every(radio => /\btabindex=["']?-1\b/.test(radio)), `${file}: a mascot tap radio must stay out of the Tab order`);
   assert(file !== 'index.html' || palRadios.length > 0, `${file}: the mascot tap radios are missing, so the Tab-order check has nothing to read`);
+  const screenshotTargets = [...html.matchAll(/<button\b[^>]*\bcommandfor="(screenshot-[^"]+)" command="show-modal"[^>]*>/g)]
+    .map(match => match[1]);
+  const screenshotDialogs = [...html.matchAll(/<dialog\b[^>]*\bid="(screenshot-[^"]+)"[^>]*>/g)]
+    .map(match => match[1]);
+  assert.deepEqual([...new Set(screenshotTargets)].sort(), screenshotDialogs.sort(), `${file}: screenshot buttons must match unique dialogs`);
+  if (isHome) {
+    assert.equal(screenshotTargets.length, 11, `${file}: all homepage screenshots must enlarge`);
+  }
   const isNoIndex = file === '404.html';
   assert.equal(html.includes('application/ld+json'), !isNoIndex, `${file}: structured data presence mismatch`);
   if (!isNoIndex) {

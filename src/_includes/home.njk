@@ -1,4 +1,5 @@
 {%- import "pal.njk" as pal -%}
+{%- import "screenshot.njk" as screenshot -%}
 <svg class="nook-road" viewBox="0 0 1200 4200" preserveAspectRatio="none" aria-hidden="true" focusable="false">
   <path class="nook-road-glow" d="M 600 -80 C 980 280, 1060 660, 620 1040 C 170 1420, 150 1860, 620 2220 C 1060 2560, 1020 3020, 580 3420 C 260 3700, 320 3980, 600 4260"/>
   <path class="nook-road-lane" d="M 600 -80 C 980 280, 1060 660, 620 1040 C 170 1420, 150 1860, 620 2220 C 1060 2560, 1020 3020, 580 3420 C 260 3700, 320 3980, 600 4260"/>
@@ -7,11 +8,12 @@
 
 <section class="hero" aria-labelledby="hero-title">
   <ul class="hero-chips" aria-hidden="true">
-    <li class="hero-chip chip-1"><span class="chip-dot dot-sage"></span>Sleep</li>
-    <li class="hero-chip chip-2"><span class="chip-dot dot-coral"></span>Mood</li>
-    <li class="hero-chip chip-3"><span class="chip-dot dot-amber"></span>Energy</li>
-    <li class="hero-chip chip-4"><span class="chip-dot dot-slate"></span>No streak guilt</li>
-    <li class="hero-chip chip-5"><span class="chip-dot dot-forest"></span>Private by default</li>
+    <li class="hero-chip chip-1">Sleep</li>
+    <li class="hero-chip chip-2">Mood</li>
+    <li class="hero-chip chip-3">Energy</li>
+    <li class="hero-chip chip-4">No streak guilt</li>
+    <li class="hero-chip chip-5">Private by default</li>
+    <li class="hero-chip chip-6">Stress</li>
   </ul>
 
   <div class="hero-copy wrap">
@@ -33,18 +35,15 @@
   <figure class="hero-scene wrap">
     <div class="hero-stage">
       <div class="hero-screens">
-        <picture class="side-shot side-left">
-          <source type="image/avif" srcset="{{ '/assets/calendar-current-560.avif' | asset }}">
-          <img src="{{ '/assets/calendar-current.webp' | asset }}" srcset="{{ '/assets/calendar-current.webp' | asset }} 480w, {{ '/assets/calendar-current-large.webp' | asset }} 960w" sizes="(min-width: 800px) 260px, 220px" width="480" height="1044" alt="NeuroNook calendar screen for revisiting past daily mood check-ins and journal notes" loading="lazy" decoding="async" fetchpriority="low">
-        </picture>
-        <picture class="center-shot">
-          <source type="image/avif" srcset="{{ '/assets/neighborhood-day-640.avif' | asset }}">
-          <img src="{{ '/assets/neighborhood-day.webp' | asset }}" srcset="{{ '/assets/neighborhood-day.webp' | asset }} 480w, {{ '/assets/neighborhood-day-large.webp' | asset }} 960w" sizes="(min-width: 800px) 300px, 250px" width="480" height="1044" alt="NeuroNook illustrated neighborhood street on iPhone with one house built for each daily check-in" loading="lazy" decoding="async">
-        </picture>
-        <picture class="side-shot side-right">
-          <source type="image/avif" srcset="{{ '/assets/day-detail-560.avif' | asset }}">
-          <img src="{{ '/assets/day-detail.webp' | asset }}" srcset="{{ '/assets/day-detail.webp' | asset }} 480w, {{ '/assets/day-detail-large.webp' | asset }} 960w" sizes="(min-width: 800px) 260px, 220px" width="480" height="1044" alt="NeuroNook daily house summary, wellness snapshot, and optional reflection note" loading="lazy" decoding="async" fetchpriority="low">
-        </picture>
+        {% call screenshot.trigger("calendar-current", "side-shot side-left") %}
+          <img src="{{ '/assets/calendar-current-iphone-480.webp' | asset }}" srcset="{{ '/assets/calendar-current-iphone-480.webp' | asset }} 480w, {{ '/assets/calendar-current-iphone-720.webp' | asset }} 720w" sizes="min(234px, 24vw)" width="480" height="982" alt="NeuroNook calendar screen for revisiting past daily mood check-ins and journal notes" loading="lazy" decoding="async">
+        {% endcall %}
+        {% call screenshot.trigger("neighborhood-day", "center-shot") %}
+          <img src="{{ '/assets/neighborhood-day-iphone-480.webp' | asset }}" srcset="{{ '/assets/neighborhood-day-iphone-480.webp' | asset }} 480w, {{ '/assets/neighborhood-day-iphone-720.webp' | asset }} 720w" sizes="(min-width: 800px) 300px, 250px" width="480" height="982" alt="NeuroNook illustrated neighborhood street on iPhone with one house built for each daily check-in" loading="lazy" decoding="async">
+        {% endcall %}
+        {% call screenshot.trigger("day-detail", "side-shot side-right") %}
+          <img src="{{ '/assets/day-detail-iphone-480.webp' | asset }}" srcset="{{ '/assets/day-detail-iphone-480.webp' | asset }} 480w, {{ '/assets/day-detail-iphone-720.webp' | asset }} 720w" sizes="min(234px, 24vw)" width="480" height="1002" alt="NeuroNook daily house summary, wellness snapshot, and optional reflection note" loading="lazy" decoding="async">
+        {% endcall %}
       </div>
       <div class="hero-world" aria-hidden="true">
         <picture class="hero-prop hero-house-left">
@@ -58,6 +57,7 @@
         </picture>
       </div>
     </div>
+    <figcaption class="hero-screen-hint">Select a screenshot to enlarge it.</figcaption>
   </figure>
 </section>
 
@@ -70,10 +70,12 @@
 
   <article class="feature-story">
     <figure class="story-stage">
-      <picture class="story-shot shot-tilt-left">
-        <source type="image/avif" srcset="{{ '/assets/neighborhood-day-640.avif' | asset }}">
-        <img src="{{ '/assets/neighborhood-day.webp' | asset }}" srcset="{{ '/assets/neighborhood-day.webp' | asset }} 480w, {{ '/assets/neighborhood-day-large.webp' | asset }} 960w" sizes="(min-width: 800px) 270px, 230px" width="480" height="1044" alt="A seven-day NeuroNook neighborhood built from daily mood check-ins" loading="lazy" decoding="async">
-      </picture>
+      {% call screenshot.trigger("neighborhood-day", "story-shot shot-tilt-left") %}
+        <picture>
+          <source type="image/avif" srcset="{{ '/assets/neighborhood-day-640.avif' | asset }}">
+          <img src="{{ '/assets/neighborhood-day.webp' | asset }}" srcset="{{ '/assets/neighborhood-day.webp' | asset }} 480w, {{ '/assets/neighborhood-day-large.webp' | asset }} 960w" sizes="(min-width: 800px) 270px, 230px" width="480" height="1044" alt="A seven-day NeuroNook neighborhood built from daily mood check-ins" loading="lazy" decoding="async">
+        </picture>
+      {% endcall %}
       {{ pal.mascot('proud', 'build', 'stage-mascot mascot-bottom-right') }}
     </figure>
     <div class="story-copy">
@@ -90,21 +92,63 @@
       <p>Each check-in has nine short questions, and you answer each one with a small game. Here are a few of them.</p>
     </div>
     <div class="games-track" role="region" aria-label="Mini-game screens, scroll sideways" tabindex="0">
-      <figure class="game-card" data-name="Lay the bricks"><picture><source type="image/avif" srcset="{{ '/assets/game-brick-320.avif' | asset }} 320w, {{ '/assets/game-brick-500.avif' | asset }} 500w" sizes="(min-width: 800px) 208px, calc(min(72vw, 280px) - 32px)"><img src="{{ '/assets/game-brick.webp' | asset }}" srcset="{{ '/assets/game-brick.webp' | asset }} 480w, {{ '/assets/game-brick-large.webp' | asset }} 960w" sizes="(min-width: 800px) 208px, calc(min(72vw, 280px) - 32px)" width="480" height="1044" alt="NeuroNook Brick check-in mini-game: an Excellent brick set in the wall to answer how your mood was today" loading="lazy" decoding="async"></picture><figcaption><strong>Lay the bricks</strong><span>Pick how you feel</span></figcaption></figure>
-      <figure class="game-card" data-name="Connect the pipes"><picture><source type="image/avif" srcset="{{ '/assets/game-pipes-320.avif' | asset }} 320w, {{ '/assets/game-pipes-500.avif' | asset }} 500w" sizes="(min-width: 800px) 208px, calc(min(72vw, 280px) - 32px)"><img src="{{ '/assets/game-pipes.webp' | asset }}" srcset="{{ '/assets/game-pipes.webp' | asset }} 480w, {{ '/assets/game-pipes-large.webp' | asset }} 960w" sizes="(min-width: 800px) 208px, calc(min(72vw, 280px) - 32px)" width="480" height="1044" alt="NeuroNook Pipes check-in mini-game: a wrench joins four of five yellow pipes to rate your sleep" loading="lazy" decoding="async"></picture><figcaption><strong>Connect the pipes</strong><span>Drag a pipe to set the run</span></figcaption></figure>
-      <figure class="game-card" data-name="Shape the ground"><picture><source type="image/avif" srcset="{{ '/assets/game-foundation-320.avif' | asset }} 320w, {{ '/assets/game-foundation-500.avif' | asset }} 500w" sizes="(min-width: 800px) 208px, calc(min(72vw, 280px) - 32px)"><img src="{{ '/assets/game-foundation.webp' | asset }}" srcset="{{ '/assets/game-foundation.webp' | asset }} 480w, {{ '/assets/game-foundation-large.webp' | asset }} 960w" sizes="(min-width: 800px) 208px, calc(min(72vw, 280px) - 32px)" width="480" height="1044" alt="NeuroNook Foundation check-in mini-game: drag a rod to level the ground under a little house and rate your stress" loading="lazy" decoding="async"></picture><figcaption><strong>Shape the ground</strong><span>Level the house (with Plus)</span></figcaption></figure>
-      <figure class="game-card" data-name="Plug it in"><picture><source type="image/avif" srcset="{{ '/assets/game-plug-320.avif' | asset }} 320w, {{ '/assets/game-plug-500.avif' | asset }} 500w" sizes="(min-width: 800px) 208px, calc(min(72vw, 280px) - 32px)"><img src="{{ '/assets/game-plug.webp' | asset }}" srcset="{{ '/assets/game-plug.webp' | asset }} 480w, {{ '/assets/game-plug-large.webp' | asset }} 960w" sizes="(min-width: 800px) 208px, calc(min(72vw, 280px) - 32px)" width="480" height="1044" alt="NeuroNook Plug check-in mini-game: a plug in the Good socket, one of four from Poor to Excellent" loading="lazy" decoding="async"></picture><figcaption><strong>Plug it in</strong><span>Drag the plug to a socket</span></figcaption></figure>
-      <figure class="game-card" data-name="Cover the roof"><picture><source type="image/avif" srcset="{{ '/assets/game-roof-320.avif' | asset }} 320w, {{ '/assets/game-roof-500.avif' | asset }} 500w" sizes="(min-width: 800px) 208px, calc(min(72vw, 280px) - 32px)"><img src="{{ '/assets/game-roof.webp' | asset }}" srcset="{{ '/assets/game-roof.webp' | asset }} 480w, {{ '/assets/game-roof-large.webp' | asset }} 960w" sizes="(min-width: 800px) 208px, calc(min(72vw, 280px) - 32px)" width="480" height="1044" alt="NeuroNook Roof check-in mini-game: tiles cover 80% of a roof to show how motivated you felt" loading="lazy" decoding="async"></picture><figcaption><strong>Cover the roof</strong><span>Tap tiles to finish</span></figcaption></figure>
+      <figure class="game-card" data-name="Lay the bricks">
+        {% call screenshot.trigger("game-brick") %}
+          <picture>
+            <source type="image/avif" srcset="{{ '/assets/game-brick-320.avif' | asset }} 320w, {{ '/assets/game-brick-500.avif' | asset }} 500w" sizes="(min-width: 800px) 208px, calc(min(72vw, 280px) - 32px)">
+            <img src="{{ '/assets/game-brick.webp' | asset }}" srcset="{{ '/assets/game-brick.webp' | asset }} 480w, {{ '/assets/game-brick-large.webp' | asset }} 960w" sizes="(min-width: 800px) 208px, calc(min(72vw, 280px) - 32px)" width="480" height="1044" alt="NeuroNook Brick check-in mini-game: an Excellent brick set in the wall to answer how your mood was today" loading="lazy" decoding="async">
+          </picture>
+        {% endcall %}
+        <figcaption><strong>Lay the bricks</strong><span>Pick how you feel</span></figcaption>
+      </figure>
+      <figure class="game-card" data-name="Connect the pipes">
+        {% call screenshot.trigger("game-pipes") %}
+          <picture>
+            <source type="image/avif" srcset="{{ '/assets/game-pipes-320.avif' | asset }} 320w, {{ '/assets/game-pipes-500.avif' | asset }} 500w" sizes="(min-width: 800px) 208px, calc(min(72vw, 280px) - 32px)">
+            <img src="{{ '/assets/game-pipes.webp' | asset }}" srcset="{{ '/assets/game-pipes.webp' | asset }} 480w, {{ '/assets/game-pipes-large.webp' | asset }} 960w" sizes="(min-width: 800px) 208px, calc(min(72vw, 280px) - 32px)" width="480" height="1044" alt="NeuroNook Pipes check-in mini-game: a wrench joins four of five yellow pipes to rate your sleep" loading="lazy" decoding="async">
+          </picture>
+        {% endcall %}
+        <figcaption><strong>Connect the pipes</strong><span>Drag a pipe to set the run</span></figcaption>
+      </figure>
+      <figure class="game-card" data-name="Shape the ground">
+        {% call screenshot.trigger("game-foundation") %}
+          <picture>
+            <source type="image/avif" srcset="{{ '/assets/game-foundation-320.avif' | asset }} 320w, {{ '/assets/game-foundation-500.avif' | asset }} 500w" sizes="(min-width: 800px) 208px, calc(min(72vw, 280px) - 32px)">
+            <img src="{{ '/assets/game-foundation.webp' | asset }}" srcset="{{ '/assets/game-foundation.webp' | asset }} 480w, {{ '/assets/game-foundation-large.webp' | asset }} 960w" sizes="(min-width: 800px) 208px, calc(min(72vw, 280px) - 32px)" width="480" height="1044" alt="NeuroNook Foundation check-in mini-game: drag a rod to level the ground under a little house and rate your stress" loading="lazy" decoding="async">
+          </picture>
+        {% endcall %}
+        <figcaption><strong>Shape the ground</strong><span>Level the house (with Plus)</span></figcaption>
+      </figure>
+      <figure class="game-card" data-name="Plug it in">
+        {% call screenshot.trigger("game-plug") %}
+          <picture>
+            <source type="image/avif" srcset="{{ '/assets/game-plug-320.avif' | asset }} 320w, {{ '/assets/game-plug-500.avif' | asset }} 500w" sizes="(min-width: 800px) 208px, calc(min(72vw, 280px) - 32px)">
+            <img src="{{ '/assets/game-plug.webp' | asset }}" srcset="{{ '/assets/game-plug.webp' | asset }} 480w, {{ '/assets/game-plug-large.webp' | asset }} 960w" sizes="(min-width: 800px) 208px, calc(min(72vw, 280px) - 32px)" width="480" height="1044" alt="NeuroNook Plug check-in mini-game: a plug in the Good socket, one of four from Poor to Excellent" loading="lazy" decoding="async">
+          </picture>
+        {% endcall %}
+        <figcaption><strong>Plug it in</strong><span>Drag the plug to a socket</span></figcaption>
+      </figure>
+      <figure class="game-card" data-name="Cover the roof">
+        {% call screenshot.trigger("game-roof") %}
+          <picture>
+            <source type="image/avif" srcset="{{ '/assets/game-roof-320.avif' | asset }} 320w, {{ '/assets/game-roof-500.avif' | asset }} 500w" sizes="(min-width: 800px) 208px, calc(min(72vw, 280px) - 32px)">
+            <img src="{{ '/assets/game-roof.webp' | asset }}" srcset="{{ '/assets/game-roof.webp' | asset }} 480w, {{ '/assets/game-roof-large.webp' | asset }} 960w" sizes="(min-width: 800px) 208px, calc(min(72vw, 280px) - 32px)" width="480" height="1044" alt="NeuroNook Roof check-in mini-game: tiles cover 80% of a roof to show how motivated you felt" loading="lazy" decoding="async">
+          </picture>
+        {% endcall %}
+        <figcaption><strong>Cover the roof</strong><span>Tap tiles to finish</span></figcaption>
+      </figure>
     </div>
     <p class="games-note">App screens from version 1.1, captured December 10, 2026. Version 1.1 is coming soon to the App Store. Games marked Plus will need the optional subscription in that version.</p>
   </section>
 
   <article class="feature-story feature-story-reverse">
     <figure class="story-stage">
-      <picture class="story-shot shot-tilt-right">
-        <source type="image/avif" srcset="{{ '/assets/day-detail-560.avif' | asset }}">
-        <img src="{{ '/assets/day-detail.webp' | asset }}" srcset="{{ '/assets/day-detail.webp' | asset }} 480w, {{ '/assets/day-detail-large.webp' | asset }} 960w" sizes="(min-width: 800px) 270px, 230px" width="480" height="1044" alt="NeuroNook daily house entry and optional journal reflection note" loading="lazy" decoding="async">
-      </picture>
+      {% call screenshot.trigger("day-detail", "story-shot shot-tilt-right") %}
+        <picture>
+          <source type="image/avif" srcset="{{ '/assets/day-detail-560.avif' | asset }}">
+          <img src="{{ '/assets/day-detail.webp' | asset }}" srcset="{{ '/assets/day-detail.webp' | asset }} 480w, {{ '/assets/day-detail-large.webp' | asset }} 960w" sizes="(min-width: 800px) 270px, 230px" width="480" height="1044" alt="NeuroNook daily house entry and optional journal reflection note" loading="lazy" decoding="async">
+        </picture>
+      {% endcall %}
       {{ pal.mascot('calm', 'note', 'stage-mascot mascot-bottom-left') }}
     </figure>
     <div class="story-copy">
@@ -116,10 +160,12 @@
 
   <article class="feature-story">
     <figure class="story-stage">
-      <picture class="story-shot shot-tilt-left">
-        <source type="image/avif" srcset="{{ '/assets/calendar-current-560.avif' | asset }}">
-        <img src="{{ '/assets/calendar-current.webp' | asset }}" srcset="{{ '/assets/calendar-current.webp' | asset }} 480w, {{ '/assets/calendar-current-large.webp' | asset }} 960w" sizes="(min-width: 800px) 270px, 230px" width="480" height="1044" alt="NeuroNook calendar view for returning to past daily check-ins and notes" loading="lazy" decoding="async">
-      </picture>
+      {% call screenshot.trigger("calendar-current", "story-shot shot-tilt-left") %}
+        <picture>
+          <source type="image/avif" srcset="{{ '/assets/calendar-current-560.avif' | asset }}">
+          <img src="{{ '/assets/calendar-current.webp' | asset }}" srcset="{{ '/assets/calendar-current.webp' | asset }} 480w, {{ '/assets/calendar-current-large.webp' | asset }} 960w" sizes="(min-width: 800px) 270px, 230px" width="480" height="1044" alt="NeuroNook calendar view for returning to past daily check-ins and notes" loading="lazy" decoding="async">
+        </picture>
+      {% endcall %}
       {{ pal.mascot('curious', 'calendar', 'stage-mascot mascot-bottom-right') }}
     </figure>
     <div class="story-copy">
@@ -191,3 +237,12 @@
     <p class="closing-help">Need a hand? <a href="/support/">Get in touch.</a></p>
   </div>
 </section>
+
+{{ screenshot.view("calendar-current", "Calendar", "NeuroNook calendar screen for revisiting past daily mood check-ins and journal notes") }}
+{{ screenshot.view("neighborhood-day", "Neighborhood", "NeuroNook illustrated neighborhood street on iPhone with one house built for each daily check-in") }}
+{{ screenshot.view("day-detail", "Day detail", "NeuroNook daily house summary, wellness snapshot, and optional reflection note") }}
+{{ screenshot.view("game-brick", "Lay the bricks", "NeuroNook Brick check-in mini-game: an Excellent brick set in the wall to answer how your mood was today") }}
+{{ screenshot.view("game-pipes", "Connect the pipes", "NeuroNook Pipes check-in mini-game: a wrench joins four of five yellow pipes to rate your sleep") }}
+{{ screenshot.view("game-foundation", "Shape the ground", "NeuroNook Foundation check-in mini-game: drag a rod to level the ground under a little house and rate your stress") }}
+{{ screenshot.view("game-plug", "Plug it in", "NeuroNook Plug check-in mini-game: a plug in the Good socket, one of four from Poor to Excellent") }}
+{{ screenshot.view("game-roof", "Cover the roof", "NeuroNook Roof check-in mini-game: tiles cover 80% of a roof to show how motivated you felt") }}
