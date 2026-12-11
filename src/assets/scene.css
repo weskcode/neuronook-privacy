@@ -1,4 +1,4 @@
-/* The moving homepage scene. Loaded only on the homepage.
+/* The moving homepage scene and the mascots that react to a tap. Loaded only on the homepage.
  * `.show-a` plays four days on one house. `.show-b` adds bricks to pick a day. `.show-c` fills a street.
  * Without motion, the still rules below leave one finished picture on screen.
  */
@@ -210,3 +210,61 @@
 @keyframes show-sunset { 0%, 28% { transform: none; opacity: 1; } 42%, 80% { transform: translateY(190px); opacity: 0; } 81% { transform: translateY(-100px); } 94%, 100% { transform: none; opacity: 1; } }
 @keyframes show-lamp { 0%, 42% { opacity: 0; } 43% { opacity: 1; } 44% { opacity: .4; } 45%, 66% { opacity: 1; } 68%, 100% { opacity: 0; } }
 @keyframes show-blink { from { opacity: .25; } }
+
+/* Mascots that react to a tap. Three hidden radios per mascot choose the next reaction, so the page needs no script.
+ * The label on top belongs to the next radio. A new radio gives a new animation name, and that starts the reaction.
+ */
+
+.hero-mascot, .closing-mascot { position: relative; }
+.pal .pal-art { display: block; transform-origin: 50% 100%; }
+.pal .pal-art img { transform-origin: 50% 100%; }
+.show .pal .pal-art { position: absolute; inset: 0; }
+.pal .pal-stars, .pal .pal-tap, .pal .pal-tap input { position: absolute; inset: 0; margin: 0; }
+.pal .pal-stars { pointer-events: none; }
+.pal .pal-stars svg { position: absolute; left: 38%; top: 28%; width: 24%; fill: #ffc93c; stroke: #483028; stroke-width: 1.2; overflow: visible; opacity: 0; }
+.pal .pal-stars svg:nth-child(1) { --x: -290%; --y: -70%; --r: -50deg; --s: 1; --d: .1s; }
+.pal .pal-stars svg:nth-child(2) { --x: -190%; --y: -270%; --r: 40deg; --s: .7; --d: .16s; }
+.pal .pal-stars svg:nth-child(3) { --x: 20%; --y: -350%; --r: -30deg; --s: 1.1; --d: .12s; }
+.pal .pal-stars svg:nth-child(4) { --x: 210%; --y: -260%; --r: 60deg; --s: .7; --d: .18s; }
+.pal .pal-stars svg:nth-child(5) { --x: 295%; --y: -60%; --r: 35deg; --s: .9; --d: .14s; }
+.pal .pal-tap { display: none; }
+.pal .pal-tap input { opacity: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .pal:not(:has(:checked)) .pal-tap:nth-of-type(1),
+  .pal:has([value="1"]:checked) .pal-tap:nth-of-type(2),
+  .pal:has([value="2"]:checked) .pal-tap:nth-of-type(3),
+  .pal:has([value="3"]:checked) .pal-tap:nth-of-type(1) { display: block; }
+  .pal .pal-tap, .pal .pal-tap input { pointer-events: auto; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+
+  .pal .pal-art img { transition: scale .26s var(--ease-spring), rotate .26s var(--ease-spring); }
+  .pal-happy .pal-art img { animation: pal-idle-happy 6.4s ease-in-out infinite; }
+  .closing-mascot .pal-art img { animation-delay: -2.6s; }
+  .pal-proud .pal-art img { animation: pal-idle-proud 7.2s ease-in-out -1s infinite; }
+  .pal-calm .pal-art img { animation: pal-idle-calm 5.6s ease-in-out infinite; }
+  .pal-curious .pal-art img { animation: pal-idle-curious 7.8s ease-in-out -3s infinite; }
+
+  @media (hover: hover) and (pointer: fine) {
+    .pal:has(.pal-tap:hover) .pal-art img { scale: 1.08; rotate: -5deg; }
+    .pal.mascot-bottom-left:has(.pal-tap:hover) .pal-art img { rotate: 5deg; }
+  }
+  .pal:has(.pal-tap:active) .pal-art img { scale: 1.1 .88; rotate: 0deg; transition-duration: .08s; }
+
+  .pal:has([value="1"]:checked) .pal-art { animation: pal-hop .9s; }
+  .pal:has([value="2"]:checked) .pal-art { animation: pal-wiggle 1s; }
+  .pal:has([value="3"]:checked) .pal-art { animation: pal-twirl 1s; }
+  .pal:has([value="1"]:checked) .pal-stars svg { animation: pal-burst-1 .8s var(--d) ease-out both; }
+  .pal:has([value="2"]:checked) .pal-stars svg { animation: pal-burst-2 .9s var(--d) ease-out both; }
+  .pal:has([value="3"]:checked) .pal-stars svg { animation: pal-burst-3 .85s var(--d) ease-out both; }
+}
+
+@keyframes pal-idle-happy { 0%, 54%, 80%, 100% { transform: none; } 18% { transform: scale(1.03, .97); } 36% { transform: scale(.985, 1.02); } 84% { transform: translateY(-3%) rotate(-6deg); } 88% { transform: rotate(5deg); } 92% { transform: translateY(-2%) rotate(-3deg); } 96% { transform: rotate(2deg); } }
+@keyframes pal-idle-proud { 0%, 60%, 100% { transform: none; } 20% { transform: scale(1.02, .98); } 40% { transform: scale(.99, 1.015); } 70%, 84% { transform: translateY(-2%) scale(1.07, 1.05); } 92% { transform: scale(1.03, .96); } }
+@keyframes pal-idle-calm { 0%, 100% { transform: rotate(-2deg) scale(1.02, .98); } 50% { transform: rotate(2deg) scale(.985, 1.025); } }
+@keyframes pal-idle-curious { 0%, 16%, 48%, 78%, 100% { transform: none; } 24%, 40% { transform: rotate(9deg); } 56%, 70% { transform: rotate(-8deg) translateY(-2%); } 88% { transform: scale(1.03, .97); } }
+@keyframes pal-hop { 0% { transform: none; } 14% { transform: scale(1.12, .84); animation-timing-function: ease-out; } 40% { transform: translateY(-38%) scale(.94, 1.08) rotate(-6deg); animation-timing-function: ease-in; } 62% { transform: scale(1.14, .82); animation-timing-function: ease-out; } 76% { transform: translateY(-10%) scale(.98, 1.03); animation-timing-function: ease-in; } 88% { transform: scale(1.04, .96); } 100% { transform: none; } }
+@keyframes pal-wiggle { 0%, 100% { transform: none; } 12% { transform: rotate(-14deg); } 26% { transform: translateY(-8%) rotate(12deg); } 40% { transform: rotate(-10deg); } 54% { transform: translateY(-6%) rotate(9deg); } 68% { transform: rotate(-6deg); } 82% { transform: rotate(4deg); } }
+@keyframes pal-twirl { 0% { transform: translateY(0) rotateY(0deg) scale(1, 1); } 14% { transform: translateY(0) rotateY(0deg) scale(1.12, .84); animation-timing-function: ease-out; } 48% { transform: translateY(-34%) rotateY(180deg) scale(1, 1); animation-timing-function: ease-in; } 78% { transform: translateY(0) rotateY(360deg) scale(1.12, .86); } 90% { transform: translateY(0) rotateY(360deg) scale(.98, 1.03); } 100% { transform: translateY(0) rotateY(360deg) scale(1, 1); } }
+@keyframes pal-burst-1 { 0% { opacity: 0; transform: translate(calc(var(--x) * .62), calc(var(--y) * .62)) scale(.2); } 30% { opacity: 1; transform: translate(calc(var(--x) * .86), calc(var(--y) * .86)) rotate(calc(var(--r) * .5)) scale(var(--s)); } 70% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(calc(var(--s) * .5)); } }
+@keyframes pal-burst-2 { 0% { opacity: 0; transform: translate(calc(var(--x) * .62), calc(var(--y) * .56)) scale(.2); } 30% { opacity: 1; transform: translate(calc(var(--x) * .84), calc(var(--y) * .8)) rotate(calc(var(--r) * -1)) scale(calc(var(--s) * 1.15)); } 70% { opacity: 1; } 100% { opacity: 0; transform: translate(calc(var(--x) * .96), calc(var(--y) * .92)) rotate(calc(var(--r) * -2)) scale(calc(var(--s) * .6)); } }
+@keyframes pal-burst-3 { 0% { opacity: 0; transform: translate(calc(var(--x) * .62), calc(var(--y) * .66)) scale(.2); } 30% { opacity: 1; transform: translate(calc(var(--x) * .9), calc(var(--y) * .94)) rotate(calc(var(--r) * 1.5)) scale(calc(var(--s) * .9)); } 70% { opacity: 1; } 100% { opacity: 0; transform: translate(calc(var(--x) * 1.06), calc(var(--y) * 1.12)) rotate(calc(var(--r) * 3)) scale(calc(var(--s) * .4)); } }

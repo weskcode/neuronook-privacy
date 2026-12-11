@@ -1,3 +1,4 @@
+{%- import "pal.njk" as pal -%}
 {%- macro art(name, class) %}{% set box = { brick: [120, 77], hammer: [120, 122], nail: [50, 100], pipe: [140, 50], moon: [160, 172], sun: [160, 160], mascot: [215, 219] }[name] or ([215, 219] if 'face' in name else [440, 440]) %}<img{% if class %} class="{{ class }}"{% endif %} src="{{ ('/assets/scene/' + name + '.webp') | asset }}" width="{{ box[0] }}" height="{{ box[1] }}" alt="" decoding="async">{% endmacro -%}
 {%- macro dots(count) %}{% for dot in range(count) %}<i></i>{% endfor %}{% endmacro -%}
 {%- set days = [
@@ -22,7 +23,7 @@
   {%- endif %}{% endmacro -%}
 {%- macro props() %}<div class="props">{% for prop in ['brick', 'nail', 'pipe', 'hammer', 'brick'] %}<i>{{ art(prop) }}</i>{% endfor %}</div>{% endmacro -%}
 {%- macro caption(day, class) %}<div class="cap {{ class }}"><span>{{ day.kicker }}</span><strong>{{ day.title }}</strong><p>{{ day.text }}</p></div>{% endmacro -%}
-{%- macro loop() %}<div class="scene auto"><div class="house"><div class="land">{% for day in days %}<div class="v v{{ loop.index0 }}">{{ house(day) }}</div>{% endfor %}</div><div class="dust">{{ dots(12) }}</div>{{ props() }}</div><div class="nook"><div class="hop">{{ art('mascot') }}{% for day in days %}{{ art(day.face, 'v v' + loop.index0) }}{% endfor %}</div></div></div>{% endmacro -%}
+{%- macro loop() %}<div class="scene auto"><div class="house"><div class="land">{% for day in days %}<div class="v v{{ loop.index0 }}">{{ house(day) }}</div>{% endfor %}</div><div class="dust">{{ dots(12) }}</div>{{ props() }}</div><div class="nook pal"><div class="hop"><div class="pal-art">{{ art('mascot') }}{% for day in days %}{{ art(day.face, 'v v' + loop.index0) }}{% endfor %}</div></div>{{ pal.taps('nook') }}</div></div>{% endmacro -%}
 {%- macro captions() %}<div class="caps auto" aria-hidden="true">{% for day in days %}{{ caption(day, 'v v' + loop.index0) }}{% endfor %}</div>{% endmacro -%}
 <figure class="show show-{{ arm }}">
   <div class="stage" aria-hidden="true">
@@ -31,7 +32,7 @@
     {{ loop() }}
     {%- elif arm == 'b' %}
     <div class="all-four">{{ loop() }}</div>
-    {% for day in days %}<div class="scene one s-{{ day.key }}"><div class="house"><div class="land"><div>{{ house(day) }}</div></div><div class="dust">{{ dots(12) }}</div>{{ props() }}</div><div class="nook"><div class="hop">{{ art('mascot') }}{{ art(day.face) }}</div></div></div>{% endfor %}
+    {% for day in days %}<div class="scene one s-{{ day.key }}"><div class="house"><div class="land"><div>{{ house(day) }}</div></div><div class="dust">{{ dots(12) }}</div>{{ props() }}</div><div class="nook pal"><div class="hop"><div class="pal-art">{{ art('mascot') }}{{ art(day.face) }}</div></div>{{ pal.taps('nook-' + day.key) }}</div></div>{% endfor %}
     {%- else %}
     <div class="row">{% for lot in week %}<div class="lot"><div class="drop">{{ art(lot.house) }}</div><div class="dust">{{ dots(12) }}</div></div>{% endfor %}</div>
     <div class="night"></div><div class="moon">{{ art('moon') }}</div><div class="stars">{{ dots(16) }}</div>
