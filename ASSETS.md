@@ -59,6 +59,39 @@ The originals are kept outside this repository, in `~/.codex/task-artifacts/neur
 
 Not replaced: `neighborhood-day*.webp` (checked against a fresh Home launch; the street scene is unchanged), `day-detail*.webp` (an open pull request, #17, already replaces it), and `social.png` (a designed crop of the October night capture).
 
+### Build 34 captures, December 10, 2026
+
+All eight homepage screens were replaced: `neighborhood-day*`, `calendar-current*`, `day-detail*` and the five `game-*` sets. They are resized copies of screenshots taken from the running app on **December 10, 2026** Eastern time (December 11 UTC). They supersede the sets above for these assets.
+
+- Source: `weskcode/NeuroNook` at `fff071f4574f5abd437800beb59a3976a4238486` (`develop`, version 1.1.0, build 34), a Debug simulator build.
+- One local change to the sample data: the screenshot mock journal got fixed scores and short sample notes, and no entries after the capture date. The change is in `JournalEntryMockData.swift` only and was never committed. No screen, layout or artwork code changed.
+- Device: iPhone 18 Pro, iOS 27.2, English, light appearance, default text size, status bar fixed at 9:41.
+- Launch arguments: `--uitesting --uitesting-screenshots -hasCompletedOnboarding YES -themeMode light -selectedAvatar Face-VeryHappy -selectedAvatarOverlay Hat-HardHatYellow -sky.uitest.time 12:00`. The last argument sets the midday sky. `--uitesting` keeps the journal in memory.
+- Home is one capture of the street after a sideways scroll.
+- The game screens come from sample check-ins started with `--uitesting-screenshots-skip-today`. Each one shows an answer in place: questions 5, 2, 3, 4 and 7, in the order of the table.
+- The Calendar and the day detail show a completed sample check-in. Its 8.2 score is the app's own result, and its note is sample text typed into the app.
+- The screens were driven and captured through `agent-device`. No app controls, text, scores or device frames were drawn or replaced, and the entries are synthetic.
+
+| Website asset | Capture | SHA-256 of original PNG |
+| --- | --- | --- |
+| `neighborhood-day*` | `home-day.png` | `b41ea5643838b8f58972728bc12f2deca4903046112d9611ede7aaccb292d0be` |
+| `calendar-current*` | `calendar-day.png` | `d9334acc2e3ea6e5dd0a0ec5278c319371614f58d227b1411ae86172c0a4c98e` |
+| `day-detail*` | `day-detail.png` | `3e5a657509d42cb08c64375d019191b24f9ac38414826b185efc5c8dc0fc6b59` |
+| `game-brick*` | `game-brick.png` | `f0afddd9e23ff1582f7f081b9cbab95ba611fa328945575abb5868a0d8fadf49` |
+| `game-pipes*` | `game-pipes.png` | `87b48e6fc6007dce945f230127be0f86edd0fb6dc2c058dd7907b3b9730c4804` |
+| `game-foundation*` | `game-foundation.png` | `b4d2e6a07cbb46b1f0fea8a914e87e867aaf4338ff3d0138f0fb86985b7550b5` |
+| `game-plug*` | `game-plug.png` | `417a6fd418d75b21e4efc34f9975ef43292b81129f2d43743e2fc3cdff117c6a` |
+| `game-roof*` | `game-roof.png` | `20533eefd904b70d4463174394fd1698c0f6e885cdf5b9f0243224347b57ac74` |
+
+The 1206 × 2622 originals are kept outside this repository, in `~/.codex/task-artifacts/neuronook-site-screenshots-20261210/capture/`. They were resized to 480 and 960 pixels wide with sharp's Lanczos resampling and encoded as WebP at quality 88. The AVIF files were then exported from the `*-large.webp` files with `sips -z <height> <width> -s format avif -s formatOptions 68` (45 for the Calendar):
+
+- `neighborhood-day-640.avif`: 640 × 1392
+- `calendar-current-560.avif` and `day-detail-560.avif`: 560 × 1218
+- `game-*-320.avif`: 320 × 696
+- `game-*-500.avif`: 500 × 1088
+
+`social.png` was not replaced. It is still the designed crop of the October night capture.
+
 `favicon.png` is a resized copy of NeuroNook's existing `Assets.xcassets/AppIcon.appiconset/appicon.png` at app source SHA `cb8f10abd7b33488d07da7bfbab413fab77ac974`. `apple-touch-icon.png` is the same icon resized to 180 × 180 with `sips -z 180 180`.
 
 ### Right-sized AVIF derivatives, December 7, 2026
@@ -66,11 +99,11 @@ Not replaced: `neighborhood-day*.webp` (checked against a fresh Home launch; the
 Right-sized AVIF variants were generated from the existing `*-large.webp` screenshots and `apple-touch-icon.png` using macOS ImageIO (`public.avif`, quality 0.68 for screens, 0.72 for the header icon, sRGB, no EXIF/GPS/IPTC metadata):
 
 - `logo-72.avif` (72 × 72, derived from `apple-touch-icon.png`) for the 36 × 36 header wordmark icon, with `favicon.png` as fallback.
-- `neighborhood-day-640.avif` (640 × 1386) shared between the hero center, preload link, and first feature story.
-- `calendar-current-560.avif` and `day-detail-560.avif` (560 × 1212) shared between hero side shots and feature stories so browsers download each screenshot once at every DPR.
+- `neighborhood-day-640.avif` (640 × 1386 then, 640 × 1392 since December 10) shared between the hero center, preload link, and first feature story.
+- `calendar-current-560.avif` and `day-detail-560.avif` (560 × 1212 then, 560 × 1218 since December 10) shared between hero side shots and feature stories so browsers download each screenshot once at every DPR.
 - `game-*-320.avif` (320 × 696) and `game-*-500.avif` (500 × 1088) for the five mini-game carousel cards.
 
-`calendar-current-560.avif` is 50,391 bytes at quality 45. To regenerate it from `src/assets/`, run `sips -z 1212 560 -s format avif -s formatOptions 45 calendar-current-large.webp --out calendar-current-560.avif`.
+`calendar-current-560.avif` uses quality 45 to stay small. To regenerate it from `src/assets/`, run `sips -z 1218 560 -s format avif -s formatOptions 45 calendar-current-large.webp --out calendar-current-560.avif`.
 
 Keep every AVIF width and height even. ImageIO splits larger AVIFs into tiles, and Chrome cannot decode a tiled AVIF with an odd height. The first `neighborhood-day-640.avif` (640 × 1385) and `game-*-500.avif` (500 × 1087) files were blank in Chrome for that reason. On December 9, 2026, they were exported again from the same `*-large.webp` files with `sips -z <height> <width> -s format avif -s formatOptions 68`.
 

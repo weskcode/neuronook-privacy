@@ -12,14 +12,14 @@
   },
   {
     "asset": "day-detail",
-    "original": "915A5C9A-3EF2-492A-84AF-E484ADF21498.png",
-    "originalSha256": "69c0d934f2f8eedbc01d5e392dfecbb2ba3fb9c87711fb056f551a15e0c6aac2",
+    "original": "day-detail.png",
+    "originalSha256": "3e5a657509d42cb08c64375d019191b24f9ac38414826b185efc5c8dc0fc6b59",
     "sourceSize": [
-      1170,
-      2532
+      1206,
+      2622
     ],
-    "captureDateUTC": "2026-10-28",
-    "sourceSHA": "1614043f1d29e95d384e20c25b4b44c6ab0ca446"
+    "captureDateUTC": "2026-12-11",
+    "sourceSHA": "fff071f4574f5abd437800beb59a3976a4238486"
   },
   {
     "asset": "calendar",
@@ -34,79 +34,79 @@
   },
   {
     "asset": "neighborhood-day",
-    "original": "home-day-perfect.png",
-    "originalSha256": "9c60e8ca0a0d63f8624b0fa4f6a04517bd18e08aa52c07740fe3750e15a77926",
+    "original": "home-day.png",
+    "originalSha256": "b41ea5643838b8f58972728bc12f2deca4903046112d9611ede7aaccb292d0be",
     "sourceSize": [
-      1170,
-      2532
+      1206,
+      2622
     ],
-    "captureDateUTC": "2026-11-07",
-    "sourceSHA": "799d41f4d4206e0fdadf59230193beb090f1264a"
+    "captureDateUTC": "2026-12-11",
+    "sourceSHA": "fff071f4574f5abd437800beb59a3976a4238486"
   },
   {
     "asset": "calendar-current",
     "original": "calendar-day.png",
-    "originalSha256": "6d3917b1f1678d7fe8785c7686941e5ebeb2c3f5c93052933ef09ba2867782f4",
+    "originalSha256": "d9334acc2e3ea6e5dd0a0ec5278c319371614f58d227b1411ae86172c0a4c98e",
     "sourceSize": [
-      1170,
-      2532
+      1206,
+      2622
     ],
-    "captureDateUTC": "2026-11-09",
-    "sourceSHA": "a06418b35394ba9cafc6ffb9cffc06924d74b603"
+    "captureDateUTC": "2026-12-11",
+    "sourceSHA": "fff071f4574f5abd437800beb59a3976a4238486"
   },
   {
     "asset": "game-brick",
     "original": "game-brick.png",
-    "originalSha256": "09a7a17d1fe170f4216d218a917416d11c258ff9c02be71956e33ada39850d54",
+    "originalSha256": "f0afddd9e23ff1582f7f081b9cbab95ba611fa328945575abb5868a0d8fadf49",
     "sourceSize": [
       1206,
       2622
     ],
-    "captureDateUTC": "2026-11-09",
-    "sourceSHA": "a06418b35394ba9cafc6ffb9cffc06924d74b603"
+    "captureDateUTC": "2026-12-11",
+    "sourceSHA": "fff071f4574f5abd437800beb59a3976a4238486"
   },
   {
     "asset": "game-pipes",
     "original": "game-pipes.png",
-    "originalSha256": "6336b847d9829d7d9b8b8562afa0eacf52cdcd36c210bd01b6b2038910bbaa71",
+    "originalSha256": "87b48e6fc6007dce945f230127be0f86edd0fb6dc2c058dd7907b3b9730c4804",
     "sourceSize": [
       1206,
       2622
     ],
-    "captureDateUTC": "2026-11-09",
-    "sourceSHA": "a06418b35394ba9cafc6ffb9cffc06924d74b603"
+    "captureDateUTC": "2026-12-11",
+    "sourceSHA": "fff071f4574f5abd437800beb59a3976a4238486"
   },
   {
     "asset": "game-foundation",
     "original": "game-foundation.png",
-    "originalSha256": "bb4653c92c714631d096844b6191b5b61871624d4f73b50d977fbf63d8e8354d",
+    "originalSha256": "b4d2e6a07cbb46b1f0fea8a914e87e867aaf4338ff3d0138f0fb86985b7550b5",
     "sourceSize": [
       1206,
       2622
     ],
-    "captureDateUTC": "2026-11-09",
-    "sourceSHA": "a06418b35394ba9cafc6ffb9cffc06924d74b603"
+    "captureDateUTC": "2026-12-11",
+    "sourceSHA": "fff071f4574f5abd437800beb59a3976a4238486"
   },
   {
     "asset": "game-plug",
     "original": "game-plug.png",
-    "originalSha256": "d1a74277dde34e665ecbac20731b54ad879531711bae5495535fd64e5180944a",
+    "originalSha256": "417a6fd418d75b21e4efc34f9975ef43292b81129f2d43743e2fc3cdff117c6a",
     "sourceSize": [
       1206,
       2622
     ],
-    "captureDateUTC": "2026-11-09",
-    "sourceSHA": "a06418b35394ba9cafc6ffb9cffc06924d74b603"
+    "captureDateUTC": "2026-12-11",
+    "sourceSHA": "fff071f4574f5abd437800beb59a3976a4238486"
   },
   {
     "asset": "game-roof",
     "original": "game-roof.png",
-    "originalSha256": "de1d70bf5d924d8797de42e700f73a4167bcba806649bd526fd043da6be58dfb",
+    "originalSha256": "20533eefd904b70d4463174394fd1698c0f6e885cdf5b9f0243224347b57ac74",
     "sourceSize": [
       1206,
       2622
     ],
-    "captureDateUTC": "2026-11-09",
-    "sourceSHA": "a06418b35394ba9cafc6ffb9cffc06924d74b603"
+    "captureDateUTC": "2026-12-11",
+    "sourceSHA": "fff071f4574f5abd437800beb59a3976a4238486"
   }
 ]

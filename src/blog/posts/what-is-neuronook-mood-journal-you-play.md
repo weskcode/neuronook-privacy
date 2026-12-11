@@ -24,7 +24,7 @@ The Home screen shows your last seven days as a row of houses. Each house reflec
 
 You can look back at a day, read the note you left, and export your journal whenever you choose.
 
-![A NeuroNook check-in question about sleep, answered by tapping a brick](/assets/game-brick.webp)
+![A NeuroNook check-in question about mood, answered with a brick in the wall](/assets/game-brick.webp)
 
 ## What is free and what is Plus
 
