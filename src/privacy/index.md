@@ -3,13 +3,13 @@ layout: page.njk
 title: Privacy Policy
 seoTitle: "NeuroNook Privacy Policy: How the App Handles Your Data"
 description: How the NeuroNook app keeps your journal on your device, and how it handles optional iCloud Backup, Live Weather and purchases.
-updated: 2026-11-18
+updated: 2026-12-11
 ct: privacy
 ---
 
 # Privacy
 
-_Last updated: November 18, 2026_
+_Last updated: December 11, 2026_
 
 NeuroNook has no accounts, ads or tracking. Your check-ins and journal stay on your device unless you turn on iCloud Backup, which copies them to your own private iCloud. You choose any sharing.
 
@@ -58,6 +58,10 @@ If NeuroNook Plus ends, backups stop and your last backup stays in iCloud, so yo
 NeuroNook is not directed at children under 13. The weather and purchase services above do not receive your journal entries, answers or scores.
 
 Before introducing new data uses, we will update this policy and the App Store privacy details; new data uses will be opt-in.
+
+## This website
+
+This policy covers the app. Our website, neuronook.app, uses its own cookieless counter. It keeps daily totals of page views, the linking site, country, kind of device and App Store taps for two years. It stores no IP address and no visitor ID. See [Website privacy](https://neuronook.app/website-privacy/).
 
 ## Contact
 

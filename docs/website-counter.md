@@ -80,7 +80,7 @@ To finish, set `arms` in `src/_data/homeTest.js` to the winner, for example `['b
 | --- | --- |
 | The counter and the rotation | Set `on` to `false` in `src/_data/counter.js` and deploy. The script tag and the footer link go away, the footer says "No analytics" again, `/count` stores nothing, and everyone gets the first homepage option. |
 | Only the rotation | Leave one letter in `arms` in `src/_data/homeTest.js` and deploy. |
-| Everything, in code | `git revert` the commit named "Add a cookieless visit counter and homepage rotation" and deploy. The site is static again. The pages `/home/b/` and `/home/c/` stay, and name `/` as their canonical address. |
+| Everything, in code | `git revert` the commit named "Point the app privacy policy to the website privacy page", then the commit named "Add a cookieless visit counter and homepage rotation", and deploy. The site is static again. The pages `/home/b/` and `/home/c/` stay, and name `/` as their canonical address. |
 | Storage, without a deploy | Remove the `STATS_DB` binding and redeploy the current version from the Cloudflare dashboard. |
 
 To delete the numbers, delete the D1 database.
@@ -89,10 +89,10 @@ To delete the numbers, delete the D1 database.
 
 The counter runs only on the website. Apple's privacy label covers data collected from the app, so the label stays as it is. Do not open a page of this site inside an in-app web view: that would put the script inside the app.
 
-The app's policy at `/privacy/` needs no change to be true. If the owner wants a pointer from it, this is the proposed text, to go before its contact section:
+The app's policy at `/privacy/` needs no change to be true. Since 2026-12-11 it points to this page with one section, before its contact section:
 
 > ## This website
 >
 > This policy covers the app. Our website, neuronook.app, uses its own cookieless counter. It keeps daily totals of page views, the linking site, country, kind of device and App Store taps for two years. It stores no IP address and no visitor ID. See [Website privacy](https://neuronook.app/website-privacy/).
 
-The policy exists in the app repository (`Docs/PRIVACY_POLICY.md` and `PrivacyPolicyView`) and here (`src/privacy/index.md` and `index.md`). Change all of them together.
+The section is in `src/privacy/index.md` and `index.md` here. The copies in the app repository (`Docs/PRIVACY_POLICY.md` and `PrivacyPolicyView`) get it with the next app build.
