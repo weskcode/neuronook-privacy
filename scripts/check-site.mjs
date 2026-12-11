@@ -14,6 +14,9 @@ const postPages = [
   'blog/what-is-neuronook-mood-journal-you-play/index.html',
   'blog/daily-check-in-questions-to-ask-yourself/index.html',
   'blog/start-a-mood-journal-when-you-hate-writing/index.html',
+  'blog/private-mood-tracker-no-account/index.html',
+  'blog/mood-tracking-when-you-cannot-name-the-feeling/index.html',
+  'blog/gamified-mood-journal-what-helps/index.html',
 ];
 const pages = [
   'index.html',
@@ -158,6 +161,9 @@ for (const route of [
   '/blog/what-is-neuronook-mood-journal-you-play/',
   '/blog/daily-check-in-questions-to-ask-yourself/',
   '/blog/start-a-mood-journal-when-you-hate-writing/',
+  '/blog/private-mood-tracker-no-account/',
+  '/blog/mood-tracking-when-you-cannot-name-the-feeling/',
+  '/blog/gamified-mood-journal-what-helps/',
   '/changelog/',
 ]) {
   assert(sitemap.includes(`https://neuronook.app${route}</loc><lastmod>`), `sitemap missing route or lastmod: ${route}`);
