@@ -130,7 +130,7 @@ The site loads WOFF2 versions of its self-hosted Quicksand fonts under the SIL O
 - `quicksand-bold.woff2` uses `quicksand-bold.otf` for display headings. The source matches `NeuroNook/Font/Fonts/Quicksand_Bold.otf` in `weskcode/NeuroNook`.
 - `quicksand-v3.woff2` uses the variable font `quicksand-v3.ttf` for body and UI copy.
 
-Interior pages preload the body font. The homepage skips that preload to keep bandwidth available for the hero image. On a slow first visit, `font-display: optional` lets the browser keep the fallback body font after first paint.
+Interior pages preload the body font. The homepage skips that preload to keep bandwidth available for the hero image. The body font uses `font-display: swap`. Until it arrives, text shows in `Quicksand Fallback`, which is local Arial resized to Quicksand's width so that the swap keeps the line breaks. The `size-adjust`, `ascent-override` and `descent-override` values in `src/assets/site.css` were measured in Chrome on December 11, 2026, from the site's own copy at weights 500 and 700. Measure them again if the font file changes.
 
 Mascot and house illustrations in `src/assets/` (`mascot-happy`, `mascot-proud`, `mascot-calm`, `mascot-curious` at 216 × 220; `house-a` through `house-e` at 320 × 320) were composited and resized from `weskcode/NeuroNook` (`NeuroNook/Assets.xcassets/`) using macOS CoreGraphics and ImageIO (`public.avif` with transparent PNG fallbacks, sRGB, even dimensions).
 
