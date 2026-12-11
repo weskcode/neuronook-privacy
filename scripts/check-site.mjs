@@ -76,7 +76,7 @@ for (const file of [...pages, ...variants]) {
   }
   assert.equal((html.match(/<h1\b/g) || []).length, 1, `${file}: one h1 required`);
   assert(!/gmail\.com/i.test(html), `${file}: private contact address`);
-  assert(file === 'support/index.html' || !/support@neuronook\.app/i.test(html), `${file}: support address outside the support page`);
+  assert(['support/index.html', 'privacy/index.html', 'website-privacy/index.html'].includes(file) || !/support@neuronook\.app/i.test(html), `${file}: support address outside the support and privacy pages`);
   const storeLinks = [...html.matchAll(/href="(https:\/\/apps\.apple\.com\/[^"]*id6745560129[^"]*)"/g)].map(match => match[1].replaceAll('&amp;', '&'));
   const [campaign, ...extraCampaigns] = new Set(storeLinks.map(link => new URL(link).searchParams.get('ct')));
   assert(/^[a-z0-9-]{1,30}$/.test(campaign || '') && !extraCampaigns.length, `${file}: App Store links need one campaign name per page`);
@@ -159,10 +159,10 @@ assert(legacyLayout.includes('{% if site.redirects_enabled %}<meta http-equiv="r
 assert(legacyLayout.includes('rel="canonical" href="{{ page.redirect_target }}"'));
 assert(legacyLayout.includes('<meta name="referrer" content="no-referrer">'), 'legacy layout missing no-referrer meta');
 assert((await read('_config.yml')).includes('redirects_enabled: true'), 'legacy redirects must stay enabled after domain activation');
-for (const [route, email] of [['privacy', 'weskcode@duck.com'], ['support', 'support@neuronook.app']]) {
+for (const route of ['privacy', 'support', 'website-privacy']) {
   const html = await read(`_site/${route}/index.html`);
-  assert(html.includes(`href="mailto:${email}"`) && html.includes(`>${email}</a>`), `${route}: contact email must remain visible and usable`);
-  assert(route !== 'support' || !html.includes('href="mailto:weskcode@duck.com"'), 'support: stale contact email');
+  assert(html.includes('href="mailto:support@neuronook.app"') && html.includes('>support@neuronook.app</a>'), `${route}: contact email must remain visible and usable`);
+  assert(!html.includes('href="mailto:weskcode@duck.com"'), `${route}: stale contact email`);
 }
 assert((await read('_site/support/index.html')).includes('href="/privacy/"'), 'support privacy link must reach the moved policy');
 const { androidNote } = JSON.parse(await read('src/_data/site.json'));
