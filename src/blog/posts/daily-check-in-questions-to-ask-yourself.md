@@ -1,7 +1,7 @@
 ---
 title: "25 Daily Check-In Questions to Ask Yourself (Sleep, Stress, Mood and More)"
 seoTitle: 25 Daily Check-In Questions to Ask Yourself
-description: 25 short daily check-in questions on sleep, stress, mood, motivation, social connection and energy, with tips to answer them in about a minute.
+description: 25 short daily check-in questions on sleep, stress, mood, motivation, social connection and energy, with a six-question version for busy days.
 date: 2026-11-15
 updated: 2026-12-10
 keywords: daily check-in questions, self check-in questions, daily self check-in, mood check-in questions, journal questions, daily reflection questions, NeuroNook
@@ -17,6 +17,17 @@ These questions are for reflection. They are not a test, and no answer is a wron
 Answer each question with a number from 1 to 5, or with one word. If something stands out, write one line about it. If nothing does, skip the line.
 
 Ask them at the same point each day, such as after dinner or while you brush your teeth. A fixed spot makes the habit easier to keep. If you miss a day, leave the gap and start again the next day.
+
+## The short version: six questions
+
+On a busy day, use one question from each area:
+
+- How did you sleep last night?
+- How stressed did you feel today?
+- How was your overall mood today?
+- How motivated did you feel to work on your goals?
+- How connected did you feel with other people today?
+- How was your energy through the day?
 
 ## Sleep
 
@@ -64,9 +75,9 @@ Ask them at the same point each day, such as after dinner or while you brush you
 
 25. What is one thing you want to remember about today?
 
-## Answering all 25 in about a minute
+## How many to answer each day
 
-You do not need to answer every question every day. Use the first question in each area as your daily set, which gives you six answers. Add the others on days when you want more detail.
+You do not need all 25 every day. Keep the six questions from the short version as your daily set, and add others when you want more detail.
 
 Keep the same scale each time. If 1 means "low" and 5 means "high" today, it must mean the same next week. That way you can compare days later.
 
@@ -74,8 +85,8 @@ Keep the same scale each time. If 1 means "low" and 5 means "high" today, it mus
 
 NeuroNook asks nine of these kinds of questions each day, one at a time, across the same six areas. Three examples: "How was your sleep quality last night?", "How stressed did you feel today?" and "How connected did you feel with others today?"
 
-Instead of typing, you answer by playing a short construction mini-game, such as tapping a brick to fill a gap in a wall. Each finished check-in adds a house to your seven-day neighborhood. With NeuroNook Plus you can add up to three questions of your own, such as "Did you go outside today?"
+Instead of typing, you answer with a small construction game, such as tapping a brick to fill a gap in a wall. Each finished check-in adds a house to your seven-day neighborhood. NeuroNook Plus, coming in version 1.1, lets you add up to three questions of your own, such as "Did you go outside today?"
 
-![The NeuroNook Calendar, with one house for each day of the month](/assets/calendar.webp)
+<p><img src="{{ '/assets/calendar-current.webp' | asset }}" width="480" height="1044" alt="The NeuroNook Calendar, with one house for each day of the month" loading="lazy" decoding="async"></p>
 
 NeuroNook is for personal reflection and general wellness. It is not a medical device and does not diagnose or treat anything. You can get it on the [App Store]({{ ct | storeLink }}).

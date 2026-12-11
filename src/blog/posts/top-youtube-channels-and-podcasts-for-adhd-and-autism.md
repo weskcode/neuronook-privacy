@@ -27,6 +27,6 @@ Finding clear, practical, and neurodiversity-affirming information online can ta
 
 Good information helps you understand *why* certain days feel heavy—and a gentle daily check-in helps you notice your own patterns over time.
 
-Inside [NeuroNook](/adhd/), the built-in **Learning Center** includes short, readable guides on topics like *ADHD Support* and *Autism Awareness* right alongside your daily construction-game check-ins, Calendar history, and Trends—all kept privately on your iPhone or iPad by [Wesley Keetch](/about/).
+[NeuroNook](/adhd/), the mood journal I make, asks nine short questions a day and stores your answers on your iPhone or iPad. Version 1.1 adds a **Learning Center** with short guides on topics like *ADHD Support* and *Autism Awareness*. You can read more about me on the [about page](/about/).
 
 *Note: Educational creators, podcasts, and wellness apps like NeuroNook are great companions for self-understanding, not a substitute for professional medical or clinical care.*

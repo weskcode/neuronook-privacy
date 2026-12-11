@@ -4,7 +4,7 @@ seoTitle: Best ADHD Apps When You Keep Quitting Journals
 description: A practical guide to choosing an ADHD-friendly mood check-in or journaling app when blank pages, long forms, and rigid streaks keep making you quit.
 date: 2026-11-11
 updated: 2026-12-10
-keywords: apps for ADHD, ADHD mood tracker, ADHD journal app, best ADHD apps iPhone, daily check-in app ADHD, NeuroNook
+keywords: best journal app for ADHD, apps for ADHD, ADHD mood tracker, best ADHD apps iPhone, daily check-in app ADHD, NeuroNook
 ct: note-adhd-apps
 ---
 
@@ -16,8 +16,8 @@ When people search for **apps for ADHD** to track mood, energy, or daily wellbei
 
 Before downloading another app, look for four practical traits that reduce drop-off:
 
-1. **Zero blank-page friction:** If an app opens to an empty text editor, task paralysis kicks in fast. Interactive prompts, sliders, or tap-based check-ins make starting effortless.
-2. **Fast completion:** A daily check-in should take under a minute, even when your brain feels scattered.
+1. **Zero blank-page friction:** If an app opens to an empty text editor, task paralysis kicks in fast. Prompts, sliders, or taps give you something to do right away.
+2. **A short finish line:** You should be able to see the end from the start, even when your brain feels scattered. A fixed number of questions helps.
 3. **No streak punishment:** Rigid streak counters turn one missed day into *"I blew it, I’ll start next month."* A gentle visual history works better than a brittle chain.
 4. **Quiet privacy:** Wellness notes are personal. Apps without accounts, ad trackers, or noisy social feeds keep the experience calm.
 
@@ -25,13 +25,13 @@ Before downloading another app, look for four practical traits that reduce drop-
 
 Different brains click with different formats. These are the main approaches worth trying on iPhone and iPad:
 
-- **Tactile & playful check-ins ([NeuroNook]({{ ct | storeLink }})):** Built specifically to skip the blank page, [NeuroNook](/adhd/) turns nine daily questions about sleep, stress, mood, motivation, connection, and energy into quick construction mini-games. Every check-in adds a house to a seven-day neighborhood street, notes are optional, and all journal data stays on your device.
-- **One-tap micro-trackers (like Daylio):** Good if you want fast icon-based mood logging with custom activity tags and quick daily snapshots.
-- **Emotion-word grids (like How We Feel):** Helpful when you struggle to name what you are feeling and want a clean visual vocabulary to narrow down an emotion.
-- **Built-in system tools (Apple Health State of Mind):** Convenient if you already live inside Apple Health and want simple pleasant-to-unpleasant check-ins alongside sleep data.
+- **Tactile & playful check-ins ([NeuroNook]({{ ct | storeLink }})):** Built specifically to skip the blank page, [NeuroNook](/adhd/) asks nine questions a day about sleep, stress, mood, motivation, connection, and energy, and you answer each one with a small construction game. Every check-in adds a house to a seven-day neighborhood street, notes are optional, and your journal is stored on your device.
+- **One-tap micro-trackers:** Good if you want fast icon-based mood logging with custom activity tags and quick daily snapshots.
+- **Emotion-word grids:** Helpful when you struggle to name what you are feeling and want a clean visual vocabulary to narrow down an emotion.
+- **The Health app on your iPhone:** Convenient if you already use it and want simple pleasant-to-unpleasant check-ins alongside sleep data.
 
 ## Why NeuroNook focuses on play instead of essays
 
-When I built [NeuroNook](/about/), I wanted an iPhone and iPad app that felt like a small, welcoming space rather than another productivity chore. You do not have to write a single sentence to record your day—tapping bricks, sliding pipes, or covering a roof tells the story for you, and even a hard day still adds a house to your street.
+When I built [NeuroNook](/about/), I wanted an iPhone and iPad app that felt like a small, welcoming space rather than another productivity chore. You do not have to write a single sentence to record your day. Tapping bricks, sliding pipes, or hammering nails tells the story for you, and even a hard day still adds a house to your street.
 
 If you want to learn more, explore [how NeuroNook fits ADHD workflows](/adhd/), read our [FAQ](/faq/), or try the free core app on the App Store.
