@@ -65,4 +65,4 @@ Keep all assets local. See `ASSETS.md` for screenshot provenance and Apple's bad
 
 ## Rights
 
-This repository is public so that anyone can read how the site works. It is not open source. The name, art, screenshots, text and code are all rights reserved; see [LICENSE](LICENSE) and the site's [terms of use](https://neuronook.app/terms/). The Quicksand font keeps its own license in `src/assets/fonts/OFL.txt`.
+This repository is public so that anyone can read how the site works. It is not open source. The name, art, screenshots, text and code are all rights reserved, except for the uses that the terms page allows; see [LICENSE](LICENSE) and the site's [terms of use](https://neuronook.app/terms/). The Quicksand font keeps its own license in `src/assets/fonts/OFL.txt`.

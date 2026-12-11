@@ -47,11 +47,11 @@ What you write and answer in the app belongs to you. It stays on your device, or
 
 ## Not medical advice
 
-NeuroNook is for personal reflection and general wellness. It is not a medical device, and it does not diagnose or treat anything. Nothing on this site is medical advice. If you may be in immediate danger, contact your local emergency services. In the United States, you can call or text 988.
+NeuroNook is for personal reflection and general wellness. It is not a medical device, and it does not diagnose or treat anything. Nothing on this site is medical advice. If you may be in immediate danger, contact your local emergency services.
 
 ## The app and purchases
 
-Apple's [standard license agreement](https://www.apple.com/legal/internet-services/itunes/dev/stdeula/) covers your use of the app. Apple bills NeuroNook Plus. It renews until you cancel it in your Apple Account settings, and Apple handles refunds.
+Apple's [standard license agreement](https://www.apple.com/legal/internet-services/itunes/dev/stdeula/) covers your use of the app. When NeuroNook Plus is available, Apple bills it. It renews until you cancel it in your Apple Account settings, and Apple handles refunds.
 
 ## No warranty
 
