@@ -42,6 +42,7 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="alternate" type="application/rss+xml" title="NeuroNook notes" href="/feed.xml">
   {% if not noindex %}<script type="application/ld+json">{{ { page: page, title: (seoTitle or title), description: description, home: home, isPost: isPost, date: date, updated: updated, keywords: keywords, faq: faq } | safeJsonLd | safe }}</script>{% endif %}
+  {% if counter.on %}<script type="module" src="{{ '/assets/count.js' | asset }}"></script>{% endif %}
 </head>
 <body{% if home %} class="home"{% endif %}>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -84,7 +85,7 @@
         </nav>
       </div>
       <div class="footer-meta">
-        <p class="footer-byline">No analytics, cookies or third-party assets. <a href="{{ site.author.profiles.github }}" rel="me noopener">GitHub</a> · <a href="{{ site.author.profiles.x }}" rel="me noopener">X</a> · <a href="{{ site.author.profiles.littlelink }}" rel="me noopener">Links</a></p>
+        <p class="footer-byline">{% if counter.on %}No cookies or third-party assets. <a href="/website-privacy/">What this site counts</a> ·{% else %}No analytics, cookies or third-party assets.{% endif %} <a href="{{ site.author.profiles.github }}" rel="me noopener">GitHub</a> · <a href="{{ site.author.profiles.x }}" rel="me noopener">X</a> · <a href="{{ site.author.profiles.littlelink }}" rel="me noopener">Links</a></p>
         <p class="legal">Apple and the Apple logo are trademarks of Apple Inc. App Store is a service mark of Apple Inc.</p>
       </div>
     </div>

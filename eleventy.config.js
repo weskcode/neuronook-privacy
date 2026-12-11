@@ -146,6 +146,7 @@ export default function (eleventyConfig) {
 
   eleventyConfig.addPassthroughCopy({ 'src/assets': 'assets' });
   eleventyConfig.addPassthroughCopy({ 'src/_headers': '_headers' });
+  eleventyConfig.addPassthroughCopy({ 'src/_routes.json': '_routes.json' });
   eleventyConfig.addPassthroughCopy({ 'src/.well-known': '.well-known' });
   eleventyConfig.addFilter('rssDate', value => new Date(value).toUTCString());
   eleventyConfig.addFilter('isoDate', value => new Date(value).toISOString());

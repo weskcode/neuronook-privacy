@@ -2,9 +2,12 @@ import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
+import { SECURITY_HEADERS } from '../functions/_lib/request.js';
+import counter from '../src/_data/counter.js';
 import homeTest from '../src/_data/homeTest.js';
 
 const read = file => readFile(file, 'utf8');
+const COUNTER = /<script type="module" src="\/assets\/v\/count\.[0-9a-f]{8}\.js"><\/script>/g;
 const isLocalPath = target => /^\/(?![/\\])/.test(target);
 const postPages = [
   'blog/welcome/index.html',
@@ -25,6 +28,7 @@ const pages = [
   'faq/index.html',
   'privacy/index.html',
   'support/index.html',
+  'website-privacy/index.html',
   'blog/index.html',
   ...postPages,
   'changelog/index.html',
@@ -75,7 +79,9 @@ for (const file of [...pages, ...variants]) {
   assert(/^[a-z0-9-]{1,30}$/.test(campaign || '') && !extraCampaigns.length, `${file}: App Store links need one campaign name per page`);
   assert(!campaigns.has(campaign), `${file}: campaign ${campaign} is already used by another page`);
   campaigns.add(campaign);
-  const withoutData = html.replace(/<script type="application\/ld\+json">[^<]*<\/script>/g, '');
+  assert.equal((html.match(COUNTER) || []).length, counter.on ? 1 : 0, `${file}: the counter must load once, or not at all when it is off`);
+  assert.equal(html.includes('No analytics, cookies'), !counter.on, `${file}: the footer must tell the truth about the counter`);
+  const withoutData = html.replace(/<script type="application\/ld\+json">[^<]*<\/script>/g, '').replace(COUNTER, '');
   assert(!/<script\b|<iframe\b|<embed\b|<style\b|\son\w+=/i.test(withoutData), `${file}: active or inline content`);
   assert(!/<\w[^>]*\sstyle\s*=/i.test(withoutData), `${file}: inline style attribute, which the CSP blocks`);
   const isNoIndex = file === '404.html';
@@ -158,6 +164,7 @@ for (const route of [
   '/faq/',
   '/privacy/',
   '/support/',
+  '/website-privacy/',
   '/blog/',
   '/blog/welcome/',
   '/blog/apps-for-adhd-mood-check-ins/',
@@ -193,13 +200,19 @@ for (const corsPath of ['/feed.xml', '/sitemap.xml', '/robots.txt', '/llms.txt',
 }
 const hstsLine = headers.match(/^\s*Strict-Transport-Security:.*$/m)?.[0] || '';
 assert(hstsLine.includes('max-age=31536000; includeSubDomains') && !hstsLine.includes('preload'), 'headers HSTS must match live Cloudflare policy without preload');
-assert(!headers.includes("img-src 'self' data:") && headers.includes("script-src 'none'; object-src 'none'; connect-src 'none';"), 'headers CSP must stay tightly scoped');
+assert(!headers.includes("img-src 'self' data:") && headers.includes("script-src 'self'; object-src 'none'; connect-src 'self';"), 'headers CSP must stay tightly scoped');
 assert(!headers.includes('interest-cohort'), 'headers must not use retired interest-cohort');
 const previewRule = 'https://:project.pages.dev/*\n  X-Robots-Tag: noindex';
 assert(headers.includes(previewRule), 'the pages.dev copy of the site must stay out of search');
 assert(!/noindex|\/home/i.test(headers.replace(previewRule, '')), 'headers must not hide any page on neuronook.app');
 const assets = await readdir('_site/assets');
-assert(!assets.some(name => /\.(?:js|mjs)$/.test(name)), 'the site must ship no script');
+assert.deepEqual(assets.filter(name => /\.(?:js|mjs)$/.test(name)), ['count.js'], 'the counter must be the only script');
+const counterCode = await read('_site/assets/count.js');
+assert(!/cookie|localStorage|sessionStorage|indexedDB|caches|https?:/i.test(counterCode.replace(/^\s*\/\/.*$/gm, '')), 'the counter must store nothing and contact no other site');
+const pageHeaders = headers.split(/\n(?=\S)/)[0].trimEnd();
+const copied = Object.entries(SECURITY_HEADERS).map(([name, value]) => `  ${name}: ${value}`);
+assert.deepEqual(copied, pageHeaders.split('\n').slice(2), 'Functions must send the same security headers as _headers');
+assert.deepEqual(JSON.parse(await read('_site/_routes.json')).include, ['/', '/count', '/stats'], 'Functions must run on three addresses only');
 assert(!assets.includes('screenshots.json'), 'internal screenshots.json must not be published in _site/assets');
 const pkg = JSON.parse(await read('package.json'));
 assert.deepEqual(Object.keys(pkg.devDependencies), ['@11ty/eleventy']);

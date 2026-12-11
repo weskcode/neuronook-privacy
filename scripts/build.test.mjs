@@ -118,7 +118,7 @@ test('a full build keeps only the current versioned files', () => {
 });
 
 test('check-site rejects protocol-relative addresses and inline styles', () => {
-  for (const name of ['src', 'scripts', 'legacy', 'support', '_layouts', 'index.md', '_config.yml', 'package.json', 'eleventy.config.js']) {
+  for (const name of ['src', 'functions', 'scripts', 'legacy', 'support', '_layouts', 'index.md', '_config.yml', 'package.json', 'eleventy.config.js']) {
     cpSync(path.join(repo, name), name, { recursive: true });
   }
   const node = (...args) => spawnSync(process.execPath, args, { encoding: 'utf8' });
