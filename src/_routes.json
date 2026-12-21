@@ -1,5 +1,5 @@
 {
   "version": 1,
-  "include": ["/", "/count", "/stats"],
+  "include": ["/", "/count", "/stats", "/subscribe", "/confirm", "/unsubscribe"],
   "exclude": []
 }

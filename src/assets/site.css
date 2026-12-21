@@ -611,10 +611,22 @@ figcaption {
   font-weight: 700;
   line-height: 1.2;
   text-align: center;
+  text-decoration: none;
+}
+
+.soon-badge:hover {
+  border-color: var(--terracotta);
 }
 
 .soon-badge strong {
   font-size: 1.18rem;
+}
+
+.soon-badge-cta {
+  font-size: .74rem;
+  color: var(--terracotta);
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 .hero-actions .soon-badge {
@@ -1108,6 +1120,138 @@ figcaption {
 .closing {
   padding-block: clamp(44px, 7vw, 80px) clamp(56px, 8vw, 96px);
   text-align: center;
+}
+
+/* Email Waitlist & Updates Card */
+
+.email-updates {
+  padding-block: clamp(16px, 4vw, 36px) clamp(24px, 5vw, 44px);
+}
+
+.email-card {
+  max-width: 780px;
+  margin-inline: auto;
+  padding: clamp(24px, 4vw, 40px);
+  border-radius: 30px;
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 24px 48px -28px var(--glass-shadow), 0 0 0 1px var(--glass-ring);
+  text-align: left;
+}
+
+.prose .email-card {
+  margin-block: 24px 32px;
+  background: var(--wash);
+  border-color: var(--line);
+  box-shadow: none;
+}
+
+.email-card h2 {
+  margin: 4px 0 8px;
+  font-size: clamp(1.55rem, 3.2vw, 2.05rem);
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.email-lead {
+  margin: 0 0 18px;
+  color: var(--ink-soft);
+}
+
+.email-form {
+  display: grid;
+  gap: 14px;
+}
+
+.email-fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.email-legend {
+  margin: 0 0 8px;
+  padding: 0;
+  font-size: .9rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.email-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: .95rem;
+  line-height: 1.45;
+  cursor: pointer;
+}
+
+.email-option input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  margin: 2px 0 0;
+  flex: 0 0 auto;
+  accent-color: var(--accent);
+}
+
+.email-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.email-row input[type="email"] {
+  flex: 1 1 220px;
+  min-width: 0;
+  min-height: 48px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  font: 500 1rem/1.3 var(--font-body);
+}
+
+.email-row input[type="email"]::placeholder {
+  color: var(--muted);
+}
+
+.email-submit {
+  flex: 0 0 auto;
+  min-height: 48px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--cta-bg);
+  color: var(--cta-ink);
+  font: 700 1rem/1 var(--font-display);
+  cursor: pointer;
+}
+
+.email-fine {
+  margin: 0;
+  font-size: .86rem;
+  color: var(--muted);
+}
+
+.email-honeypot,
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
 
 .closing-card {

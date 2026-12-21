@@ -26,6 +26,7 @@ const pages = [
   'adhd/index.html',
   'about/index.html',
   'faq/index.html',
+  'updates/index.html',
   'privacy/index.html',
   'support/index.html',
   'website-privacy/index.html',
@@ -176,6 +177,7 @@ for (const route of [
   '/adhd/',
   '/about/',
   '/faq/',
+  '/updates/',
   '/privacy/',
   '/support/',
   '/website-privacy/',
@@ -227,7 +229,12 @@ assert(!/cookie|localStorage|sessionStorage|indexedDB|caches|https?:/i.test(coun
 const pageHeaders = headers.split(/\n(?=\S)/)[0].trimEnd();
 const copied = Object.entries(SECURITY_HEADERS).map(([name, value]) => `  ${name}: ${value}`);
 assert.deepEqual(copied, pageHeaders.split('\n').slice(2), 'Functions must send the same security headers as _headers');
-assert.deepEqual(JSON.parse(await read('_site/_routes.json')).include, ['/', '/count', '/stats'], 'Functions must run on three addresses only');
+assert.deepEqual(JSON.parse(await read('_site/_routes.json')).include, ['/', '/count', '/stats', '/subscribe', '/confirm', '/unsubscribe'], 'Functions must run on the documented addresses only');
+for (const formPage of ['index.html', 'updates/index.html']) {
+  const formHtml = await read(`_site/${formPage}`);
+  assert(formHtml.includes('action="/subscribe"'), `${formPage}: email signup form missing`);
+  assert(formHtml.includes('value="android"') && formHtml.includes('value="ios"'), `${formPage}: both Android and iOS list checkboxes required`);
+}
 assert(!assets.includes('screenshots.json'), 'internal screenshots.json must not be published in _site/assets');
 const pkg = JSON.parse(await read('package.json'));
 assert.deepEqual(Object.keys(pkg.devDependencies), ['@11ty/eleventy']);

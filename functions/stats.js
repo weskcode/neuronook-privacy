@@ -1,4 +1,6 @@
 import homeTest from '../src/_data/homeTest.js';
+import { exportListCsv, handleAdminPost, loadEmailSummary, renderEmailPanel } from './_lib/email-admin.js';
+import { hasValidSecret, isSameOriginPost } from './_lib/email-token.js';
 import { SECURITY_HEADERS } from './_lib/request.js';
 import { isStatsOwner } from './_lib/stats-access.js';
 import { judge, rate } from './_lib/verdict.js';
@@ -73,10 +75,15 @@ a:focus-visible{outline:3px solid var(--fill);outline-offset:2px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px}.tiles b{display:block;font-size:30px;line-height:1.15}.tiles span{color:var(--soft);font-size:13px}
 table{width:100%;border-collapse:collapse}th,td{padding:6px 0 6px 10px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}th:first-child{padding-left:0;text-align:left;font-weight:500;white-space:normal;overflow-wrap:anywhere}thead th{color:var(--soft);font-size:12px;font-weight:500}tbody tr{border-top:1px solid var(--line)}
 .chart{width:38%;min-width:56px}svg{display:block;width:100%}.track{fill:var(--track)}.fill{fill:var(--fill)}.hit{fill:transparent}g:hover .hit{fill:var(--track)}.axis{stroke:var(--line)}.ends{display:flex;justify-content:space-between;margin:4px 0 0}
+.bar-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.pill{padding:8px 14px;border-radius:99px;border:1px solid var(--line);color:inherit;text-decoration:none;font-size:13px;font-weight:600}
+.notice{padding:10px 14px;border-radius:10px;background:var(--track);margin:8px 0 14px;font-size:14px}
+.admin-drawer{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}.admin-drawer summary{cursor:pointer;font-weight:600}
+.admin-form{display:grid;gap:12px;margin-top:12px;max-width:640px}.admin-form label{display:grid;gap:4px;font-size:13px}.admin-form input[type=text],.admin-form input[type=email],.admin-form select,.admin-form textarea{padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--page);color:var(--ink);font:inherit}
+.admin-form .check-row{display:flex;align-items:flex-start;gap:8px}.admin-form button{justify-self:start;padding:9px 18px;border:0;border-radius:99px;background:var(--ink);color:var(--page);font-family:inherit;font-size:14px;font-weight:600;line-height:1.2;cursor:pointer}.admin-form button:disabled{opacity:.5;cursor:not-allowed}
 @media (max-width:640px){thead td,.chart{display:none}}
 `;
 
-function render({ rows, daily, testRows, range, from, today }) {
+function render({ rows, daily, testRows, range, from, today, emailSummary, canSend, notice }) {
   const get = kind => {
     const found = rows.filter(row => row.kind === kind).sort((a, b) => b.n - a.n);
     return { rows: found.map(({ name, n }) => [name, n]), names: found[0]?.names || 0, total: found[0]?.total || 0 };
@@ -93,6 +100,7 @@ function render({ rows, daily, testRows, range, from, today }) {
 
   return `<main>
 <header><h1>NeuroNook website</h1><p>These are page views, not people: one person who opens three pages adds three. People who ask not to be tracked, and known bots, are left out. A tap opens the App Store. It does not prove an install.</p></header>
+${renderEmailPanel(emailSummary, { canSend, notice })}
 ${testPanel(testRows, today)}
 <header><nav aria-label="Time range">${Object.entries(RANGES).map(([key, label]) => `<a href="/stats?days=${key}"${key === range ? ' aria-current="page"' : ''}>${label}</a>`).join('')}</nav></header>
 <section class="wide"><div class="tiles">${tiles}</div></section>
@@ -104,23 +112,28 @@ ${table('Devices', '', 'views', renamed('device', name => name[0].toUpperCase() 
 </main>`;
 }
 
-export async function onRequestGet({ request, env }) {
+async function renderStatsResponse({ request, env, status = 200, notice = '' }) {
   const nonce = crypto.randomUUID();
   const headers = {
     ...SECURITY_HEADERS,
-    'Content-Security-Policy': `default-src 'none'; style-src 'nonce-${nonce}'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`,
+    'Content-Security-Policy': `default-src 'none'; style-src 'nonce-${nonce}'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'`,
     'Content-Type': 'text/html; charset=utf-8',
     'Cache-Control': 'no-store',
     'X-Robots-Tag': 'noindex',
   };
-  if (!await isStatsOwner(request, env)) return new Response('Not found.', { status: 404, headers });
-  if (!env.STATS_DB) return new Response('The results page is not set up.', { status: 503, headers });
+  if (!env.STATS_DB) {
+    if (notice) {
+      return new Response(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>NeuroNook email lists</title><style nonce="${nonce}">${STYLE}</style></head><body><main><header><h1>NeuroNook email lists</h1></header><section class="wide"><p class="notice">${escape(notice)}</p><p><a class="pill" href="/stats">Back to dashboard</a></p></section></main></body></html>`, { status, headers });
+    }
+    return new Response('The results page is not set up.', { status: 503, headers });
+  }
 
   const today = new Date().toISOString().slice(0, 10);
   const asked = new URL(request.url).searchParams.get('days');
   const range = Object.hasOwn(RANGES, asked) ? asked : '28';
   const since = range === 'all' ? '0000-00-00' : new Date(Date.now() - (range - 1) * 86400000).toISOString().slice(0, 10);
-  let totals, daily, test;
+  let totals, daily, test, emailSummary = null;
+  let emailNotice = notice;
   try {
     [totals, daily, test] = await env.STATS_DB.batch([
       env.STATS_DB.prepare(`SELECT * FROM (
@@ -135,7 +148,47 @@ export async function onRequestGet({ request, env }) {
     console.error('results failed', error.message);
     return new Response('The results could not be read. Try again later.', { status: 503, headers });
   }
+  if (env.EMAIL_DB) {
+    try {
+      emailSummary = await loadEmailSummary(env.EMAIL_DB);
+    } catch (error) {
+      console.error('email summary failed', error.message);
+      emailNotice = emailNotice || 'Email list totals could not be read right now.';
+    }
+  }
   const from = range === 'all' ? daily.results[0]?.day || today : since;
-  const body = render({ rows: totals.results, daily: daily.results, testRows: test.results, range, from, today });
-  return new Response(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>NeuroNook website results</title><style nonce="${nonce}">${STYLE}</style></head><body>${body}</body></html>`, { headers });
+  const canSend = Boolean(env.RESEND_API_KEY && hasValidSecret(env.EMAIL_TOKEN_SECRET));
+  const body = render({ rows: totals.results, daily: daily.results, testRows: test.results, range, from, today, emailSummary, canSend, notice: emailNotice });
+  return new Response(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>NeuroNook website results</title><style nonce="${nonce}">${STYLE}</style></head><body>${body}</body></html>`, { status, headers });
+}
+
+export async function onRequestGet({ request, env }) {
+  const deniedHeaders = {
+    ...SECURITY_HEADERS,
+    'Content-Security-Policy': "default-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+    'Content-Type': 'text/html; charset=utf-8',
+    'Cache-Control': 'no-store',
+    'X-Robots-Tag': 'noindex',
+  };
+  if (!await isStatsOwner(request, env)) return new Response('Not found.', { status: 404, headers: deniedHeaders });
+
+  const exportList = new URL(request.url).searchParams.get('export');
+  if (exportList) return exportListCsv(env.EMAIL_DB, exportList);
+
+  return renderStatsResponse({ request, env });
+}
+
+export async function onRequestPost({ request, env }) {
+  const deniedHeaders = {
+    ...SECURITY_HEADERS,
+    'Content-Security-Policy': "default-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+    'Content-Type': 'text/html; charset=utf-8',
+    'Cache-Control': 'no-store',
+    'X-Robots-Tag': 'noindex',
+  };
+  if (!await isStatsOwner(request, env)) return new Response('Not found.', { status: 404, headers: deniedHeaders });
+  if (!isSameOriginPost(request)) return new Response('Forbidden.', { status: 403, headers: deniedHeaders });
+
+  const { status, notice } = await handleAdminPost({ request, env });
+  return renderStatsResponse({ request, env, status, notice });
 }
