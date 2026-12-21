@@ -1,6 +1,6 @@
 # NeuroNook website
 
-An Eleventy site for https://neuronook.app. The pages use no cookies, external fonts, embeds, or CDN assets. The only client-side script is our own visit counter, `src/assets/count.js`. Three small Cloudflare Pages Functions pick the homepage option, store the counts and show the results. `docs/website-counter.md` covers setup, limits and the kill switch. Eleventy is the only direct dependency.
+An Eleventy site for https://neuronook.app. The pages use no cookies, external fonts, embeds, or CDN assets. The only client-side script is our own visit counter, `src/assets/count.js`. Small Cloudflare Pages Functions pick the homepage option, store the counts, show the results, and run the double opt-in Android waitlist and iOS email list. `docs/website-counter.md` and `docs/email-lists.md` cover setup, limits and kill switches. Eleventy is the only direct dependency.
 
 ## Build locally
 
@@ -26,8 +26,9 @@ npm test
 | Build command | `npx @11ty/eleventy` |
 | Build output directory | `_site` |
 | Environment variable | `NODE_VERSION=22` |
-| Functions | `functions/`, on `/`, `/count` and `/stats` only (`src/_routes.json`) |
+| Functions | `functions/`, on `/`, `/count`, `/stats`, `/subscribe`, `/confirm` and `/unsubscribe` only (`src/_routes.json`) |
 | Counter and private dashboard | [Production bindings and Cloudflare Access setup](docs/website-counter.md#set-up-counting-and-owner-access) |
+| Email lists (Android waitlist & iOS updates) | [D1 database, Resend domain and secrets setup](docs/email-lists.md#setup-steps-owner-action-at-launch) |
 
 Leave Cloudflare Web Analytics, Zaraz, Rocket Loader, Email Address Obfuscation, Auto Minify JavaScript (if available), and every other script-injecting feature disabled. Do not enable challenges for ordinary visitors. Serve every other address directly from the static output, including `_headers` and `404.html`. No GitHub Actions workflow is needed.
 

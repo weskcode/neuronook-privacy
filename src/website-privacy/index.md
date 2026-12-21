@@ -2,8 +2,8 @@
 layout: page.njk
 title: Website Privacy
 seoTitle: "Website Privacy: What neuronook.app Counts | NeuroNook"
-description: What neuronook.app counts, how to opt out, and what we receive when you email support.
-updated: 2026-12-11
+description: What neuronook.app counts, how our email lists work, how to opt out, and what we receive when you email support.
+updated: 2026-12-20
 ct: website-privacy
 ---
 
@@ -59,6 +59,22 @@ This switches off our counter only. Cloudflare still handles your visit, as desc
 Cloudflare delivers this website and holds the totals for us. Like any web host, it receives your IP address, the address of the page you open, your browser's name and version, and sometimes the site that linked to you. It uses them to send you pages and to block attacks, under its own [privacy policy](https://www.cloudflare.com/privacypolicy/).
 
 Cloudflare also keeps its own traffic statistics from its servers, such as requests by country and visitor numbers. We can see those totals in our Cloudflare account. They need no script or cookie, and the opt-out above does not change them.
+
+<h2 id="email-lists">Email lists</h2>
+
+If you sign up on the homepage or at [Updates](/updates/) for the Android waitlist or iOS &amp; app updates, we store only what you submit:
+
+- your email address (normalized to lowercase)
+- which list or lists you chose (Android waitlist, iOS updates, or both)
+- whether you confirmed your address, and the timestamps of signup, confirmation, or unsubscribe
+
+We use double opt-in. After you submit the form, we send one email with a confirmation link that expires in 48 hours. We do not add a list to active sends until you confirm that choice. If you are already confirmed on one list and sign up for the second, your confirmed list stays active while the new choice waits for confirmation.
+
+Unconfirmed signups are deleted automatically after 7 days. If you unsubscribe, we keep your address as an unsubscribed suppression record so you are not added again by accident, unless you ask us to delete it completely or sign up and confirm again. To prevent spam without CAPTCHAs or cookies, we also keep a temporary daily counter keyed by a salted hash of your connection (never your raw IP address); those daily counters are deleted the next day.
+
+Email list records live in their own Cloudflare D1 database, separate from the cookieless visit counter. We never link your email address to your journal entries or app check-ins. We send confirmation and update emails through [Resend](https://resend.com/legal/privacy-policy), which receives your email address and the message contents only to deliver the email.
+
+Every update email includes a one-click unsubscribe link. To unsubscribe or ask us to delete your record completely, use that link or email [support@neuronook.app](mailto:support@neuronook.app).
 
 ## If you email us
 

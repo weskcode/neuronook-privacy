@@ -1,0 +1,28 @@
+<div class="email-card">
+  {% if signupEyebrow %}<p class="eyebrow">{{ signupEyebrow }}</p>{% endif %}
+  {% if signupHeading %}<h2 id="{{ signupHeadingId or 'updates-title' }}">{{ signupHeading }}</h2>{% endif %}
+  <p class="email-lead">{{ signupLead or 'Choose the Android waitlist, occasional iOS updates, or both. No spam, and every email has a one-click unsubscribe link.' }}</p>
+  <form class="email-form" method="post" action="/subscribe">
+    <fieldset class="email-fieldset">
+      <legend class="email-legend">Which emails do you want?</legend>
+      <label class="email-option">
+        <input type="checkbox" name="lists" value="android">
+        <span><strong>Android waitlist</strong> — One email when NeuroNook launches on Android.</span>
+      </label>
+      <label class="email-option">
+        <input type="checkbox" name="lists" value="ios">
+        <span><strong>iOS &amp; app updates</strong> — Occasional release notes, new games, and tips for iPhone and iPad.</span>
+      </label>
+    </fieldset>
+    <div class="email-honeypot" aria-hidden="true" inert>
+      <label for="{{ signupIdPrefix or 'signup' }}-hp">Company URL</label>
+      <input id="{{ signupIdPrefix or 'signup' }}-hp" type="text" name="hp_company_url" tabindex="-1" autocomplete="off">
+    </div>
+    <div class="email-row">
+      <label class="sr-only" for="{{ signupIdPrefix or 'signup' }}-email">Email address</label>
+      <input id="{{ signupIdPrefix or 'signup' }}-email" type="email" name="email" placeholder="you@example.com" autocomplete="email" inputmode="email" maxlength="254" required>
+      <button class="email-submit" type="submit">Sign up</button>
+    </div>
+    <p class="email-fine">We send one link to confirm your address before adding you. See <a href="/website-privacy/#email-lists">Website Privacy</a>.</p>
+  </form>
+</div>
