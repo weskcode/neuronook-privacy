@@ -16,6 +16,7 @@ One line per change: what changed, the query it aims at, and the result when the
 | 2026-12-11 | "Coming soon to Android" badge near the download links. Set `androidNote` in `src/_data/site.json` to `null` to hide the badge. Edit the separate Android mentions in the FAQ, support page, and `llms.txt` by hand | none | | |
 | 2026-12-11 | Cookieless visit counter and hourly homepage rotation | none | | |
 | 2026-12-11 | App privacy policy points to the Website privacy page | none | | |
+| 2026-12-24 | App facts match version 1.1, with one facts file and a check | brand queries | | |
 
 ## Rank checks
 

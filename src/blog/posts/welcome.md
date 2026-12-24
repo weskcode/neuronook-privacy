@@ -3,7 +3,7 @@ title: "Meet NeuroNook: A Private Wellness Journal for No-Blank-Page Days"
 seoTitle: "Meet NeuroNook: A Mood Journal With No Blank Page"
 description: Why Wesley Keetch built NeuroNook, a mood journal for iPhone and iPad that swaps the blank page for nine short questions and small games.
 date: 2026-10-29
-updated: 2026-12-10
+updated: 2026-12-24
 keywords: NeuroNook, NeuroNook app, Wesley Keetch, weskcode, mood journal iPhone, private wellness journal, daily check-in app
 ct: note-welcome
 ---
@@ -21,11 +21,11 @@ When you finish, your answers add an illustrated house to your seven-day neighbo
 ## Built for real life, not perfect streaks
 
 - **ADHD-friendly by design:** Replacing empty text boxes with quick tactile prompts lowers the friction of getting started, especially on tired or distracted evenings. Learn more on the [NeuroNook for ADHD](/adhd/) page.
-- **No accounts and no ads:** Your check-ins, scores, and notes are stored on your device. The full [privacy policy](/privacy/) covers the optional features in version 1.1, such as Live Weather and NeuroNook Plus.
+- **No accounts and no ads:** Your check-ins, scores, and notes are stored on your device. The full [privacy policy](/privacy/) covers the optional features, such as Live Weather and NeuroNook Plus.
 - **Yours to revisit and export:** Browse past days in the Calendar, or export your entries to a file whenever you want.
 
 ## Who builds NeuroNook
 
-NeuroNook is developed independently by [Wesley Keetch](/about/) (`@weskcode`) for iPhone and iPad. The version on the App Store today needs iOS 18.2 or later and is in English. Version 1.1 will need iOS 26 or later, and it adds Spanish, Japanese, Chinese, and Reduce Motion support.
+NeuroNook is developed independently by [Wesley Keetch](/about/) (`@weskcode`) for iPhone and iPad. It needs iOS {{ app.minimumOS }} or later, and it is in English, Spanish, French, Japanese, and Simplified and Traditional Chinese.
 
 If you ever need help or want to share feedback, you can reach me anytime on the [Support](/support/) page or follow updates via [RSS](/feed.xml).

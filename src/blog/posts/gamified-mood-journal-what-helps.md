@@ -3,7 +3,7 @@ title: "Gamified Mood Journals: What Helps and What Gets in the Way"
 seoTitle: "Gamified Mood Journals: What Helps, What Hurts"
 description: Which game ideas make a mood journal easier to start, which ones add pressure, what one research review found, and five questions to ask before you install.
 date: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-24
 keywords: gamified mood journal, gamified mood tracker, cozy mood tracker, mood journal game, mood tracker without streaks, calm self care app, NeuroNook
 ct: note-gamified
 ---
@@ -56,6 +56,6 @@ The store screenshots may not answer all five. Try the app for three days, skip 
 - The note at the end is optional.
 - You choose whether the app sends reminders, and when.
 
-Version 1.1 follows the Reduce Motion setting and lets you skip a question. It also adds NeuroNook Plus, an optional subscription with more games and other extras. The daily check-in stays free.
+NeuroNook follows the Reduce Motion setting and lets you skip a question. NeuroNook Plus is an optional subscription with more games and other extras. The daily check-in stays free.
 
 You can [see the games on the homepage](/), or read [how NeuroNook works day to day](/blog/what-is-neuronook-mood-journal-you-play/).

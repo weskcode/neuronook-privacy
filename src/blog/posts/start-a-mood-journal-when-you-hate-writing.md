@@ -3,7 +3,7 @@ title: "How to Start a Mood Journal When You Hate Writing"
 seoTitle: How to Start a Mood Journal If You Hate Writing
 description: You can keep a mood journal without writing paragraphs. Five low-effort ways to log your mood, a first entry to copy, and a seven-day starter plan.
 date: 2026-11-15
-updated: 2026-12-10
+updated: 2026-12-24
 keywords: how to start a mood journal, mood journal without writing, journaling without writing, mood tracker for people who hate journaling, easy mood journal, NeuroNook
 ct: note-no-writing
 ---
@@ -56,7 +56,7 @@ Look back once a week. Read the numbers or words, and notice what repeats.
 
 ## Where NeuroNook fits
 
-NeuroNook is built around the same idea. Each day it asks nine questions across sleep, stress, mood, motivation, social connection and energy. You answer by tapping, not typing. For example, you tap a brick to fill a gap in a wall. The written note at the end is optional. Version 1.1 also lets you skip a question.
+NeuroNook is built around the same idea. Each day it asks nine questions across sleep, stress, mood, motivation, social connection and energy. You answer by tapping, not typing. For example, you tap a brick to fill a gap in a wall. The written note at the end is optional. You can also skip a question.
 
 Every finished check-in adds a house to your seven-day neighborhood, and the Calendar keeps one house for each earlier day. If you want to compare days, the Calendar shows a month at a glance.
 
@@ -66,6 +66,6 @@ Every finished check-in adds a house to your seven-day neighborhood, and the Cal
 {% endcall %}
 {{ screenshot.view("neighborhood-day", "Neighborhood", "The NeuroNook neighborhood, with one house for each day you checked in") }}
 
-NeuroNook is free to start. NeuroNook Plus, coming in version 1.1, is an optional subscription that adds more mini-games, Trends charts, and other extras. Your journal is stored on your device, and you do not need an account.
+NeuroNook is free to start. NeuroNook Plus is an optional subscription that adds more mini-games, Trends charts, and other extras. Your journal is stored on your device, and you do not need an account.
 
 NeuroNook is for personal reflection and general wellness. It is not a medical device and does not diagnose or treat anything. You can get it on the [App Store]({{ ct | storeLink }}).

@@ -3,6 +3,7 @@ import { readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { SECURITY_HEADERS } from '../functions/_lib/request.js';
+import app from '../src/_data/app.json' with { type: 'json' };
 import counter from '../src/_data/counter.js';
 import homeTest from '../src/_data/homeTest.js';
 
@@ -36,6 +37,20 @@ const pages = [
   'changelog/index.html',
   '404.html',
 ];
+// The changelog names old versions on purpose, and the app repository generates it.
+const checkAppFacts = (file, text) => {
+  assert(!/weskcode@duck\.com/i.test(text), `${file}: old contact email`);
+  for (const [found, version] of text.matchAll(/\b(?:iOS|iPadOS) (\d+(?:\.\d+)*)/g)) {
+    assert.equal(version, app.minimumOS, `${file}: "${found}" does not match minimumOS in app.json`);
+  }
+  for (const [price] of text.matchAll(/\$\d+(?:\.\d+)?/g)) {
+    assert([app.plus.monthly, app.plus.yearly].includes(price), `${file}: ${price} is not a Plus price in app.json`);
+  }
+  for (const [found, count] of text.matchAll(/(\d+) (?:more )?mini[- ]games/g)) {
+    assert(Object.values(app.miniGames).includes(Number(count)), `${file}: "${found}" does not match miniGames in app.json`);
+  }
+  assert(!/\bversion \d/i.test(text.replace(/App screens from version \d+(?:\.\d+)*/g, '')), `${file}: say what the app does now, without a version number`);
+};
 const [firstArm, ...otherArms] = homeTest.arms;
 const variants = otherArms.map(arm => `home/${arm}/index.html`);
 const titles = new Set();
@@ -77,7 +92,7 @@ for (const file of [...pages, ...variants]) {
   }
   assert.equal((html.match(/<h1\b/g) || []).length, 1, `${file}: one h1 required`);
   assert(!/gmail\.com/i.test(html), `${file}: private contact address`);
-  assert(['support/index.html', 'privacy/index.html', 'website-privacy/index.html'].includes(file) || !/support@neuronook\.app/i.test(html), `${file}: support address outside the support and privacy pages`);
+  if (file !== 'changelog/index.html') checkAppFacts(file, html);
   const storeLinks = [...html.matchAll(/href="(https:\/\/apps\.apple\.com\/[^"]*id6745560129[^"]*)"/g)].map(match => match[1].replaceAll('&amp;', '&'));
   const [campaign, ...extraCampaigns] = new Set(storeLinks.map(link => new URL(link).searchParams.get('ct')));
   assert(/^[a-z0-9-]{1,30}$/.test(campaign || '') && !extraCampaigns.length, `${file}: App Store links need one campaign name per page`);
@@ -119,6 +134,10 @@ for (const file of [...pages, ...variants]) {
     if (file === 'faq/index.html') {
       const faqNode = graph.find(node => node['@type'] === 'FAQPage');
       assert(faqNode && Array.isArray(faqNode.mainEntity) && faqNode.mainEntity.length >= 5, 'faq: FAQPage mainEntity missing');
+      const answers = faqNode.mainEntity.map(item => item.acceptedAnswer.text).join(' ');
+      for (const fact of [`iOS ${app.minimumOS}`, app.plus.monthly, app.plus.yearly, `first ${app.plus.freeDays} days`, ...app.languages.map(language => language.name)]) {
+        assert(answers.includes(fact), `faq: "${fact}" from app.json is missing`);
+      }
     }
   }
   for (const match of html.matchAll(/<(?:img|link)\b[^>]*(?:src|href)="([^"]+)"/g)) {
@@ -163,7 +182,6 @@ assert((await read('_config.yml')).includes('redirects_enabled: true'), 'legacy 
 for (const route of ['privacy', 'support', 'website-privacy']) {
   const html = await read(`_site/${route}/index.html`);
   assert(html.includes('href="mailto:support@neuronook.app"') && html.includes('>support@neuronook.app</a>'), `${route}: contact email must remain visible and usable`);
-  assert(!html.includes('href="mailto:weskcode@duck.com"'), `${route}: stale contact email`);
 }
 assert((await read('_site/support/index.html')).includes('href="/privacy/"'), 'support privacy link must reach the moved policy');
 const { androidNote } = JSON.parse(await read('src/_data/site.json'));
@@ -199,13 +217,15 @@ for (const route of [
 }
 assert(!sitemap.includes('404.html') && !sitemap.includes('/home/'), 'sitemap must list only real pages');
 assert((await read('_site/feed.xml')).includes('<guid>https://neuronook.app/blog/welcome/</guid>'));
-assert((await read('_site/feed.xml')).includes('<author>weskcode@duck.com (Wesley Keetch)</author>'));
+assert((await read('_site/feed.xml')).includes('<author>support@neuronook.app (Wesley Keetch)</author>'));
 assert((await read('_site/robots.txt')).includes('Sitemap: https://neuronook.app/sitemap.xml'));
 const llms = await read('_site/llms.txt');
 assert(llms.includes('Wesley Keetch') && llms.includes('https://neuronook.app/adhd/'), 'llms.txt missing core references');
+checkAppFacts('llms.txt', llms);
+checkAppFacts('feed.xml', await read('_site/feed.xml'));
 assert.equal(await read('_site/_headers'), await read('src/_headers'));
 const securityTxt = await read('_site/.well-known/security.txt');
-assert(securityTxt.includes('Contact: mailto:weskcode@duck.com'), 'security.txt missing contact email');
+assert(securityTxt.includes('Contact: mailto:support@neuronook.app'), 'security.txt missing contact email');
 assert(securityTxt.includes('Canonical: https://neuronook.app/.well-known/security.txt'), 'security.txt missing canonical URL');
 assert(securityTxt.includes('Expires:'), 'security.txt missing expiry');
 const headers = await read('_site/_headers');

@@ -4,7 +4,7 @@ title: About NeuroNook & Wesley Keetch
 description: NeuroNook is a private, playful mood journal and daily check-in app for iPhone and iPad built by independent software developer Wesley Keetch (weskcode).
 keywords: Wesley Keetch, Wes Keetch, weskcode, NeuroNook developer, who made NeuroNook, NeuroNook Mood Journal, indie iOS developer
 permalink: /about/
-updated: 2026-12-10
+updated: 2026-12-24
 ct: about
 ---
 
@@ -28,7 +28,7 @@ NeuroNook replaces the blank page with nine short questions about sleep, stress,
 - **X (Twitter):** <a href="{{ site.author.profiles.x }}" rel="me noopener">x.com/weskcode</a>
 - **LinkedIn:** <a href="{{ site.author.profiles.linkedin }}" rel="me noopener">linkedin.com/in/wesley-keetch</a>
 - **All projects & links:** <a href="{{ site.author.profiles.littlelink }}" rel="me noopener">weskcode.github.io/littlelink</a>
-- **Email:** [weskcode@duck.com](mailto:weskcode@duck.com)
+- **Email:** [{{ site.email }}](mailto:{{ site.email }})
 
 ## Note on similarly named apps
 
