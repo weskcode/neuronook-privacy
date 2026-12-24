@@ -37,19 +37,25 @@ const pages = [
   'changelog/index.html',
   '404.html',
 ];
-// The changelog names old versions on purpose, and the app repository generates it.
-const checkAppFacts = (file, text) => {
+const languageList = new Intl.ListFormat('en').format(app.languages.map(language => language.name));
+const checkAppFacts = (file, source) => {
+  const text = source.replace(/&nbsp;|&#160;|\s+/g, ' ');
   assert(!/weskcode@duck\.com/i.test(text), `${file}: old contact email`);
+  assert(!text.includes('NeuroNook: Mood Journal'), `${file}: old App Store name`);
   for (const [found, version] of text.matchAll(/\b(?:iOS|iPadOS) (\d+(?:\.\d+)*)/g)) {
-    assert.equal(version, app.minimumOS, `${file}: "${found}" does not match minimumOS in app.json`);
+    assert.equal(version.replace(/\.0$/, ''), app.minimumOS, `${file}: "${found}" does not match minimumOS in app.json`);
   }
-  for (const [price] of text.matchAll(/\$\d+(?:\.\d+)?/g)) {
-    assert([app.plus.monthly, app.plus.yearly].includes(price), `${file}: ${price} is not a Plus price in app.json`);
+  for (const [found, price, period] of text.matchAll(/(\$\d+(?:\.\d+)?)(?: a (month|year))?/g)) {
+    assert.equal(price, { month: app.plus.monthly, year: app.plus.yearly }[period], `${file}: "${found}" does not match the Plus prices in app.json`);
   }
-  for (const [found, count] of text.matchAll(/(\d+) (?:more )?mini[- ]games/g)) {
-    assert(Object.values(app.miniGames).includes(Number(count)), `${file}: "${found}" does not match miniGames in app.json`);
+  const { free, plus } = app.miniGames;
+  for (const [found, count, more] of text.matchAll(/(\d+) (more |extra )?(?:Plus )?(?:mini[- ])?games/gi)) {
+    assert((more ? [plus] : [free, free + plus]).includes(Number(count)), `${file}: "${found}" does not match miniGames in app.json`);
   }
-  assert(!/\bversion \d/i.test(text.replace(/App screens from version \d+(?:\.\d+)*/g, '')), `${file}: say what the app does now, without a version number`);
+  if (app.languages.some(({ name }) => name !== 'English' && text.includes(name))) {
+    assert(text.includes(languageList), `${file}: language list does not match app.json, expected "${languageList}"`);
+  }
+  assert(!/\b(?:version |v)\d+\.\d/i.test(text.replace(/App screens from version \d+(?:\.\d+)*/g, '')), `${file}: say what the app does now, without a version number`);
 };
 const [firstArm, ...otherArms] = homeTest.arms;
 const variants = otherArms.map(arm => `home/${arm}/index.html`);
@@ -92,7 +98,8 @@ for (const file of [...pages, ...variants]) {
   }
   assert.equal((html.match(/<h1\b/g) || []).length, 1, `${file}: one h1 required`);
   assert(!/gmail\.com/i.test(html), `${file}: private contact address`);
-  if (file !== 'changelog/index.html') checkAppFacts(file, html);
+  // The app repository generates the changelog text, which names old versions on purpose.
+  checkAppFacts(file, file === 'changelog/index.html' ? html.replace(/<main[\s\S]*<\/main>/, '') : html);
   const storeLinks = [...html.matchAll(/href="(https:\/\/apps\.apple\.com\/[^"]*id6745560129[^"]*)"/g)].map(match => match[1].replaceAll('&amp;', '&'));
   const [campaign, ...extraCampaigns] = new Set(storeLinks.map(link => new URL(link).searchParams.get('ct')));
   assert(/^[a-z0-9-]{1,30}$/.test(campaign || '') && !extraCampaigns.length, `${file}: App Store links need one campaign name per page`);
@@ -135,7 +142,7 @@ for (const file of [...pages, ...variants]) {
       const faqNode = graph.find(node => node['@type'] === 'FAQPage');
       assert(faqNode && Array.isArray(faqNode.mainEntity) && faqNode.mainEntity.length >= 5, 'faq: FAQPage mainEntity missing');
       const answers = faqNode.mainEntity.map(item => item.acceptedAnswer.text).join(' ');
-      for (const fact of [`iOS ${app.minimumOS}`, app.plus.monthly, app.plus.yearly, `first ${app.plus.freeDays} days`, ...app.languages.map(language => language.name)]) {
+      for (const fact of [`iOS ${app.minimumOS}`, app.plus.monthly, app.plus.yearly, `first ${app.plus.freeDays} days`, languageList]) {
         assert(answers.includes(fact), `faq: "${fact}" from app.json is missing`);
       }
     }
@@ -221,7 +228,9 @@ assert((await read('_site/feed.xml')).includes('<author>support@neuronook.app (W
 assert((await read('_site/robots.txt')).includes('Sitemap: https://neuronook.app/sitemap.xml'));
 const llms = await read('_site/llms.txt');
 assert(llms.includes('Wesley Keetch') && llms.includes('https://neuronook.app/adhd/'), 'llms.txt missing core references');
+assert(llms.includes(languageList), 'llms.txt missing the language list');
 checkAppFacts('llms.txt', llms);
+checkAppFacts('LICENSE', await read('LICENSE'));
 checkAppFacts('feed.xml', await read('_site/feed.xml'));
 assert.equal(await read('_site/_headers'), await read('src/_headers'));
 const securityTxt = await read('_site/.well-known/security.txt');

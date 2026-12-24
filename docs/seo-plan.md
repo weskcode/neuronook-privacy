@@ -78,7 +78,7 @@ Judge the new guides after about three months. A new page on a small site is slo
 
 The site describes the version that is live on the App Store. On release day:
 
-1. Check the version, iOS version, languages and prices on the App Store page.
+1. Check the minimum iOS version, languages and prices on the App Store page.
 2. Update `src/_data/app.json`.
 3. Run `npm run build` and `npm run check`. The check stops at the first page with an old fact. Fix that page and run it again until it passes.
 4. Reread these pages by hand, because the check cannot judge features: `src/faq.md`, `src/adhd.md`, `src/llms.njk`, and the notes `what-is-neuronook-mood-journal-you-play.md`, `private-mood-tracker-no-account.md` and `gamified-mood-journal-what-helps.md`. The last one lists things that the app does not have.

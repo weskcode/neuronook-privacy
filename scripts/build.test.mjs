@@ -118,7 +118,7 @@ test('a full build keeps only the current versioned files', () => {
 });
 
 test('check-site rejects protocol-relative addresses, inline styles and old app facts', () => {
-  for (const name of ['src', 'functions', 'scripts', 'legacy', 'support', '_layouts', 'index.md', '_config.yml', 'package.json', 'eleventy.config.js']) {
+  for (const name of ['src', 'functions', 'scripts', 'legacy', 'support', '_layouts', 'index.md', '_config.yml', 'package.json', 'eleventy.config.js', 'LICENSE']) {
     cpSync(path.join(repo, name), name, { recursive: true });
   }
   const node = (...args) => spawnSync(process.execPath, args, { encoding: 'utf8' });
@@ -134,8 +134,11 @@ test('check-site rejects protocol-relative addresses, inline styles and old app 
     [html.replace(' 480w, /assets/', ' 480w, //assets/'), /non-local srcset \/\/assets/],
     [html.replace('<img src="/assets/', '<img src="//assets/'), /non-local link \/\/assets/],
     [html.replace('<main ', '<main style="color:red" '), /inline style attribute/],
-    [html.replace('</main>', 'Needs iOS 18.2 or later.</main>'), /"iOS 18\.2" does not match minimumOS/],
-    [html.replace('</main>', 'Plus costs $3.99 a month.</main>'), /\$3\.99 is not a Plus price/],
+    [html.replace('</main>', 'Needs iOS&nbsp;18.2 or later.</main>'), /"iOS 18\.2" does not match minimumOS/],
+    [html.replace('</main>', 'Plus costs $3.99 a month.</main>'), /"\$3\.99 a month" does not match the Plus prices/],
+    [html.replace('</main>', 'Plus costs $4.99 a year.</main>'), /"\$4\.99 a year" does not match the Plus prices/],
+    [html.replace('</main>', 'In English, Spanish and Japanese.</main>'), /language list does not match app\.json/],
+    [html.replace('</main>', 'NeuroNook: Mood Journal</main>'), /old App Store name/],
     [html.replace('</main>', 'Plus adds 27 more mini-games.</main>'), /"27 more mini-games" does not match miniGames/],
     [html.replace('</main>', 'Coming in version 1.1.</main>'), /without a version number/],
     [html.replace('</main>', 'Email weskcode@duck.com.</main>'), /old contact email/],

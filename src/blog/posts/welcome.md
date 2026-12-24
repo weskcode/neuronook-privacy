@@ -26,6 +26,6 @@ When you finish, your answers add an illustrated house to your seven-day neighbo
 
 ## Who builds NeuroNook
 
-NeuroNook is developed independently by [Wesley Keetch](/about/) (`@weskcode`) for iPhone and iPad. It needs iOS {{ app.minimumOS }} or later, and it is in English, Spanish, French, Japanese, and Simplified and Traditional Chinese.
+NeuroNook is developed independently by [Wesley Keetch](/about/) (`@weskcode`) for iPhone and iPad. It needs iOS {{ app.minimumOS }} or later, and it is in English, Spanish, French, Japanese, Simplified Chinese, and Traditional Chinese.
 
 If you ever need help or want to share feedback, you can reach me anytime on the [Support](/support/) page or follow updates via [RSS](/feed.xml).

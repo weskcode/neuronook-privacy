@@ -40,7 +40,7 @@ NeuroNook Plus is an optional subscription. In the United States it costs {{ app
 
 ## Privacy
 
-You do not need an account. Your journal is stored on your device, and NeuroNook has no ads. Two Plus features send something off the device, and both are optional. Live Weather sends a rounded location to Apple to fetch the weather. iCloud backup copies your journal to your own private iCloud. Apple and a service called RevenueCat handle Plus subscriptions. RevenueCat never receives your journal. The [privacy policy](/privacy/) has the full list.
+You do not need an account. Your journal is stored on your device, and NeuroNook has no ads. Two optional Plus features send something off the device. Live Weather sends a rounded location to Apple to fetch the weather. iCloud backup copies your journal to your own private iCloud. Apple and a service called RevenueCat handle Plus subscriptions. The app can contact RevenueCat when you open it, even if you never subscribe. RevenueCat never receives your journal. The [privacy policy](/privacy/) has the full list.
 
 ## Apps with similar names
 
@@ -48,7 +48,7 @@ Another app has a similar name. NeuroNook, from Wesley Keetch, is the app descri
 
 ## Who it is for
 
-I made NeuroNook first for neurodiverse people, and for anyone who has tried a mood journal and quit. It works on iPhone and iPad. It needs iOS {{ app.minimumOS }} or later, and it is in English, Spanish, French, Japanese, and Simplified and Traditional Chinese.
+I made NeuroNook first for neurodiverse people, and for anyone who has tried a mood journal and quit. It works on iPhone and iPad. It needs iOS {{ app.minimumOS }} or later, and it is in English, Spanish, French, Japanese, Simplified Chinese, and Traditional Chinese.
 
 NeuroNook is for personal reflection and general wellness. It is not a medical device, and it does not diagnose or treat anything.
 
