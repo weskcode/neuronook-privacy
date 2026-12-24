@@ -49,10 +49,11 @@ const checkAppFacts = (file, source) => {
     assert.equal(price, { month: app.plus.monthly, year: app.plus.yearly }[period], `${file}: "${found}" does not match the Plus prices in app.json`);
   }
   const { free, plus } = app.miniGames;
-  for (const [found, count, more] of text.matchAll(/(\d+) (more |extra )?(?:Plus )?(?:mini[- ])?games/gi)) {
-    assert((more ? [plus] : [free, free + plus]).includes(Number(count)), `${file}: "${found}" does not match miniGames in app.json`);
+  for (const [found, count, tier] of text.matchAll(/(\d+) (?:(more|extra|free|Plus) )?(?:mini[- ])?games/gi)) {
+    const allowed = !tier ? [free, plus, free + plus] : /free/i.test(tier) ? [free] : [plus];
+    assert(allowed.includes(Number(count)), `${file}: "${found}" does not match miniGames in app.json`);
   }
-  if (app.languages.some(({ name }) => name !== 'English' && text.includes(name))) {
+  if (app.languages.filter(({ name }) => text.includes(name)).length > 1) {
     assert(text.includes(languageList), `${file}: language list does not match app.json, expected "${languageList}"`);
   }
   assert(!/\b(?:version |v)\d+\.\d/i.test(text.replace(/App screens from version \d+(?:\.\d+)*/g, '')), `${file}: say what the app does now, without a version number`);

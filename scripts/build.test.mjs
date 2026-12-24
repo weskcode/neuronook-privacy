@@ -140,6 +140,7 @@ test('check-site rejects protocol-relative addresses, inline styles and old app 
     [html.replace('</main>', 'In English, Spanish and Japanese.</main>'), /language list does not match app\.json/],
     [html.replace('</main>', 'NeuroNook: Mood Journal</main>'), /old App Store name/],
     [html.replace('</main>', 'Plus adds 27 more mini-games.</main>'), /"27 more mini-games" does not match miniGames/],
+    [html.replace('</main>', 'It has 12 free mini-games.</main>'), /"12 free mini-games" does not match miniGames/],
     [html.replace('</main>', 'Coming in version 1.1.</main>'), /without a version number/],
     [html.replace('</main>', 'Email weskcode@duck.com.</main>'), /old contact email/],
   ];
