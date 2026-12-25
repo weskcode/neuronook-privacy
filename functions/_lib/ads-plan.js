@@ -68,8 +68,8 @@ function cleanCampaign(row) {
   }, `Campaign ${row?.id ?? ''}`.trim());
   need(/^[a-z0-9_-]+$/i.test(kept.id), 'A campaign id can hold only letters, digits, - and _.');
   if (!isMissing(row.stop)) kept.stop = pick(row.stop, { after_spend: amount, max_cost: amount }, `Campaign ${kept.id}, stop`);
-  need(kept.status !== 'running' || (kept.daily !== undefined && kept.starts && kept.ends && kept.starts <= kept.ends),
-    `Campaign ${kept.id} runs, so it needs a daily budget, a start and an end.`);
+  need(kept.status !== 'running' || ((kept.daily !== undefined || kept.cap !== undefined) && kept.starts && kept.ends && kept.starts <= kept.ends),
+    `Campaign ${kept.id} runs, so it needs a daily or total budget, a start and an end.`);
   return kept;
 }
 
@@ -155,6 +155,7 @@ export function planDifferences(stored, incoming) {
     if (!after) { found.push(`${row.name} is not in the file`); continue; }
     compare(`${row.name} status`, row.status, after.status);
     compare(`${row.name} daily budget`, row.daily, after.daily);
+    compare(`${row.name} total budget`, row.cap, after.cap);
   }
   return found;
 }

@@ -27,6 +27,7 @@ An import keeps the readings, notes and finished tasks that are already on the p
 **Needs attention now** lists these cases:
 
 - Spending reached the watch amount, the stop amount or the limit.
+- A running campaign used its total budget.
 - A running campaign is over its limit for each download, or has many taps and no downloads.
 - A running campaign has no new reading for more than 4 days, or its end date passed.
 - An open task is late.

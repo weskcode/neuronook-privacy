@@ -207,6 +207,8 @@ function alertsFor(plan, last, today, zone) {
   else if (watch !== undefined && spent >= watch) alerts.push(`Spending is ${dollars.format(spent)}. Read it each day from ${dollars.format(watch)}.`);
   for (const row of running) {
     if (row.ends < today) { alerts.push(`${row.name} ended on ${showDay(row.ends)}, but it is still marked as running.`); continue; }
+    const used = last.get(row.id)?.spend ?? 0;
+    if (row.cap && used >= row.cap) alerts.push(`${row.name}: spending is ${dollars.format(used)}. That reaches its total budget of ${dollars.format(row.cap)}.`);
     const verdict = judgeCampaign(row, last.get(row.id));
     if (verdict?.act) alerts.push(`${row.name}: ${verdict.note}`);
     const since = last.has(row.id) ? dayIn(zone, Date.parse(last.get(row.id).at)) : row.starts;
@@ -231,7 +233,7 @@ function campaignTable(plan, last) {
   const rows = plan.campaigns.map(row => {
     const reading = last.get(row.id);
     const verdict = judgeCampaign(row, reading);
-    const about = [row.name === row.where ? '' : row.where, STATE_NAMES[row.status], row.daily !== undefined && `${dollars.format(row.daily)} a day`, row.bid && `bid ${row.bid}`, row.ends && `ends ${showDay(row.ends)}`].filter(Boolean).join(' · ');
+    const about = [row.name === row.where ? '' : row.where, STATE_NAMES[row.status], row.daily !== undefined && `${dollars.format(row.daily)} a day`, row.cap !== undefined && `${dollars.format(row.cap)} in total`, row.bid && `bid ${row.bid}`, row.ends && `ends ${showDay(row.ends)}`].filter(Boolean).join(' · ');
     const cells = reading ? [dollars.format(reading.spend), reading.downloads === null ? '?' : number.format(reading.downloads), number.format(reading.taps), number.format(reading.views)] : ['–', '–', '–', '–'];
     return `<tr><th scope="row"><b>${escape(row.name)}</b><span class="note sub">${escape(about)}</span>${verdict ? `<span class="note sub">${escape(verdict.note)}</span>` : ''}</th>${cells.map(cell => `<td>${cell}</td>`).join('')}</tr>`;
   }).join('');

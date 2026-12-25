@@ -245,6 +245,25 @@ test('the page says what needs attention', async () => {
   assert.match(await show(unknown), /Nothing needs attention now/);
 });
 
+test('a campaign with a total budget can run without a daily one, and the page warns when it is used', async () => {
+  const db = database();
+  const total = { id: 'one', name: 'Campaign One', status: 'draft', daily: null, cap: 20, starts: dayAt(-6), ends: dayAt(20) };
+  await load(db, plan({ campaigns: [total], readings: [] }));
+  assert.equal((await send(db, { action: 'campaign', channel: 'apple', campaign: 'one', status: 'running' })).status, 200);
+  assert.equal(last(db).campaigns[0].status, 'running');
+  assert.match(await show(db), /Running · \$20\.00 in total/);
+
+  const reading = spend => ({ action: 'reading', channel: 'apple', 'spend:one': spend, 'views:one': '100', 'taps:one': '5' });
+  assert.equal((await send(db, reading('19.99'))).status, 200);
+  assert.doesNotMatch(await show(db), /reaches its total budget/);
+  assert.equal((await send(db, reading('20'), new Date(NOW.getTime() + 60000))).status, 200);
+  assert.match(await show(db), /Campaign One: spending is \$20\.00\. That reaches its total budget of \$20\.00\./);
+
+  const changed = await load(db, plan({ campaigns: [{ ...total, status: 'running', cap: 30 }], readings: [] }));
+  assert.equal(changed.status, 400);
+  assert.match(changed.notice, /Campaign One total budget: 20 here, 30 in the file/);
+});
+
 test('campaign changes, tasks and notes are saved once each', async () => {
   const db = database();
   await load(db);
