@@ -12,7 +12,7 @@ related:
   - private-mood-tracker-no-account
 ---
 
-To log your state of mind on iPhone, open the Health app, go to Mental Wellbeing, then State of Mind, and tap Log. Getting those logs back out is harder, because some people report that the Health export leaves them out.
+To log your state of mind on iPhone, open the Health app, go to Mental Wellbeing, then State of Mind, and tap Log. Getting those logs back out is harder, because at least one person has reported that the Health export leaves them out.
 
 This guide covers both parts. It uses only the app that comes with your iPhone.
 
