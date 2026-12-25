@@ -29,6 +29,7 @@ npm test
 | Functions | `functions/`, on `/`, `/count`, `/stats`, `/subscribe`, `/confirm` and `/unsubscribe` only (`src/_routes.json`) |
 | Counter and private dashboard | [Production bindings and Cloudflare Access setup](docs/website-counter.md#set-up-counting-and-owner-access) |
 | Email lists (Android waitlist & iOS updates) | [D1 database, Resend domain and secrets setup](docs/email-lists.md#setup-steps-owner-action-at-launch) |
+| Ads dashboard for the owner (`/stats?view=ads`) | [D1 database setup and use](docs/ads-dashboard.md) |
 
 Leave Cloudflare Web Analytics, Zaraz, Rocket Loader, Email Address Obfuscation, Auto Minify JavaScript (if available), and every other script-injecting feature disabled. Do not enable challenges for ordinary visitors. Serve every other address directly from the static output, including `_headers` and `404.html`. No GitHub Actions workflow is needed.
 
