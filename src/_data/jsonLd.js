@@ -1,3 +1,4 @@
+import app from './app.json' with { type: 'json' };
 import site from './site.json' with { type: 'json' };
 
 const personNode = {
@@ -27,7 +28,7 @@ const websiteNode = {
   '@type': 'WebSite',
   '@id': `${site.url}/#website`,
   name: site.name,
-  alternateName: [site.appName, 'NeuroNook App'],
+  alternateName: [app.storeName, 'NeuroNook App'],
   url: `${site.url}/`,
   inLanguage: 'en',
   publisher: { '@id': `${site.url}/#person` },
@@ -38,15 +39,15 @@ const appNode = {
   '@type': 'MobileApplication',
   '@id': `${site.url}/#app`,
   name: site.name,
-  alternateName: site.appName,
+  alternateName: app.storeName,
   url: `${site.url}/`,
   downloadUrl: site.appStoreUrl,
   installUrl: site.appStoreUrl,
   sameAs: site.appStoreUrl,
-  operatingSystem: 'iOS 18.2 or later, iPadOS 18.2 or later',
+  operatingSystem: `iOS ${app.minimumOS} or later, iPadOS ${app.minimumOS} or later`,
   applicationCategory: 'HealthApplication',
   applicationSubCategory: 'Mood Journal & Wellness Check-In',
-  inLanguage: 'en',
+  inLanguage: app.languages.map(language => language.code),
   isAccessibleForFree: true,
   author: { '@id': `${site.url}/#person` },
   creator: { '@id': `${site.url}/#person` },
@@ -59,7 +60,9 @@ const appNode = {
     'Seven-day illustrated neighborhood street that grows with each completed check-in',
     'Calendar view of past check-ins and notes',
     'Entries stored on your device, with no account and no ads',
-    'Reminders you choose, and export of your entries to a file',
+    'Reminders you choose, and export of your entries as CSV, JSON or PDF',
+    'Today’s House and Lock Screen widgets, and Learning Center guides',
+    `Optional NeuroNook Plus subscription with ${app.miniGames.plus} more mini games, Trends charts, Live Weather and daily iCloud Backup`,
   ],
   image: `${site.url}/assets/social.png`,
   screenshot: [

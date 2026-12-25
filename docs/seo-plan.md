@@ -40,7 +40,7 @@ Two pages must not chase the same query.
 | Shorter, distinct titles and descriptions | every page | Clearer results and more clicks for the same rank | Small | A changed title can move a rank either way |
 | Three guides that help a reader who never installs the app | the 3 and 4 scores above | New pages that can rank | Medium | Health wording needs the owner's approval |
 | Links between notes, `/adhd/` and the guides | guide queries | Search engines find the new pages sooner | Small | Low |
-| Corrected app facts (versions, devices, storage) | brand and FAQ queries | The site and the App Store say the same thing | Small | Must change again when 1.1 ships |
+| Corrected app facts (versions, devices, storage) | brand and FAQ queries | The site and the App Store say the same thing | Small | Must change again with each app version |
 | `MobileApplication`, `FAQPage`, `BlogPosting` and `BreadcrumbList` data | brand and notes | Search engines read the facts correctly. Rich results are not promised | Small | Low |
 | `noindex` on the `pages.dev` copy | all | One address per page in search | Small | Low. A check keeps it off the main site |
 | One App Store campaign name per page | none | App Store Connect shows which pages lead to downloads | Small | Low |
@@ -74,24 +74,15 @@ Keep the TXT record. Google checks it again from time to time.
 
 Judge the new guides after about three months. A new page on a small site is slow to settle.
 
-## Lines to change when version 1.1 ships
+## When a new app version ships
 
-The live App Store version is 1.0, and the site says so. On the day 1.1 is released, update:
+The site describes the version that is live on the App Store. On release day:
 
-- `src/faq.md`: devices, price, subscription and storage answers
-- `src/llms.njk`: the Platforms line and the "Coming in version 1.1" line
-- `src/_data/jsonLd.js`: `operatingSystem` and `featureList`
-- `src/adhd.md`: step 4, the free core paragraph and the notification bullet
-- `src/_includes/home.njk`: the games note and the trust cards
-- `src/blog/posts/welcome.md`: the last section
-- `src/blog/posts/what-is-neuronook-mood-journal-you-play.md`: the free and Plus section and the "who" section
-- `src/blog/posts/start-a-mood-journal-when-you-hate-writing.md`: the last section
-- `src/blog/posts/daily-check-in-questions-to-ask-yourself.md`: the Plus line
-- `src/blog/posts/top-youtube-channels-and-podcasts-for-adhd-and-autism.md`: the last section
-- `src/blog/posts/private-mood-tracker-no-account.md`: "Version 1.1 is not on the App Store yet"
-- `src/blog/posts/gamified-mood-journal-what-helps.md`: the last section
-
-Add French to the language lists if 1.1 ships with it.
+1. Check the minimum iOS version, languages and prices on the App Store page.
+2. Update `src/_data/app.json`.
+3. Run `npm run build` and `npm run check`. The check stops at the first page with an old fact. Fix that page and run it again until it passes.
+4. Reread these pages by hand, because the check cannot judge features: `src/faq.md`, `src/adhd.md`, `src/llms.njk`, and the notes `what-is-neuronook-mood-journal-you-play.md`, `private-mood-tracker-no-account.md` and `gamified-mood-journal-what-helps.md`. The last one lists things that the app does not have.
+5. Sync the changelog from the app repository.
 
 ## Not planned
 

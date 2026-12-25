@@ -5,7 +5,7 @@ seoTitle: ADHD Mood Journal App for iPhone and iPad | NeuroNook
 description: NeuroNook is an ADHD-friendly mood journal for iPhone and iPad. Small games replace the blank page, notes are optional, and no account is needed.
 keywords: mood journal for ADHD, ADHD mood journal, ADHD journal app, ADHD check-in app, neurodivergent wellness app, executive dysfunction journal, no blank page journal, NeuroNook
 permalink: /adhd/
-updated: 2026-12-10
+updated: 2026-12-24
 ct: adhd
 ---
 
@@ -20,21 +20,21 @@ Most journaling and habit apps break down for the exact same reason: they hand y
 - **Initiation friction:** Staring at an empty text box triggers task paralysis. Tapping a brick, sliding a pipe, or hammering a nail gives your hands an immediate, concrete starting point.
 - **Difficulty naming feelings:** When someone asks *"How are you feeling today?"*, the answer is rarely one neat word. Splitting a check-in into six areas—sleep, stress, mood, motivation, social connection, and energy—makes reflection bite-sized.
 - **All-or-nothing streak guilt:** Missing two days in a rigid tracker often makes people abandon the whole app. NeuroNook’s seven-day neighborhood simply builds a house for the days you check in, and even a tough day still gets a house.
-- **Notification noise and clutter:** NeuroNook has quiet reminders that you choose, and no social feeds or ads. Version 1.1 also follows the system **Reduce Motion** setting.
+- **Notification noise and clutter:** NeuroNook has quiet reminders that you choose, and no social feeds or ads. The app also follows the system **Reduce Motion** setting.
 
 ## What a daily check-in looks like
 
 1. **Answer nine short questions:** Each one is a small construction game. You answer by tapping and dragging, with no essay to write.
 2. **Watch your neighborhood grow:** Every completed check-in places a house onto your illustrated seven-day street, reflecting your day.
 3. **Add a note only if you want one:** Written reflection is always optional. A house and a few words—or no words at all—is enough.
-4. **Look back at your own pace:** Open past check-ins in the Calendar, or export your entries to a file. Version 1.1 adds the **Learning Center**, with *ADHD Support* and *Autism Awareness* guides, and Trends charts with Plus.
+4. **Look back at your own pace:** Open past check-ins in the Calendar, or export your entries to a file. The **Learning Center** has *ADHD Support* and *Autism Awareness* guides, and Plus adds Trends charts.
 
 ## Private by default, built by an indie developer
 
-Mental health and wellness entries are deeply personal. NeuroNook stores your check-ins, scores, and notes on your device. There is no account, no ads, and no analytics SDK of its own. In version 1.1, optional iCloud Backup can copy your journal to your own private iCloud if you turn it on. The [privacy policy](/privacy/) covers that, Live Weather, and NeuroNook Plus.
+Mental health and wellness entries are deeply personal. NeuroNook stores your check-ins, scores, and notes on your device. There is no account, no ads, and no analytics SDK of its own. With Plus, optional iCloud Backup can copy your journal to your own private iCloud if you turn it on. The [privacy policy](/privacy/) covers that, Live Weather, and NeuroNook Plus.
 
-- **Free core app:** Daily check-ins, journal notes, Calendar history, exports, and reminders are free. Version 1.1 adds the Today’s House and Lock Screen widgets, also free.
-- **Optional Plus (coming in version 1.1):** Adds more mini-games, Trends charts, daily iCloud Backup, Live Weather on your street, the full-week Street Strip widget, all avatar hats and faces, and up to three custom questions.
+- **Free core app:** Daily check-ins, journal notes, Calendar history, exports, reminders, and the Today’s House and Lock Screen widgets are free.
+- **Optional Plus:** {{ app.plus.monthly }} a month or {{ app.plus.yearly }} a year in the United States, and free for your first {{ app.plus.freeDays }} days. It adds {{ app.miniGames.plus }} more mini-games, Trends charts, daily iCloud Backup, Live Weather on your street, the full-week Street Strip widget, all avatar hats and faces, and up to three custom questions.
 
 *Note: NeuroNook is a personal wellness and self-reflection journal, not a medical device, and does not provide diagnosis, therapy, or clinical treatment.*
 

@@ -3,13 +3,13 @@ layout: page.njk
 title: Terms of Use
 seoTitle: "Terms of Use | NeuroNook"
 description: Who owns the NeuroNook name, art and text, what you may reuse from neuronook.app, and what NeuroNook is not.
-updated: 2026-12-11
+updated: 2026-12-24
 ct: terms
 ---
 
 # Terms of use
 
-Last updated: December 11, 2026
+Last updated: December 24, 2026
 
 These terms cover the website neuronook.app and everything published on it. If you use the website, you agree to them.
 
@@ -51,7 +51,7 @@ NeuroNook is for personal reflection and general wellness. It is not a medical d
 
 ## The app and purchases
 
-Apple's [standard license agreement](https://www.apple.com/legal/internet-services/itunes/dev/stdeula/) covers your use of the app. When NeuroNook Plus is available, Apple bills it. It renews until you cancel it in your Apple Account settings, and Apple handles refunds.
+Apple's [standard license agreement](https://www.apple.com/legal/internet-services/itunes/dev/stdeula/) covers your use of the app. Apple bills NeuroNook Plus. It renews until you cancel it in your Apple Account settings, and Apple handles refunds.
 
 ## No warranty
 

@@ -1,0 +1,14 @@
+{
+  "storeName": "NeuroNook: Daily Mood Check-In",
+  "minimumOS": "26",
+  "languages": [
+    { "code": "en", "name": "English" },
+    { "code": "es", "name": "Spanish" },
+    { "code": "fr", "name": "French" },
+    { "code": "ja", "name": "Japanese" },
+    { "code": "zh-Hans", "name": "Simplified Chinese" },
+    { "code": "zh-Hant", "name": "Traditional Chinese" }
+  ],
+  "miniGames": { "free": 7, "plus": 28 },
+  "plus": { "monthly": "$4.99", "yearly": "$34.99", "freeDays": 14 }
+}

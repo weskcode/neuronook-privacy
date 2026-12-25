@@ -3,7 +3,7 @@ title: "25 Daily Check-In Questions to Ask Yourself (Sleep, Stress, Mood and Mor
 seoTitle: 25 Daily Check-In Questions to Ask Yourself
 description: 25 short daily check-in questions on sleep, stress, mood, motivation, social connection and energy, with a six-question version for busy days.
 date: 2026-11-15
-updated: 2026-12-10
+updated: 2026-12-24
 keywords: daily check-in questions, self check-in questions, daily self check-in, mood check-in questions, journal questions, daily reflection questions, NeuroNook
 ct: note-questions
 ---
@@ -85,7 +85,7 @@ Keep the same scale each time. If 1 means "low" and 5 means "high" today, it mus
 
 NeuroNook asks nine of these kinds of questions each day, one at a time, across the same six areas. Three examples: "How was your sleep quality last night?", "How stressed did you feel today?" and "How connected did you feel with others today?"
 
-Instead of typing, you answer with a small construction game, such as tapping a brick to fill a gap in a wall. Each finished check-in adds a house to your seven-day neighborhood. NeuroNook Plus, coming in version 1.1, lets you add up to three questions of your own, such as "Did you go outside today?"
+Instead of typing, you answer with a small construction game, such as tapping a brick to fill a gap in a wall. Each finished check-in adds a house to your seven-day neighborhood. NeuroNook Plus lets you add up to three questions of your own, such as "Did you go outside today?"
 
 {% import "screenshot.njk" as screenshot %}
 {% call screenshot.trigger("calendar-current", "post-screenshot") %}

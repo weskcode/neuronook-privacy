@@ -3,7 +3,7 @@ title: "Private Mood Tracker, No Account: How to Check Any App"
 seoTitle: "Private Mood Tracker, No Account: How to Check"
 description: What "no account" tells you about a mood tracker, what it leaves out, and how to check any app yourself with airplane mode and its privacy label.
 date: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-24
 keywords: private mood tracker no account, private mood journal, mood tracker without login, offline mood journal, mood app privacy, App Store privacy label, NeuroNook
 ct: note-no-account
 ---
@@ -63,14 +63,14 @@ Then look for a way to delete everything. In an app with no account, deleting th
 - **Account:** there is none. You open the app and start a check-in.
 - **Where entries live:** your check-ins, scores and notes are stored on your device. There is no NeuroNook server for your journal, so I cannot read it and I cannot restore it.
 - **Offline:** check-ins, notes, the Calendar and exports are built to work without a connection. Airplane mode is a good way to confirm that on your own phone.
-- **Export:** you can save your entries to a file.
+- **Export:** you can save your entries as CSV, JSON or PDF.
 - **Ads and analytics:** the app has no ads and no analytics SDK of its own.
 
-Version 1.1 is not on the App Store yet. It adds optional features that use outside services:
+Three parts of the app use outside services:
 
-- **Live Weather** sends a rounded location to Apple's weather service.
-- **iCloud Backup** saves a copy of your journal to your own private iCloud.
-- **NeuroNook Plus** purchases go through Apple and a service called RevenueCat. RevenueCat receives a random install ID, basic details such as your device model and app version, your IP address, and your purchase history. It does not receive your journal.
+- **Live Weather**, an optional Plus feature, sends a rounded location to Apple's weather service.
+- **iCloud Backup**, also optional with Plus, saves a copy of your journal to your own private iCloud.
+- **NeuroNook Plus** purchases go through Apple and a service called RevenueCat. RevenueCat receives a random install ID, basic details such as your device model and app version, your IP address, and your purchase history. It does not receive your journal. The app can contact RevenueCat when you open it, even if you never subscribe.
 
 The [privacy policy](/privacy/) has the full list.
 

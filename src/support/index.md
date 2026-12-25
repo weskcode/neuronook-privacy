@@ -3,7 +3,7 @@ layout: page.njk
 title: Support
 seoTitle: NeuroNook Support for iPhone and iPad
 description: Get help with the NeuroNook mood journal app. Email us about a problem, a bug or a privacy question, and see what to include so we can help.
-updated: 2026-12-10
+updated: 2026-12-24
 ct: support
 ---
 
@@ -24,7 +24,7 @@ Email [support@neuronook.app](mailto:support@neuronook.app) for help, bugs or pr
 
 ## Subscriptions and refunds
 
-NeuroNook Plus comes with version 1.1. Apple handles the billing for App Store subscriptions. You can [cancel a subscription](https://support.apple.com/118428) in your Apple Account settings, and you can [ask Apple for a refund](https://support.apple.com/118223).
+NeuroNook Plus is an optional subscription. Apple handles the billing. You can [cancel a subscription](https://support.apple.com/118428) in your Apple Account settings, and you can [ask Apple for a refund](https://support.apple.com/118223).
 
 ## Privacy
 

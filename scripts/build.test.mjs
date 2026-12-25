@@ -117,8 +117,8 @@ test('a full build keeps only the current versioned files', () => {
   assert(!existsSync(path.join('_site', first)));
 });
 
-test('check-site rejects protocol-relative addresses and inline styles', () => {
-  for (const name of ['src', 'functions', 'scripts', 'legacy', 'support', '_layouts', 'index.md', '_config.yml', 'package.json', 'eleventy.config.js']) {
+test('check-site rejects protocol-relative addresses, inline styles and old app facts', () => {
+  for (const name of ['src', 'functions', 'scripts', 'legacy', 'support', '_layouts', 'index.md', '_config.yml', 'package.json', 'eleventy.config.js', 'LICENSE']) {
     cpSync(path.join(repo, name), name, { recursive: true });
   }
   const node = (...args) => spawnSync(process.execPath, args, { encoding: 'utf8' });
@@ -134,7 +134,21 @@ test('check-site rejects protocol-relative addresses and inline styles', () => {
     [html.replace(' 480w, /assets/', ' 480w, //assets/'), /non-local srcset \/\/assets/],
     [html.replace('<img src="/assets/', '<img src="//assets/'), /non-local link \/\/assets/],
     [html.replace('<main ', '<main style="color:red" '), /inline style attribute/],
+    [html.replace('</main>', 'Needs iOS&nbsp;18.2 or later.</main>'), /"iOS 18\.2" does not match minimumOS/],
+    [html.replace('</main>', 'Plus costs $3.99 a month.</main>'), /"\$3\.99 a month" does not match the Plus prices/],
+    [html.replace('</main>', 'Plus costs $4.99 a year.</main>'), /"\$4\.99 a year" does not match the Plus prices/],
+    [html.replace('</main>', 'Plus costs $3.99 per month.</main>'), /"\$3\.99 per month" does not match the Plus prices/],
+    ...['The app is in English.', 'The app is only in English, for now.', 'Available in English only.', 'English only.'].map(text => [html.replace('</main>', `${text}</main>`), /language list does not match app\.json/]),
+    [html.replace('</main>', 'In English, Spanish and Japanese.</main>'), /language list does not match app\.json/],
+    [html.replace('</main>', 'NeuroNook: Mood Journal</main>'), /old App Store name/],
+    [html.replace('</main>', 'Plus adds 27 more mini-games.</main>'), /"27 more mini-games" does not match miniGames/],
+    [html.replace('</main>', 'It has 12 free mini-games.</main>'), /"12 free mini-games" does not match miniGames/],
+    [html.replace('</main>', 'Coming in version 1.1.</main>'), /without a version number/],
+    [html.replace('</main>', 'Open **Settings**.</main>'), /raw Markdown bold marks/],
+    [html.replace('</main>', 'Email weskcode@duck.com.</main>'), /old contact email/],
   ];
+  writeFileSync(page, html.replace('</main>', 'Plus costs $4.99 per month or $34.99/year.</main>'));
+  assert.equal(check().status, 0, check().stderr);
   for (const [broken, message] of cases) {
     assert.notEqual(broken, html);
     writeFileSync(page, broken);
