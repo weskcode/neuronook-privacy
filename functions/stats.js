@@ -1,4 +1,5 @@
 import homeTest from '../src/_data/homeTest.js';
+import { exportAds, handleAdsPost, renderAds } from './_lib/ads-admin.js';
 import { exportListCsv, handleAdminPost, loadEmailSummary, renderEmailPanel } from './_lib/email-admin.js';
 import { hasValidSecret, isSameOriginPost } from './_lib/email-token.js';
 import { SECURITY_HEADERS } from './_lib/request.js';
@@ -10,6 +11,9 @@ const RANGES = { 7: '7 days', 28: '28 days', 90: '90 days', all: 'All time' };
 const number = new Intl.NumberFormat('en');
 const percent = (part, whole) => whole ? `${(part / whole * 100).toFixed(1)}%` : '–';
 const escape = text => String(text).replace(/[&<>"']/g, char => `&#${char.charCodeAt(0)};`);
+
+const viewNav = current => `<nav aria-label="Dashboard">${[['website', '/stats', 'Website'], ['ads', '/stats?view=ads', 'Ads']].map(([key, href, label]) => `<a href="${href}"${key === current ? ' aria-current="page"' : ''}>${label}</a>`).join('')}</nav>`;
+const isAdsView = request => new URL(request.url).searchParams.get('view') === 'ads';
 
 const bar = (part, whole, label) =>
   `<svg class="bar" role="img" aria-label="${escape(label)}" height="10"><title>${escape(label)}</title><rect class="track" width="100%" height="10" rx="4"/><rect class="fill" width="${whole ? Math.max(part / whole * 100, part ? 1 : 0).toFixed(2) : 0}%" height="10" rx="4"/></svg>`;
@@ -80,7 +84,11 @@ table{width:100%;border-collapse:collapse}th,td{padding:6px 0 6px 10px;text-alig
 .admin-drawer{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}.admin-drawer summary{cursor:pointer;font-weight:600}
 .admin-form{display:grid;gap:12px;margin-top:12px;max-width:640px}.admin-form label{display:grid;gap:4px;font-size:13px}.admin-form input[type=text],.admin-form input[type=email],.admin-form select,.admin-form textarea{padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--page);color:var(--ink);font:inherit}
 .admin-form .check-row{display:flex;align-items:flex-start;gap:8px}.admin-form button{justify-self:start;padding:9px 18px;border:0;border-radius:99px;background:var(--ink);color:var(--page);font-family:inherit;font-size:14px;font-weight:600;line-height:1.2;cursor:pointer}.admin-form button:disabled{opacity:.5;cursor:not-allowed}
-@media (max-width:640px){thead td,.chart{display:none}}
+.mark{fill:var(--ink)}.sub{display:block;margin:2px 0 0}.next{margin-top:22px}section ul{margin:10px 0 0;padding-left:20px}section li{margin:0 0 8px;overflow-wrap:anywhere}
+.tasks{list-style:none;padding:0!important}.tasks li{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:8px 0;border-top:1px solid var(--line);margin:0}.tasks .admin-form{flex:none;margin:0}
+.admin-form fieldset{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;min-width:0;margin:0;padding:10px 12px 12px;border:1px solid var(--line);border-radius:10px}.admin-form legend{font-size:13px;font-weight:600}.admin-form input,.admin-form select,.admin-form textarea{min-width:0;max-width:100%}
+.admin-form :focus-visible,summary:focus-visible{outline:3px solid var(--fill);outline-offset:2px}
+@media (max-width:640px){thead td,.chart{display:none}.admin-form fieldset{grid-template-columns:repeat(2,minmax(0,1fr))}.ads th:last-child,.ads td:last-child{display:none}}
 `;
 
 function render({ rows, daily, testRows, range, from, today, emailSummary, canSend, notice }) {
@@ -99,7 +107,7 @@ function render({ rows, daily, testRows, range, from, today, emailSummary, canSe
     .map(([value, label]) => `<div><b>${value}</b><span>${label}</span></div>`).join('');
 
   return `<main>
-<header><h1>NeuroNook website</h1><p>These are page views, not people: one person who opens three pages adds three. People who ask not to be tracked, and known bots, are left out. A tap opens the App Store. It does not prove an install.</p></header>
+<header><h1>NeuroNook website</h1><p>These are page views, not people: one person who opens three pages adds three. People who ask not to be tracked, and known bots, are left out. A tap opens the App Store. It does not prove an install.</p>${viewNav('website')}</header>
 ${renderEmailPanel(emailSummary, { canSend, notice })}
 ${testPanel(testRows, today)}
 <header><nav aria-label="Time range">${Object.entries(RANGES).map(([key, label]) => `<a href="/stats?days=${key}"${key === range ? ' aria-current="page"' : ''}>${label}</a>`).join('')}</nav></header>
@@ -112,15 +120,23 @@ ${table('Devices', '', 'views', renamed('device', name => name[0].toUpperCase() 
 </main>`;
 }
 
+const pageHeaders = nonce => ({
+  ...SECURITY_HEADERS,
+  'Content-Security-Policy': `default-src 'none'; style-src 'nonce-${nonce}'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'`,
+  'Content-Type': 'text/html; charset=utf-8',
+  'Cache-Control': 'no-store',
+  'X-Robots-Tag': 'noindex',
+});
+
+async function renderAdsResponse({ request, env, status = 200, notice = '' }) {
+  const nonce = crypto.randomUUID();
+  const page = await renderAds({ request, env, notice, nav: viewNav('ads') });
+  return new Response(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>NeuroNook ads</title><style nonce="${nonce}">${STYLE}</style></head><body>${page.body}</body></html>`, { status: status === 200 ? page.status : status, headers: pageHeaders(nonce) });
+}
+
 async function renderStatsResponse({ request, env, status = 200, notice = '' }) {
   const nonce = crypto.randomUUID();
-  const headers = {
-    ...SECURITY_HEADERS,
-    'Content-Security-Policy': `default-src 'none'; style-src 'nonce-${nonce}'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'`,
-    'Content-Type': 'text/html; charset=utf-8',
-    'Cache-Control': 'no-store',
-    'X-Robots-Tag': 'noindex',
-  };
+  const headers = pageHeaders(nonce);
   if (!env.STATS_DB) {
     if (notice) {
       return new Response(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>NeuroNook email lists</title><style nonce="${nonce}">${STYLE}</style></head><body><main><header><h1>NeuroNook email lists</h1></header><section class="wide"><p class="notice">${escape(notice)}</p><p><a class="pill" href="/stats">Back to dashboard</a></p></section></main></body></html>`, { status, headers });
@@ -172,6 +188,8 @@ export async function onRequestGet({ request, env }) {
   };
   if (!await isStatsOwner(request, env)) return new Response('Not found.', { status: 404, headers: deniedHeaders });
 
+  if (isAdsView(request)) return new URL(request.url).searchParams.has('export') ? exportAds(env.ADS_DB) : renderAdsResponse({ request, env });
+
   const exportList = new URL(request.url).searchParams.get('export');
   if (exportList) return exportListCsv(env.EMAIL_DB, exportList);
 
@@ -188,6 +206,8 @@ export async function onRequestPost({ request, env }) {
   };
   if (!await isStatsOwner(request, env)) return new Response('Not found.', { status: 404, headers: deniedHeaders });
   if (!isSameOriginPost(request)) return new Response('Forbidden.', { status: 403, headers: deniedHeaders });
+
+  if (isAdsView(request)) return renderAdsResponse({ request, env, ...await handleAdsPost({ request, env }) });
 
   const { status, notice } = await handleAdminPost({ request, env });
   return renderStatsResponse({ request, env, status, notice });
