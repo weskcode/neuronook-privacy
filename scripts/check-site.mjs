@@ -101,6 +101,7 @@ for (const file of [...pages, ...variants]) {
   assert(!/gmail\.com/i.test(html), `${file}: private contact address`);
   // The app repository generates the changelog text, which names old versions on purpose.
   checkAppFacts(file, file === 'changelog/index.html' ? html.replace(/<main[\s\S]*<\/main>/, '') : html);
+  assert(!/\*\*[^*<>\n]+\*\*/.test(html), `${file}: raw Markdown bold marks`);
   const storeLinks = [...html.matchAll(/href="(https:\/\/apps\.apple\.com\/[^"]*id6745560129[^"]*)"/g)].map(match => match[1].replaceAll('&amp;', '&'));
   const [campaign, ...extraCampaigns] = new Set(storeLinks.map(link => new URL(link).searchParams.get('ct')));
   assert(/^[a-z0-9-]{1,30}$/.test(campaign || '') && !extraCampaigns.length, `${file}: App Store links need one campaign name per page`);

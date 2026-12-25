@@ -17,6 +17,7 @@ One line per change: what changed, the query it aims at, and the result when the
 | 2026-12-11 | Cookieless visit counter and hourly homepage rotation | none | | |
 | 2026-12-11 | App privacy policy points to the Website privacy page | none | | |
 | 2026-12-24 | App facts match version 1.1, with one facts file and a check | brand queries | | |
+| 2026-12-24 | About page says Wesley designed and built NeuroNook alone | who made NeuroNook | | |
 
 ## Rank checks
 

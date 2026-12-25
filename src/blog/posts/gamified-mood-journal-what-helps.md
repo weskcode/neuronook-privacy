@@ -51,7 +51,7 @@ The store screenshots may not answer all five. Try the app for three days, skip 
 [NeuroNook](/) asks nine short questions a day, and you answer each one with a small construction game. When you finish, a new house joins your street, which holds seven days.
 
 - Every finished check-in adds a house. The house follows your answers, so on a hard day it may look like it still needs work. You lose nothing for it.
-- There is no streak counter, and a missed day does not knock anything down.
+- There is no streak counter, and a missed day does not take away a house you built.
 - There are no ads and no coin shop.
 - The note at the end is optional.
 - You choose whether the app sends reminders, and when.
