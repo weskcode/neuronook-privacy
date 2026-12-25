@@ -6,6 +6,10 @@ date: 2026-11-13
 updated: 2026-12-24
 keywords: ADHD YouTube channels, autism YouTube channels, ADHD podcasts, neurodivergent resources, AuDHD creators, NeuroNook
 ct: note-channels
+related:
+  - why-blank-page-journals-fail-adhd
+  - apps-for-adhd-mood-check-ins
+  - mood-tracking-when-you-cannot-name-the-feeling
 ---
 
 Finding clear, practical, and neurodiversity-affirming information online can take a lot of sifting. Whether you are newly exploring ADHD, autism, or AuDHD—or just looking for everyday strategies that respect how your brain works—these creators, podcasts, and resources are a solid place to start.

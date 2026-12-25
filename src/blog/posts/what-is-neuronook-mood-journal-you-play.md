@@ -1,11 +1,15 @@
 ---
 title: "What Is NeuroNook? A Mood Journal You Play on iPhone and iPad"
 seoTitle: "What Is NeuroNook? The Mood Journal You Play"
-description: NeuroNook is a private mood journal for iPhone and iPad. Answer nine short questions a day with small construction games, and watch a street of houses grow.
+description: NeuroNook is a private mood journal for iPhone and iPad. Answer nine short questions a day with small construction games, and build a street of houses.
 date: 2026-11-15
 updated: 2026-12-24
 keywords: NeuroNook, NeuroNook app, NeuroNook Mood Journal, what is NeuroNook, mood journal iPhone, daily check-in app, private mood journal
 ct: note-what-is
+related:
+  - gamified-mood-journal-what-helps
+  - private-mood-tracker-no-account
+  - mood-tracker-widget-iphone
 ---
 
 NeuroNook is a daily check-in journal for iPhone and iPad. You answer nine questions with small construction games, and each finished check-in adds a house to your street.
@@ -40,7 +44,7 @@ NeuroNook Plus is an optional subscription. In the United States it costs {{ app
 
 ## Privacy
 
-You do not need an account. Your journal is stored on your device, and NeuroNook has no ads. Two optional Plus features send something off the device. Live Weather sends a rounded location to Apple to fetch the weather. iCloud backup copies your journal to your own private iCloud. Apple and a service called RevenueCat handle Plus subscriptions. The app can contact RevenueCat when you open it, even if you never subscribe. RevenueCat never receives your journal. The [privacy policy](/privacy/) has the full list.
+You do not need an account. Your journal is stored on your device, and NeuroNook has no ads. Two optional Plus features send something off the device. Live Weather sends a rounded location to Apple to fetch the weather. iCloud backup copies your journal to your own private iCloud. Apple and a service called RevenueCat handle Plus subscriptions. The app can contact RevenueCat when you open it, even if you never subscribe. RevenueCat never receives your journal. The [privacy policy](/privacy/) has the full list, and you can [test any journal app's privacy yourself](/blog/private-mood-tracker-no-account/).
 
 ## Apps with similar names
 

@@ -27,11 +27,11 @@ eleventyExcludeFromCollections: true
 
 ## Key Pages
 - [Home]({{ site.url }}/): Overview, mini-game showcase, and App Store download.
-- [A Mood Journal for ADHD and Neurodivergent Minds]({{ site.url }}/adhd/): Why low-friction, no-blank-page check-ins fit ADHD workflows.
+- [An ADHD Mood Tracker You Play Instead of Write]({{ site.url }}/adhd/): Why low-friction, no-blank-page check-ins fit ADHD workflows.
 - [About NeuroNook & Wesley Keetch]({{ site.url }}/about/): Story, creator profile, and app disambiguation.
 - [FAQ]({{ site.url }}/faq/): Common questions on ADHD fit, privacy, pricing, and devices.
 - [Email Updates & Android Waitlist]({{ site.url }}/updates/): Sign up for the Android launch waitlist or occasional iOS release updates.
-- [Notes]({{ site.url }}/blog/): Articles on ADHD-friendly apps, blank-page journaling, and neurodivergent resources.
+- [Notes]({{ site.url }}/blog/): Guides on ADHD-friendly journaling, mood check-ins, widgets, spreadsheets, and journal privacy.
 {%- for post in collections.posts %}
 - [{{ post.data.title | safe }}]({{ site.url }}{{ post.url }}): {{ post.data.description | safe }}
 {%- endfor %}

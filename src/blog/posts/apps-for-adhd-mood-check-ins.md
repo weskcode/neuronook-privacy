@@ -4,8 +4,12 @@ seoTitle: Best ADHD Apps When You Keep Quitting Journals
 description: A practical guide to choosing an ADHD-friendly mood check-in or journaling app when blank pages, long forms, and rigid streaks keep making you quit.
 date: 2026-11-11
 updated: 2026-12-10
-keywords: best journal app for ADHD, apps for ADHD, ADHD mood tracker, best ADHD apps iPhone, daily check-in app ADHD, NeuroNook
+keywords: best journal app for ADHD, apps for ADHD, best ADHD apps iPhone, daily check-in app ADHD, NeuroNook
 ct: note-adhd-apps
+related:
+  - why-blank-page-journals-fail-adhd
+  - self-care-apps-without-streaks
+  - private-mood-tracker-no-account
 ---
 
 If you have ADHD and a graveyard of half-used journaling apps on your phone, you are not undisciplined—most trackers were simply designed around steady executive function and long written entries.

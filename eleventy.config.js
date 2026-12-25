@@ -131,8 +131,15 @@ export default function (eleventyConfig) {
 
   eleventyConfig.addFilter('asset', versionAsset);
 
-  // The three notes after this one, then around to the first, so every note gets links.
-  eleventyConfig.addFilter('readNext', (posts, url) => {
+  // The notes named in `related`, or the three notes after this one, so every note gets links.
+  eleventyConfig.addFilter('readNext', (posts, url, related) => {
+    if (related) {
+      return related.map(slug => {
+        const post = posts.find(item => item.fileSlug === slug);
+        if (!post || post.url === url) throw new Error(`${url}: \`related\` needs the file name of another note, got: ${slug}`);
+        return post;
+      });
+    }
     const here = posts.findIndex(post => post.url === url);
     return [1, 2, 3].map(step => posts[(here + step) % posts.length]);
   });

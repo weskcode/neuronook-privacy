@@ -20,14 +20,19 @@ Two pages must not chase the same query.
 | Page | Main query | Winnability |
 | --- | --- | --- |
 | `/` | private mood journal app for iPhone | 3 |
-| `/adhd/` | mood journal for ADHD | 3 |
-| `/blog/private-mood-tracker-no-account/` | private mood tracker no account; journal app that works offline | 4 |
-| `/blog/gamified-mood-journal-what-helps/` | gamified mood tracker; cozy mood tracker | 4 |
-| `/blog/mood-tracking-when-you-cannot-name-the-feeling/` | mood tracker for autism or alexithymia | 3 |
+| `/adhd/` | ADHD mood tracker | 3 |
+| `/blog/private-mood-tracker-no-account/` | offline journal app; journal app without AI; private mood tracker no account | 4 |
+| `/blog/gamified-mood-journal-what-helps/` | gamified journal app | 4 |
+| `/blog/self-care-apps-without-streaks/` | cozy self care app; self care app without streaks | 4 |
+| `/blog/log-state-of-mind-iphone/` | how to log state of mind on iPhone; export state of mind | 4 |
+| `/blog/mood-tracker-widget-iphone/` | mood tracker widget iPhone | 3 |
+| `/blog/google-sheets-mood-tracker/` | mood tracker spreadsheet; Google Sheets mood tracker | 3 |
+| `/blog/get-back-into-journaling/` | how to get back into journaling | 3 |
+| `/blog/mood-tracking-when-you-cannot-name-the-feeling/` | autism mood tracker; alexithymia app | 3 |
 | `/blog/apps-for-adhd-mood-check-ins/` | best journal app for ADHD | 3 |
 | `/blog/start-a-mood-journal-when-you-hate-writing/` | how to start a mood journal if you hate writing | 3 |
 | `/blog/daily-check-in-questions-to-ask-yourself/` | daily self check-in questions | 3 |
-| `/blog/why-blank-page-journals-fail-adhd/` | why can't I journal with ADHD | 3 |
+| `/blog/why-blank-page-journals-fail-adhd/` | how to journal with ADHD | 3 |
 | `/blog/what-is-neuronook-mood-journal-you-play/` | NeuroNook app | brand |
 | `/faq/`, `/about/`, `/privacy/`, `/support/`, `/changelog/` | brand questions only | brand |
 | `/blog/top-youtube-channels-and-podcasts-for-adhd-and-autism/` | ADHD YouTube channels and podcasts | 2 |
@@ -70,7 +75,7 @@ Keep the TXT record. Google checks it again from time to time.
 2. Run the App Store rank script in the market database (`scripts/fetch_search_rank.py`) and save the dated result there.
 3. Compare App Store campaign downloads by page.
 4. Add one line to `docs/seo-changelog.md`, even if the line says that nothing moved.
-5. Change at most one thing per page, then wait four weeks. Otherwise you cannot tell what worked.
+5. Change at most one thing per page, then wait four weeks. Otherwise you cannot tell what worked. The limit is per page, so several pages can change in the same week.
 
 Judge the new guides after about three months. A new page on a small site is slow to settle.
 
@@ -81,7 +86,7 @@ The site describes the version that is live on the App Store. On release day:
 1. Check the minimum iOS version, languages and prices on the App Store page.
 2. Update `src/_data/app.json`.
 3. Run `npm run build` and `npm run check`. The check stops at the first page with an old fact. Fix that page and run it again until it passes.
-4. Reread these pages by hand, because the check cannot judge features: `src/faq.md`, `src/adhd.md`, `src/llms.njk`, and the notes `what-is-neuronook-mood-journal-you-play.md`, `private-mood-tracker-no-account.md` and `gamified-mood-journal-what-helps.md`. The last one lists things that the app does not have.
+4. Reread these pages by hand, because the check cannot judge features: `src/faq.md`, `src/adhd.md`, `src/llms.njk`, and the notes `what-is-neuronook-mood-journal-you-play.md`, `private-mood-tracker-no-account.md`, `gamified-mood-journal-what-helps.md`, `mood-tracker-widget-iphone.md`, `self-care-apps-without-streaks.md`, `google-sheets-mood-tracker.md`, `log-state-of-mind-iphone.md`, `get-back-into-journaling.md` and `why-blank-page-journals-fail-adhd.md`. The gamified journal note lists things that the app does not have.
 5. Sync the changelog from the app repository.
 
 ## Not planned

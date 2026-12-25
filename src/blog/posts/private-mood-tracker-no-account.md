@@ -1,22 +1,34 @@
 ---
-title: "Private Mood Tracker, No Account: How to Check Any App"
-seoTitle: "Private Mood Tracker, No Account: How to Check"
-description: What "no account" tells you about a mood tracker, what it leaves out, and how to check any app yourself with airplane mode and its privacy label.
+title: "How to Choose an Offline Journal App With No Account and No Cloud AI"
+seoTitle: "Offline Journal App: No Account, No Cloud AI"
+description: Want an offline journal app? Test any app yourself with airplane mode, the App Store privacy label, an export, and one question about AI.
 date: 2026-12-10
 updated: 2026-12-24
-keywords: private mood tracker no account, private mood journal, mood tracker without login, offline mood journal, mood app privacy, App Store privacy label, NeuroNook
+keywords: offline journal app, journal app without ai, private mood tracker no account, journal app no account, offline mood journal, mood app privacy, App Store privacy label, NeuroNook
 ct: note-no-account
+related:
+  - gamified-mood-journal-what-helps
+  - google-sheets-mood-tracker
+  - what-is-neuronook-mood-journal-you-play
 ---
 
-A mood journal holds things you might not tell anyone. It is fair to ask where those entries go before you write the first one. "No account needed" is a good sign, and it answers only part of that question.
+An offline journal app should pass one simple test. Turn on airplane mode, write an entry, close the app, and open it again. If your entry is still there, the app can save your words without a server.
 
-This note covers what the phrase means and how to check the rest yourself. You do not need any technical skill.
+That test is quick, but it does not tell you everything. An app can work offline and still send data later. It can also pass your notes to an AI service when you reconnect. This guide gives you the checks that cover those gaps.
 
-## What "no account" tells you
+I make a journal app called NeuroNook, so I have a stake in this. Please run the same checks on mine.
 
-With no account, the app never asks for your email address or a password. There is no login to leak, and no profile with your name on it.
+## The airplane-mode test
 
-It does not tell you whether the app sends data somewhere. An app with no login can still contain an analytics tool or an ad network, and those can use an identifier for your phone in place of your name. So treat "no account" as the first check, then do the next ones.
+This takes a few minutes and works on any app that lets you start without a login.
+
+1. Install the app and finish its setup.
+2. Turn on airplane mode, and check that Wi-Fi is off too.
+3. Open the app and make an entry.
+4. Close the app fully and open it again.
+5. Find the entry you made, then look at an older one.
+
+If everything works, the app does not need a server for its daily use. If you see a login screen, a spinner or an error, it does. The test has a limit. An app can work offline and still send data later, when you are connected again, so read the label as well.
 
 ## Three places your entries can live
 
@@ -26,16 +38,20 @@ It does not tell you whether the app sends data somewhere. An app with no login 
 
 Each one has a cost. If syncing matters most to you, a server may be worth it. If you want the fewest people involved, stay with the first two.
 
-## The airplane-mode test
+## What "no account" tells you
 
-This takes a few minutes and works on any app.
+With no account, the app never asks for your email address or a password. There is no login to leak, and no profile with your name on it.
 
-1. Install the app and finish its setup.
-2. Turn on airplane mode, and check that Wi-Fi is off too.
-3. Close the app fully and open it again.
-4. Make an entry, then look at an older one.
+It does not tell you whether the app sends data somewhere. An app with no login can still contain an analytics tool or an ad network, and those can use an identifier for your phone in place of your name. So treat "no account" as one check of several.
 
-If everything works, the app does not need a server for its daily use. If you see a login screen, a spinner or an error, it does. The test has a limit. An app can work offline and still send data later, when you are connected again, so read the label as well.
+## Does the app use AI on your words?
+
+Some journal apps offer summaries, chat or prompts written by AI. That is a choice, and it helps to know where the work happens:
+
+- **On your phone.** Your text stays on the device while it is processed. This can work in airplane mode.
+- **On a server.** Your text leaves the phone. The company that runs the AI model may be a different one from the company that made the app.
+
+To find out, search the privacy policy for "AI", "model" and "third party". Then turn on airplane mode and try the feature. If it stops working, it probably needs a server. If the policy does not say, ask the developer one question: "Does the text of my entries ever leave my phone?"
 
 ## How to read the App Store privacy label
 
@@ -50,7 +66,7 @@ Two details help here. Apple says [the label is reported by the developer](https
 
 After that, open the privacy policy and search it for "share", "partners" and "analytics". A clear policy names the companies involved.
 
-## Can you leave?
+## Can you leave with your entries?
 
 Before you put a month of entries into an app, look for an export button. A file you can open without the app, such as JSON, CSV or PDF, means your entries still belong to you if the app closes or you change your mind.
 
@@ -63,6 +79,7 @@ Then look for a way to delete everything. In an app with no account, deleting th
 - **Account:** there is none. You open the app and start a check-in.
 - **Where entries live:** your check-ins, scores and notes are stored on your device. There is no NeuroNook server for your journal, so I cannot read it and I cannot restore it.
 - **Offline:** check-ins, notes, the Calendar and exports are built to work without a connection. Airplane mode is a good way to confirm that on your own phone.
+- **AI:** no cloud AI reads your journal. The app uses a language tool built into your iPhone to judge the tone of notes in some languages, so it can suggest something to read. That runs on the device.
 - **Export:** you can save your entries as CSV, JSON or PDF.
 - **Ads and analytics:** the app has no ads and no analytics SDK of its own.
 
@@ -76,8 +93,11 @@ The [privacy policy](/privacy/) has the full list.
 
 ## Short answers
 
-**Is a mood tracker with no account always private?**
-No. It removes one common source of data, which is your login. Check the privacy label and the policy for the rest.
+**Does "offline" mean private?**
+Not by itself. It means the app can work without a connection. Check the privacy label and the policy to see what it sends when you are online.
+
+**Can the developer read my journal?**
+If your entries sit on the company's server, it may be able to, unless they are encrypted so that only you hold the key. If they stay on your phone, the developer has no copy.
 
 **What happens if I lose my phone?**
 If the entries were only on that phone, they are lost unless it was backed up. Export a copy now and then if you would miss them.
