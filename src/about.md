@@ -18,6 +18,24 @@ Traditional mood trackers and journaling apps often fail right when you need the
 
 NeuroNook replaces the blank page with nine short questions about sleep, stress, mood, motivation, social connection, and energy. You answer each one with a small construction game. Finishing a check-in builds a house on a seven-day neighborhood street, and your entries are stored on your device.
 
+You can read [what a check-in looks like](/blog/what-is-neuronook-mood-journal-you-play/), see [why it suits people with ADHD](/adhd/), or check [what leaves your device](/privacy/).
+
+## Facts for writers and reviewers
+
+| Fact | Detail |
+| --- | --- |
+| App Store name | {{ app.storeName }} |
+| What it is | A daily mood check-in journal. You answer nine short questions with small construction games. |
+| Made by | Wesley Keetch, alone, in New York City |
+| Devices | iPhone and iPad, iOS {{ app.minimumOS }} or iPadOS {{ app.minimumOS }} or later |
+| Languages | {% for language in app.languages %}{{ "and " if loop.last }}{{ language.name }}{{ ", " if not loop.last }}{% endfor %} |
+| Price | Free to download. Plus is {{ app.plus.monthly }} a month or {{ app.plus.yearly }} a year in the United States. |
+| Free part | Daily check-ins with {{ app.miniGames.free }} mini-games, notes, Calendar, exports and reminders |
+| Account and ads | None |
+| Questions | [{{ site.email }}](mailto:{{ site.email }}) |
+
+NeuroNook is for self-reflection. It is not a medical device, so please do not describe it as a treatment.
+
 ## About Wesley Keetch (`weskcode`)
 
 **Wesley Keetch** (also known online as **Wes Keetch** or **`weskcode`**) is an independent iOS, macOS, and desktop software developer based in New York City. Alongside **NeuroNook**, Wesley's indie and open-source projects focus on calm, privacy-respecting tools and ADHD-friendly workflows—including **Nudge** (a full-screen hyperfocus break reminder app), **CheatSheet** (a native Swift developer notes app), **RHOIDS** (a privacy-first toilet health timer), **SunHat**, and **Words of Winter**.

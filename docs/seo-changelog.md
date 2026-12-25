@@ -17,6 +17,19 @@ One line per change: what changed, the query it aims at, and the result when the
 | 2026-12-11 | Cookieless visit counter and hourly homepage rotation | none | | |
 | 2026-12-11 | App privacy policy points to the Website privacy page | none | | |
 | 2026-12-24 | App facts match version 1.1, with one facts file and a check | brand queries | | |
+| 2026-12-24 | `/adhd/` rewritten as a mood tracker page, with a missed-day section and short answers | ADHD mood tracker | | |
+| 2026-12-24 | Private tracker guide rewritten around the offline test and AI; same address | offline journal app | | |
+| 2026-12-24 | Gamified guide: four game types, streaks and short answers; same address | gamified journal app | | |
+| 2026-12-24 | Blank-page note rewritten as a how-to; same address | how to journal with ADHD | | |
+| 2026-12-24 | Feeling-names guide: new title, an entry to copy and an app checklist | autism mood tracker | | |
+| 2026-12-24 | Check-in questions: a section on bringing a summary to therapy | daily check-in questions | | |
+| 2026-12-24 | New guide: self care apps without streaks | cozy self care app | | |
+| 2026-12-24 | New guide: log and export State of Mind | how to log state of mind on iPhone | | |
+| 2026-12-24 | New guide: mood tracker widgets | mood tracker widget iPhone | | |
+| 2026-12-24 | New guide and free `.xlsx` template | mood tracker spreadsheet | | |
+| 2026-12-24 | New guide: get back into journaling | how to get back into journaling | | |
+| 2026-12-24 | `/about/` facts table for writers, with links to the main pages | brand queries | | |
+| 2026-12-24 | "Read next" follows the topic (`related` in the front matter), and notes show their updated date | all notes | | |
 | 2026-12-24 | About page says Wesley designed and built NeuroNook alone | who made NeuroNook | | |
 
 ## Rank checks

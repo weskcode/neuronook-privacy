@@ -6,6 +6,10 @@ date: 2026-11-15
 updated: 2026-12-24
 keywords: how to start a mood journal, mood journal without writing, journaling without writing, mood tracker for people who hate journaling, easy mood journal, NeuroNook
 ct: note-no-writing
+related:
+  - why-blank-page-journals-fail-adhd
+  - get-back-into-journaling
+  - google-sheets-mood-tracker
 ---
 
 Many mood journals ask for a paragraph a day. If writing feels like a chore, that is the first thing you will drop. A mood journal does not need sentences. It needs the same small record, made on most days.
@@ -16,7 +20,7 @@ Below are five ways to keep going with almost no writing, and a plan for the fir
 
 ## 1. One number a day
 
-Pick a scale, such as 1 to 5, and rate your day. Write the number in a notes app or on a paper calendar. Keep the meaning fixed: 1 is low and 5 is high, every day. After a few weeks you can look back and see which days were high and which were low.
+Pick a scale, such as 1 to 5, and rate your day. Write the number in a notes app or on a paper calendar. Keep the meaning fixed: 1 is low and 5 is high, every day. After a few weeks you can look back and see which days were high and which were low. If you like a computer, use this [free Google Sheets mood tracker](/blog/google-sheets-mood-tracker/).
 
 ## 2. One word a day
 
@@ -50,7 +54,7 @@ After the week, keep the method if it felt easy. If it did not, try another one 
 
 Pick one method and use it for two weeks before you change it. Changing methods every few days makes the records hard to compare.
 
-Tie the check-in to something you already do, such as brushing your teeth or plugging in your phone. If you miss a day, skip it and carry on. A gap in the record is fine.
+Tie the check-in to something you already do, such as brushing your teeth or plugging in your phone. If you miss a day, skip it and carry on. A gap in the record is fine. After a longer break, here is [how to get back into journaling](/blog/get-back-into-journaling/).
 
 Look back once a week. Read the numbers or words, and notice what repeats.
 

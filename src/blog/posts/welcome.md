@@ -6,6 +6,10 @@ date: 2026-10-29
 updated: 2026-12-24
 keywords: NeuroNook, NeuroNook app, Wesley Keetch, weskcode, mood journal iPhone, private wellness journal, daily check-in app
 ct: note-welcome
+related:
+  - what-is-neuronook-mood-journal-you-play
+  - start-a-mood-journal-when-you-hate-writing
+  - daily-check-in-questions-to-ask-yourself
 ---
 
 Most mood journals fail for a simple reason: they ask you to start from nothing on the exact days when you have the least energy to spare.

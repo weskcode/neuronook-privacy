@@ -21,6 +21,11 @@ const postPages = [
   'blog/private-mood-tracker-no-account/index.html',
   'blog/mood-tracking-when-you-cannot-name-the-feeling/index.html',
   'blog/gamified-mood-journal-what-helps/index.html',
+  'blog/self-care-apps-without-streaks/index.html',
+  'blog/log-state-of-mind-iphone/index.html',
+  'blog/mood-tracker-widget-iphone/index.html',
+  'blog/google-sheets-mood-tracker/index.html',
+  'blog/get-back-into-journaling/index.html',
 ];
 const pages = [
   'index.html',
@@ -221,6 +226,11 @@ for (const route of [
   '/blog/private-mood-tracker-no-account/',
   '/blog/mood-tracking-when-you-cannot-name-the-feeling/',
   '/blog/gamified-mood-journal-what-helps/',
+  '/blog/self-care-apps-without-streaks/',
+  '/blog/log-state-of-mind-iphone/',
+  '/blog/mood-tracker-widget-iphone/',
+  '/blog/google-sheets-mood-tracker/',
+  '/blog/get-back-into-journaling/',
   '/changelog/',
 ]) {
   assert(sitemap.includes(`https://neuronook.app${route}</loc><lastmod>`), `sitemap missing route or lastmod: ${route}`);

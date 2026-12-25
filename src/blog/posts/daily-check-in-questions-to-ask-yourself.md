@@ -1,11 +1,15 @@
 ---
 title: "25 Daily Check-In Questions to Ask Yourself (Sleep, Stress, Mood and More)"
 seoTitle: 25 Daily Check-In Questions to Ask Yourself
-description: 25 short daily check-in questions on sleep, stress, mood, motivation, social connection and energy, with a six-question version for busy days.
+description: 25 short daily check in questions on sleep, stress, mood and energy. Includes a six-question version, and a one-page summary to take to therapy.
 date: 2026-11-15
 updated: 2026-12-24
 keywords: daily check-in questions, self check-in questions, daily self check-in, mood check-in questions, journal questions, daily reflection questions, NeuroNook
 ct: note-questions
+related:
+  - mood-tracking-when-you-cannot-name-the-feeling
+  - log-state-of-mind-iphone
+  - google-sheets-mood-tracker
 ---
 
 A daily check-in is a short set of questions you ask yourself at about the same time each day. The questions below cover six areas: sleep, stress, mood, motivation, social connection and energy. Pick a few, or use all 25.
@@ -80,6 +84,22 @@ On a busy day, use one question from each area:
 You do not need all 25 every day. Keep the six questions from the short version as your daily set, and add others when you want more detail.
 
 Keep the same scale each time. If 1 means "low" and 5 means "high" today, it must mean the same next week. That way you can compare days later.
+
+## Bringing your check-ins to therapy
+
+If you see a therapist or a doctor, your check-ins can help you remember the weeks between visits. Bring a short summary and not the whole log.
+
+The evening before, look back and write down:
+
+1. The hardest day, and what was going on.
+2. The best day, and what was different.
+3. One thing that came up more than twice.
+4. Anything that changed, such as sleep, work or medicine.
+5. The one thing you most want to talk about.
+
+Put number 5 at the top. Visits go fast, and the thing you came for is easy to leave until the last few minutes.
+
+These questions are for your own notes. They are not a screening test, and your numbers are not a diagnosis. If you use the Health app on iPhone, here is how to [log your state of mind and get it back out](/blog/log-state-of-mind-iphone/). If you prefer a sheet, there is a [free mood tracker for Google Sheets](/blog/google-sheets-mood-tracker/).
 
 ## Turning the questions into a game
 

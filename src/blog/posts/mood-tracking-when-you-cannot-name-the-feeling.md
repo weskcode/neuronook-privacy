@@ -1,16 +1,20 @@
 ---
-title: "Mood Tracking When You Can't Name the Feeling"
-seoTitle: "Mood Tracking When You Can't Name the Feeling"
-description: How to track your mood when "how do you feel?" gets no answer. Body-first notes, simple choices, and a weekly look back, with sources on alexithymia.
+title: "Autism Mood Tracker Ideas for When You Can't Name the Feeling"
+seoTitle: "Autism Mood Tracker: When You Can't Name the Feeling"
+description: How autistic adults, and anyone else, can track mood when "how do you feel?" gets no answer. Facts, body notes, simple choices and an entry to copy.
 date: 2026-12-10
-updated: 2026-12-10
-keywords: alexithymia mood tracker, autism mood tracker, hard to name feelings, emotional check in app neurodivergent, mood journal for autistic adults, NeuroNook
+updated: 2026-12-24
+keywords: autism mood tracker, alexithymia app, alexithymia mood tracker, hard to name feelings, emotional check in app neurodivergent, mood journal for autistic adults, NeuroNook
 ct: note-name-feelings
+related:
+  - daily-check-in-questions-to-ask-yourself
+  - log-state-of-mind-iphone
+  - start-a-mood-journal-when-you-hate-writing
 ---
 
 Most mood trackers open with "How do you feel?" For some people the true answer is "I don't know." Something is going on, and no word for it turns up.
 
-You can still keep a useful record. You need questions that have an answer.
+You can still keep a useful record. Track facts about your day, note what your body is doing, or pick from a few choices. The feeling word can come later, or not at all.
 
 ## This has a name
 
@@ -40,7 +44,7 @@ Write down where something is and what it is doing. Leave the meaning out.
 - "Legs restless, could not sit through the film."
 - "Heavy arms, slow on the stairs."
 
-Body notes do not suit everyone. Some people find body signals as hard to read as feelings, and research disagrees about why. One [2016 study](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4962768/) linked alexithymia with less accurate body sensing, and a [later study](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6089261/) found no such link. If this section gives you nothing, use the facts about your day.
+Body notes do not suit everyone. Some people find body signals as hard to read as feelings, and research disagrees about why. One [2016 study](https://pmc.ncbi.nlm.nih.gov/articles/PMC4962768/) linked alexithymia with less accurate body sensing, and a [later study](https://pmc.ncbi.nlm.nih.gov/articles/PMC6089261/) found no such link. If this section gives you nothing, use the facts about your day.
 
 ## Choose instead of describe
 
@@ -52,6 +56,28 @@ Picking from a few options is less work than finding a word. Here are some ways 
 - **A color or a shape.** Pick what fits. You can leave the reason blank.
 
 "Not sure" is a valid entry as well. A week of "not sure" next to short sleep is still something you can see.
+
+## An entry you can copy
+
+This takes about a minute. Copy it into a notes app or onto paper, and circle or type one answer for each line:
+
+- **Sleep:** less than usual / about the same / more
+- **Food:** at normal times / late / skipped
+- **People:** too much / fine / too little
+- **Noise and light:** easy / hard to take
+- **Body:** one place and one word, or "nothing"
+- **Energy:** 1 2 3 4 5
+- **Compared with yesterday:** worse / same / better
+
+If the same choice is right every day, change the line. A question that never changes its answer tells you nothing.
+
+## What to look for in an app
+
+- **You can answer without typing a feeling.** Sliders, taps and scales count.
+- **"Not sure" or skip is allowed.** You should not have to invent an answer to finish.
+- **The questions are the same each day.** You know what is coming, and you can compare days.
+- **Sound and motion can be turned down.** Look for these settings before you start.
+- **You can export your entries.** Then you can bring them to an appointment.
 
 ## Look back after a week
 
@@ -74,5 +100,6 @@ I make [NeuroNook](/adhd/), a mood journal for iPhone and iPad. It asks nine sho
 ## Keep reading
 
 - [25 daily check-in questions](/blog/daily-check-in-questions-to-ask-yourself/), sorted by area
+- [How to log State of Mind on iPhone](/blog/log-state-of-mind-iphone/), which uses a slider before any words
 - [How to start a mood journal when you hate writing](/blog/start-a-mood-journal-when-you-hate-writing/)
-- [How to check any mood app's privacy](/blog/private-mood-tracker-no-account/)
+- [How to choose an offline journal app](/blog/private-mood-tracker-no-account/)

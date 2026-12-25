@@ -39,6 +39,8 @@ ct: faq
 </section>
 {% endfor %}
 
+To check any app's privacy yourself, use the guide to [offline journal apps](/blog/private-mood-tracker-no-account/).
+
 Still have a question? Visit [Support](/support/) or learn more [about NeuroNook and Wesley Keetch](/about/).
 
 <p><a class="store-link" href="{{ ct | storeLink }}"><img src="{{ '/assets/app-store-badge.svg' | asset }}" width="180" height="60" alt="Download NeuroNook on the App Store" loading="lazy" decoding="async"></a></p>
