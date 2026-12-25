@@ -12,6 +12,7 @@ export const isDay = value => typeof value === 'string' && /^\d{4}-\d\d-\d\d$/.t
 const isAmount = value => Number.isFinite(value) && value >= 0 && value <= 1e9;
 const isCount = value => Number.isSafeInteger(value) && value >= 0;
 const isMoment = value => typeof value === 'string' && MOMENT.test(value) && isDay(value.slice(0, 10)) && !Number.isNaN(Date.parse(value));
+const EARLY_MS = 5 * 60000;
 const isMissing = value => value === undefined || value === null || value === '';
 
 const text = (max = 600) => [value => typeof value === 'string' && value.trim() !== '' && value.length <= max, `text of 1 to ${max} characters`];
@@ -52,7 +53,7 @@ const LISTS = {
 };
 
 function rowsOf(plan, name) {
-  need(Array.isArray(plan[name]) && plan[name].length <= 1000, `"${name}" must be a list of at most 1,000 rows.`);
+  need(Array.isArray(plan[name]) && plan[name].length <= 3000, `"${name}" must be a list of at most 3,000 rows.`);
   return plan[name];
 }
 
@@ -73,12 +74,13 @@ function cleanCampaign(row) {
   return kept;
 }
 
-function cleanReadings(rows, campaigns) {
+function cleanReadings(rows, campaigns, now) {
   const names = new Map(campaigns.map(row => [row.id, row.name]));
   const readings = rows.map(row => {
     const kept = pick(row, {
       at: moment, campaign: text(60), spend: amount, views: count, taps: count, source: text(), read_by: maybe(text(60)), label: maybe(text(60)),
     }, 'A reading');
+    need(Date.parse(kept.at) <= now.getTime() + EARLY_MS, `The ${kept.campaign} reading at ${kept.at} is in the future.`);
     need(names.has(kept.campaign), `A reading names an unknown campaign: ${kept.campaign}.`);
     need(row.downloads === null || isCount(row.downloads), `The ${kept.campaign} reading needs a whole number of downloads, or null when they are not shown yet.`);
     return { ...kept, downloads: row.downloads };
@@ -98,7 +100,7 @@ function cleanReadings(rows, campaigns) {
   return readings;
 }
 
-export function cleanPlan(plan) {
+export function cleanPlan(plan, now = new Date()) {
   need(plan && typeof plan === 'object' && !Array.isArray(plan), 'A plan must be one JSON object.');
   need(plan.version === 1, 'The plan version must be 1.');
   const kept = {
@@ -115,7 +117,7 @@ export function cleanPlan(plan) {
   need([kept.money.stop_at, kept.money.watch_at].every(value => value === undefined || value <= kept.money.cap), 'The stop and watch amounts must not pass the limit.');
   kept.campaigns = rowsOf(plan, 'campaigns').map(cleanCampaign);
   unique(kept.campaigns, 'campaigns');
-  kept.readings = cleanReadings(rowsOf(plan, 'readings'), kept.campaigns);
+  kept.readings = cleanReadings(rowsOf(plan, 'readings'), kept.campaigns, now);
   kept.tasks = rowsOf(plan, 'tasks').map(row => ({
     ...pick(row, { id: text(60), title: text(), owner: oneOf(...OWNERS), status: oneOf('open', 'done'), note: maybe(text(1000)) }, `Task ${row?.id ?? ''}`.trim()),
     date: isMissing(row.date) ? '' : pick(row, { date: day }, `Task ${row.id}`).date,
@@ -129,18 +131,58 @@ export function latestReadings(plan) {
   return new Map(plan.readings.map(row => [row.campaign, row]));
 }
 
-export function mergePlan(stored, incoming) {
-  const readingKey = row => `${row.campaign} ${Date.parse(row.at)}`;
+const TOTALS = ['spend', 'views', 'taps', 'downloads'];
+const follows = (before, after) => ['spend', 'views', 'taps'].every(name => after[name] >= before[name]) &&
+  (before.downloads === null || (after.downloads !== null && after.downloads >= before.downloads));
+
+// Both lists are in time order, so each stored reading needs a check against its two neighbours in the file only.
+function compareReadings(stored, incoming) {
+  const files = new Map();
+  for (const row of incoming.readings) {
+    if (!files.has(row.campaign)) files.set(row.campaign, []);
+    files.get(row.campaign).push({ row, time: Date.parse(row.at) });
+  }
+  const places = new Map();
+  const only = [];
+  const clashes = [];
+  for (const row of stored.readings) {
+    const file = files.get(row.campaign) || [];
+    const time = Date.parse(row.at);
+    let place = places.get(row.campaign) || 0;
+    while (place < file.length && file[place].time < time) place += 1;
+    places.set(row.campaign, place);
+    const next = file[place];
+    if (next?.time === time) {
+      if (TOTALS.some(name => next.row[name] !== row[name])) clashes.push(row);
+    } else if ((place && !follows(file[place - 1].row, row)) || (next && !follows(row, next.row))) {
+      clashes.push(row);
+    } else {
+      only.push(row);
+    }
+  }
+  return { only, clashes };
+}
+
+const missingFrom = (rows, others) => {
+  const ids = new Set(others.map(row => row.id));
+  return rows.filter(row => !ids.has(row.id));
+};
+
+// The file wins where both have a value. planDifferences lists each such case first, and the owner must accept it.
+export function mergePlan(stored, incoming, now) {
+  const readings = compareReadings(stored, incoming).only;
+  const withReadings = new Set(readings.map(row => row.campaign));
   const decisionKey = row => `${row.date} ${row.text}`;
-  const newReadings = new Set(incoming.readings.map(readingKey));
   const newDecisions = new Set(incoming.decisions.map(decisionKey));
-  const done = new Set(stored.tasks.filter(row => row.status === 'done').map(row => row.id));
+  const done = stored.tasks.filter(row => row.status === 'done');
+  const doneIds = new Set(done.map(row => row.id));
   return cleanPlan({
     ...incoming,
-    readings: [...incoming.readings, ...stored.readings.filter(row => !newReadings.has(readingKey(row)))],
+    campaigns: [...incoming.campaigns, ...missingFrom(stored.campaigns, incoming.campaigns).filter(row => row.status === 'ended' || withReadings.has(row.id)).map(row => ({ ...row, status: 'ended' }))],
+    readings: [...incoming.readings, ...readings],
     decisions: [...incoming.decisions, ...stored.decisions.filter(row => !newDecisions.has(decisionKey(row)))].sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : 0),
-    tasks: incoming.tasks.map(row => done.has(row.id) ? { ...row, status: 'done' } : row),
-  });
+    tasks: [...incoming.tasks.map(row => doneIds.has(row.id) ? { ...row, status: 'done' } : row), ...missingFrom(done, incoming.tasks)],
+  }, now);
 }
 
 export function planDifferences(stored, incoming) {
@@ -148,14 +190,23 @@ export function planDifferences(stored, incoming) {
   const compare = (label, before, after) => { if (before !== after) found.push(`${label}: ${before ?? 'none'} here, ${after ?? 'none'} in the file`); };
   if (incoming.updated < stored.updated) found.push(`${stored.name} was updated ${stored.updated} here, ${incoming.updated} in the file`);
   compare(`${stored.name} state`, stored.state, incoming.state);
-  for (const key of ['cap', 'stop_at', 'watch_at']) compare(`${stored.name} ${key}`, stored.money[key], incoming.money[key]);
+  for (const [key, label] of [['cap', 'limit'], ['stop_at', 'stop amount'], ['watch_at', 'watch amount'], ['approval', 'approval']]) compare(`${stored.name} ${label}`, stored.money[key], incoming.money[key]);
+  for (const [key, label] of [['from', 'first day'], ['to', 'last day']]) compare(`${stored.name} ${label}`, stored.window[key], incoming.window[key]);
   const next = new Map(incoming.campaigns.map(row => [row.id, row]));
   for (const row of stored.campaigns) {
     const after = next.get(row.id);
-    if (!after) { found.push(`${row.name} is not in the file`); continue; }
-    compare(`${row.name} status`, row.status, after.status);
-    compare(`${row.name} daily budget`, row.daily, after.daily);
-    compare(`${row.name} total budget`, row.cap, after.cap);
+    if (!after) {
+      if (row.status !== 'ended') found.push(`${row.name} is not in the file`);
+      continue;
+    }
+    for (const [key, label] of [['status', 'status'], ['daily', 'daily budget'], ['cap', 'total budget'], ['starts', 'start'], ['ends', 'end'], ['pause_after_taps', 'taps before a pause']]) compare(`${row.name} ${label}`, row[key], after[key]);
+    for (const [key, label] of [['after_spend', 'spending before the stop rule'], ['max_cost', 'most for each download']]) compare(`${row.name} ${label}`, row.stop?.[key], after.stop?.[key]);
   }
+  for (const row of missingFrom(incoming.campaigns, stored.campaigns)) {
+    const budgets = [row.daily !== undefined && `${row.daily} a day`, row.cap !== undefined && `${row.cap} in total`].filter(Boolean).join(', ');
+    found.push(`${row.name} is new in the file: ${row.status}, ${budgets || 'no budget'}`);
+  }
+  for (const row of compareReadings(stored, incoming).clashes) found.push(`the ${next.get(row.campaign)?.name ?? row.campaign} reading at ${row.at} does not agree with the file`);
+  for (const row of missingFrom(stored.tasks, incoming.tasks)) if (row.status === 'open') found.push(`the open task "${row.title}" is not in the file`);
   return found;
 }

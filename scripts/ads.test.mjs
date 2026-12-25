@@ -60,7 +60,8 @@ const post = (entries, headers = {}, url = ADS) => new Request(url, {
   headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'Sec-Fetch-Site': 'same-origin', Origin: 'https://neuronook.app', ...headers },
   body: new URLSearchParams(entries).toString(),
 });
-const send = (db, entries, now = NOW) => handleAdsPost({ request: post(entries), env: { ADS_DB: db }, now });
+const seenIn = db => Object.entries(Object.fromEntries(db.versions().map(row => [row.channel, row.version]))).map(pair => pair.join(':')).join(',');
+const send = (db, entries, now = NOW) => handleAdsPost({ request: post({ seen: seenIn(db), ...entries }), env: { ADS_DB: db }, now });
 const load = (db, value = plan(), extra = {}) => send(db, { action: 'import', plans: JSON.stringify(value), ...extra });
 const show = async db => (await renderAds({ request: new Request(ADS), env: { ADS_DB: db }, nav: '' })).body;
 const last = db => db.versions().at(-1).plan;
@@ -88,7 +89,7 @@ test('only the signed-in owner can read, export or change the ads', async t => {
     assert.equal(denied.status, 404);
     assert.equal(await denied.text(), 'Not found.');
   }
-  const note = { action: 'note', channel: 'apple', note: 'Hello' };
+  const note = { action: 'note', channel: 'apple', note: 'Hello', seen: 'apple:1' };
   assert.equal((await onRequestPost({ request: post(note), env: all })).status, 404);
   assert.equal((await onRequestPost({ request: post(note, { ...headers, 'Sec-Fetch-Site': 'cross-site', Origin: 'https://evil.example' }), env: all })).status, 403);
   assert.equal(db.versions().length, 1);
@@ -126,7 +127,7 @@ test('the ads page explains a missing or broken database and never sends its for
   assert.equal((await exportAds(broken)).status, 503);
 
   const emails = { prepare: t.mock.fn() };
-  const wrong = await onRequestPost({ request: post({ action: 'delete', email: 'person@example.com', channel: 'apple' }, headers), env: { ...env, EMAIL_DB: emails, ADS_DB: database() } });
+  const wrong = await onRequestPost({ request: post({ action: 'delete', email: 'person@example.com', channel: 'apple', seen: '' }, headers), env: { ...env, EMAIL_DB: emails, ADS_DB: database() } });
   assert.equal(wrong.status, 400);
   assert.equal(emails.prepare.mock.callCount(), 0);
 });
@@ -161,12 +162,13 @@ test('one bad plan stops the whole import', async () => {
     JSON.stringify(plan({ readings: [{ ...plan().readings[0], spend: '3' }] })),
     JSON.stringify(plan({ readings: [{ ...plan().readings[0], downloads: undefined }] })),
     JSON.stringify(plan({ readings: [{ ...plan().readings[0], at: '2026-01-02T10:00' }] })),
+    JSON.stringify(plan({ readings: [{ ...plan().readings[0], at: timeAt(1) }] })),
     JSON.stringify({ channels: [plan(), plan()] }),
     JSON.stringify({ channels: [plan(), plan({ channel: 'meta', tasks: null })] }),
   ];
   for (const plans of bad) assert.equal((await send(db, { action: 'import', plans })).status, 400, plans.slice(0, 80));
   assert.equal(db.versions().length, 0);
-  assert.equal((await send(db, { action: 'import', plans: 'x'.repeat(300000) })).status, 413);
+  assert.equal((await send(db, { action: 'import', plans: 'x'.repeat(4200000) })).status, 413);
 });
 
 test('unknown fields are left out and text from a plan cannot become HTML', async () => {
@@ -199,8 +201,9 @@ test('one form saves running totals for several campaigns', async () => {
   assert.match(one.at, /\+00:00$/);
   assert.equal(last(db).updated, dayAt(0));
 
-  const again = await send(db, { action: 'reading', channel: 'apple', 'spend:one': '4.5', 'views:one': '1200', 'taps:one': '9', 'downloads:one': '2' }, new Date(NOW.getTime() + 60000));
-  assert.match(again.notice, /Nothing changed/);
+  const again = await send(db, { action: 'reading', channel: 'apple', seen: 'apple:1', 'spend:one': '4.5', 'views:one': '1200', 'taps:one': '9', 'downloads:one': '2' }, new Date(NOW.getTime() + 6 * DAY));
+  assert.equal(again.status, 409);
+  assert.match(again.notice, /older copy of the page, so it saved nothing/);
 
   const later = new Date(NOW.getTime() + 3600000);
   const refuse = async (entries, reason) => {
@@ -229,6 +232,11 @@ test('the page says what needs attention', async () => {
     [{ readings: [] }, /no new reading for 6 days/],
     [{ tasks: [{ ...plan().tasks[0], date: dayAt(-2) }] }, /Late since/],
     [{ campaigns: [{ ...plan().campaigns[0], ends: dayAt(-2) }] }, /still marked as running/],
+    [{ campaigns: [{ ...plan().campaigns[0], ends: dayAt(-2), cap: 10 }], readings: [{ ...plan().readings[0], spend: 25, at: timeAt(-5) }] }, /still marked as running[\s\S]*reaches its total budget of \$10\.00[\s\S]*no new reading for 5 days/],
+    [{ campaigns: ['a', 'b', 'c'].map(id => ({ id, name: id, status: 'paused' })), readings: [['a', 0.01], ['b', 32.12], ['c', 7.87]].map(([campaign, spend]) => ({ ...plan().readings[0], campaign, spend })) }, /Spending is \$40\.00\. The stop amount is \$40\.00/],
+    [{ money: { currency: 'USD', cap: 0, approval: 'approved' } }, /That reaches the limit of \$0\.00/],
+    [{ money: { currency: 'USD', cap: 50, approval: 'not_approved' } }, /not approved, but spending is \$3\.00/],
+    [{ money: { currency: 'USD', cap: 50, approval: 'not_approved' }, readings: [] }, /not approved, but a campaign is marked as running/],
   ];
   for (const [changes, expected] of cases) {
     const db = database();
@@ -240,6 +248,12 @@ test('the page says what needs attention', async () => {
   const fine = database();
   await load(fine, plan({ readings: [{ ...plan().readings[0], spend: 12, downloads: 6 }] }));
   assert.match(await show(fine), /Nothing needs attention now[\s\S]*Inside the limit of \$2\.00/);
+  const exact = database();
+  await load(exact, plan({ campaigns: [{ ...plan().campaigns[0], stop: { after_spend: 1, max_cost: 1.15 } }], readings: [{ ...plan().readings[0], spend: 3.45, downloads: 3 }] }));
+  assert.match(await show(exact), /Inside the limit of \$1\.15/);
+  const waiting = database();
+  await load(waiting, plan({ resume_when: 'The owner approves it.' }));
+  assert.match(await show(waiting), /Starts when: The owner approves it\./);
   const unknown = database();
   await load(unknown, plan({ readings: [{ ...plan().readings[0], taps: 12, downloads: null }] }));
   assert.match(await show(unknown), /Nothing needs attention now/);
@@ -305,6 +319,77 @@ test('an import keeps work done on the page and asks before it changes budgets o
   assert.equal(now.tasks[0].status, 'done');
   assert.ok(now.decisions.some(row => row.text.startsWith('Recorded a change')));
   assert.match((await load(db, plan({ updated: dayAt(-30) }))).notice, /was updated/);
+});
+
+test('an import lists every guard and campaign that it changes before it saves', async () => {
+  const db = database();
+  await load(db);
+  const [one, two] = plan().campaigns;
+  const { stop, pause_after_taps: taps, ...loose } = one;
+  const refuse = async (changes, ...expected) => {
+    const result = await load(db, plan(changes));
+    assert.equal(result.status, 400);
+    for (const text of expected) assert.ok(result.notice.includes(text), `${text} in: ${result.notice}`);
+  };
+  await refuse({ campaigns: [loose, two] }, 'Campaign One taps before a pause: 10 here, none in the file', 'Campaign One spending before the stop rule: 10 here, none', 'Campaign One most for each download: 2 here, none');
+  await refuse({ campaigns: [{ ...one, starts: dayAt(-5), ends: dayAt(200) }, two] }, 'Campaign One start:', 'Campaign One end:');
+  await refuse({ campaigns: [one, two, { ...one, id: 'three', name: 'Campaign Three', daily: 99 }] }, 'Campaign Three is new in the file: running, 99 a day');
+  await refuse({ money: { ...plan().money, approval: 'not_approved' } }, 'approval: approved here, not_approved in the file');
+  await refuse({ window: { from: dayAt(-6), to: dayAt(90) } }, 'Example channel last day:');
+  await refuse({ tasks: [] }, 'the open task "Read the numbers" is not in the file');
+  await refuse({ readings: [{ ...plan().readings[0], spend: 1 }] }, 'the Campaign One reading at', 'does not agree with the file');
+  assert.equal(db.versions().length, 1);
+});
+
+test('an accepted import keeps page readings and finished tasks, also for a campaign that left the file', async () => {
+  const db = database();
+  await load(db);
+  await send(db, { action: 'task', channel: 'apple', task: 'check' });
+  const [, two] = plan().campaigns;
+  const smaller = plan({ campaigns: [two], readings: [], tasks: [], updated: dayAt(0) });
+  assert.match((await load(db, smaller)).notice, /Campaign One is not in the file/);
+  assert.equal((await load(db, smaller, { replace: 'yes' })).status, 200);
+  assert.deepEqual(last(db).campaigns.map(row => [row.id, row.status]), [['two', 'paused'], ['one', 'ended']]);
+  assert.equal(last(db).readings.length, 1);
+  assert.deepEqual(last(db).tasks.map(row => row.status), ['done']);
+  assert.match((await load(db, smaller)).notice, /Nothing changed/);
+
+  assert.match(await show(db), /name="spend:one"/);
+  assert.equal((await send(db, { action: 'reading', channel: 'apple', 'spend:one': '3.5', 'views:one': '110', 'taps:one': '4' })).status, 200);
+  assert.match(await show(db), /\$3\.50 of \$50\.00 spent/);
+});
+
+test('the file can correct a page reading that does not fit, but only when the owner accepts it', async () => {
+  const db = database();
+  await load(db);
+  await send(db, { action: 'reading', channel: 'apple', 'spend:one': '4', 'views:one': '120', 'taps:one': '5' });
+  const file = plan({ updated: dayAt(0), readings: [{ ...plan().readings[0], downloads: 1 }] });
+  assert.match((await load(db, file)).notice, /does not agree with the file/);
+  assert.equal((await load(db, file, { replace: 'yes' })).status, 200);
+  assert.deepEqual(last(db).readings.map(row => row.downloads), [1]);
+  assert.equal(db.versions()[1].plan.readings.length, 2);
+});
+
+test('a form from an older page saves nothing', async () => {
+  const db = database();
+  await load(db);
+  const page = await show(db);
+  const forms = page.match(/<form [^>]*>[\s\S]*?<\/form>/g);
+  assert.equal(forms.length, 5);
+  for (const form of forms) assert.match(form, /name="seen" value="apple:1"/);
+  assert.equal((await send(db, { action: 'note', channel: 'apple', note: 'First' })).status, 200);
+  for (const entries of [{ action: 'restore', channel: 'apple', version: '1' }, { action: 'campaign', channel: 'apple', campaign: 'one', status: 'paused' }, { action: 'import', plans: JSON.stringify(plan()), replace: 'yes' }]) {
+    assert.equal((await send(db, { ...entries, seen: 'apple:1' })).status, 409);
+  }
+  assert.equal(db.versions().length, 2);
+});
+
+test('a long history still fits in an import', async () => {
+  const db = database();
+  const readings = Array.from({ length: 2500 }, (_, n) => ({ ...plan().readings[0], at: new Date(NOW.getTime() - (2500 - n) * 3600000).toISOString(), spend: n / 100, source: 'Typed on the page', read_by: 'wes', label: 'measured' }));
+  await load(db, plan({ readings, updated: dayAt(0) }));
+  const file = await (await exportAds(db)).text();
+  assert.match((await send(db, { action: 'import', plans: file })).notice, /Nothing changed/);
 });
 
 test('an earlier version can be restored and nothing is lost', async () => {

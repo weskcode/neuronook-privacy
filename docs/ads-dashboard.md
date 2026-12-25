@@ -22,11 +22,20 @@ The plan holds campaigns, budgets, stop rules, readings, tasks, notes and links.
 | Import the plan | Adds a plan from the market research dashboard. |
 | Download the ads plan (JSON) | Saves all channels in the same format. |
 
-An import keeps the readings, notes and finished tasks that are already on the page. If the file has a different limit, budget or status, the page saves nothing and lists the differences. Tick the box to accept the values from the file.
+An import keeps the readings, notes and finished tasks that are already on the page. The page saves nothing and lists the differences if the file does one of these:
+
+- It changes a limit, an approval, a date, a status, a budget or a stop rule.
+- It adds or removes a campaign, or removes an open task.
+- It has a reading that does not agree with a reading on the page.
+
+Tick the box to accept the file. A campaign that is not in the file, but has readings, then stays on the page as ended. The version before the import stays in the list, so you can restore it.
+
+Each form works only for the version that it was made from. If you refresh after a save, or use an old tab, the page saves nothing and shows the current plan.
 
 **Needs attention now** lists these cases:
 
 - Spending reached the watch amount, the stop amount or the limit.
+- Money that is not approved is spent, or a campaign is marked as running with it.
 - A running campaign used its total budget.
 - A running campaign is over its limit for each download, or has many taps and no downloads.
 - A running campaign has no new reading for more than 4 days, or its end date passed.

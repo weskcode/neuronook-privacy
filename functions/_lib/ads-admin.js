@@ -2,10 +2,9 @@ import { CAMPAIGN_STATES, CHANNELS, PlanError, cleanPlan, latestReadings, mergeP
 import { readBoundedForm } from './email-token.js';
 import { SECURITY_HEADERS } from './request.js';
 
-const MAX_ADS_BYTES = 262144;
+const MAX_ADS_BYTES = 4 * 1024 * 1024;
 const SHOWN_VERSIONS = 20;
 const STALE_DAYS = 4;
-const REPEAT_MS = 10 * 60000;
 const PAGE = '/stats?view=ads';
 const OWNER_NAMES = { wes: 'You', agent: 'Agent' };
 const STATE_NAMES = { running: 'Running', hold: 'On hold', draft: 'Draft', waiting: 'Waiting', ended: 'Ended', paused: 'Paused' };
@@ -15,6 +14,9 @@ const escape = value => String(value).replace(/[&<>"']/g, char => `&#${char.char
 const dayNames = new Intl.DateTimeFormat('en', { timeZone: 'UTC', month: 'short', day: 'numeric' });
 const showDay = value => dayNames.format(Date.parse(value)).replace(' ', '\u00a0');
 const sum = (rows, name) => rows.reduce((total, row) => total + row[name], 0);
+const cents = value => Math.round(value * 100);
+const spentIn = rows => rows.reduce((total, row) => total + cents(row.spend), 0) / 100;
+const seenIn = saved => saved.map(one => `${one.plan.channel}:${one.version}`).join(',');
 const plural = (count, word) => `${number.format(count)} ${word}${count === 1 ? '' : 's'}`;
 
 function dayIn(zone, time = Date.now()) {
@@ -46,7 +48,6 @@ function amountFrom(value, label, whole) {
 }
 
 function addReadings(plan, form, now) {
-  const last = latestReadings(plan);
   const added = [];
   for (const { id, name } of plan.campaigns) {
     const typed = Object.fromEntries(['spend', 'views', 'taps', 'downloads'].map(field => [field, String(form.get(`${field}:${id}`) || '').trim()]));
@@ -62,12 +63,7 @@ function addReadings(plan, form, now) {
     });
   }
   if (!added.length) throw new PlanError('Type the numbers for at least one campaign.');
-  const fresh = added.filter(row => {
-    const before = last.get(row.campaign);
-    return !(before && now - Date.parse(before.at) < REPEAT_MS && ['spend', 'views', 'taps', 'downloads'].every(field => before[field] === row[field]));
-  });
-  if (!fresh.length) return null;
-  return { plan: { ...plan, readings: [...plan.readings, ...fresh] }, change: `Added ${plural(fresh.length, 'reading')}` };
+  return { plan: { ...plan, readings: [...plan.readings, ...added] }, change: `Added ${plural(added.length, 'reading')}` };
 }
 
 function changeCampaign(plan, form, today) {
@@ -104,40 +100,38 @@ function addNote(plan, form, today) {
   return { plan: { ...plan, decisions: [...plan.decisions, { date: today, text: note, by: 'wes' }] }, change: 'Added a note' };
 }
 
-function importPlans(saved, form) {
+function importPlans(saved, form, now) {
   let pasted;
   try { pasted = JSON.parse(String(form.get('plans') || '')); } catch { throw new PlanError('That is not complete JSON. Copy the whole ads plan again.'); }
-  const incoming = (Array.isArray(pasted?.channels) ? pasted.channels : [pasted]).map(cleanPlan);
+  const incoming = (Array.isArray(pasted?.channels) ? pasted.channels : [pasted]).map(plan => cleanPlan(plan, now));
   if (!incoming.length) throw new PlanError('The file holds no plan.');
   if (new Set(incoming.map(plan => plan.channel)).size !== incoming.length) throw new PlanError('The file holds the same channel two times.');
-  const differences = [];
-  const saves = [];
-  for (const plan of incoming) {
-    const now = saved.find(one => one.plan.channel === plan.channel);
-    if (now) differences.push(...planDifferences(now.plan, plan));
-    const merged = now ? mergePlan(now.plan, plan) : plan;
-    if (now && JSON.stringify(merged) === JSON.stringify(now.plan)) continue;
-    saves.push({ plan: merged, version: (now?.version || 0) + 1, change: 'Imported a plan' });
-  }
+  const pairs = incoming.map(plan => ({ plan, old: saved.find(one => one.plan.channel === plan.channel) }));
+  const differences = pairs.flatMap(({ plan, old }) => old ? planDifferences(old.plan, plan) : []);
   if (differences.length && form.get('replace') !== 'yes') {
     throw new PlanError(`Nothing was saved. The file changes these values: ${differences.join('; ')}. If the file is right, tick the box and import it again.`);
   }
-  return saves;
+  return pairs
+    .map(({ plan, old }) => ({ old, plan: old ? mergePlan(old.plan, plan, now) : plan, version: (old?.version || 0) + 1, change: 'Imported a plan' }))
+    .filter(({ old, plan }) => !old || JSON.stringify(plan) !== JSON.stringify(old.plan));
 }
 
 export async function handleAdsPost({ request, env, now = new Date() }) {
   if (!env.ADS_DB) return { status: 503, notice: 'ADS_DB is not bound.' };
   const { form, error } = await readBoundedForm(request, MAX_ADS_BYTES);
-  if (error === 'too_large') return { status: 413, notice: 'That is too large. The limit is 256 KB.' };
+  if (error === 'too_large') return { status: 413, notice: 'That is too large. The limit is 4 MB.' };
   if (error || !form) return { status: 400, notice: 'Could not read form data.' };
 
   const today = dayIn(request.cf?.timezone, now);
   const action = String(form.get('action') || '');
   try {
     const saved = await loadAds(env.ADS_DB);
+    if (String(form.get('seen') ?? '') !== seenIn(saved)) {
+      return { status: 409, notice: 'This form came from an older copy of the page, so it saved nothing. The page below is current. If you sent the form two times, the first one is saved.' };
+    }
     let saves;
     if (action === 'import') {
-      saves = importPlans(saved, form);
+      saves = importPlans(saved, form, now);
     } else {
       const edits = { reading: addReadings, campaign: changeCampaign, task: setTask, note: addNote };
       const target = saved.find(one => one.plan.channel === form.get('channel'));
@@ -156,7 +150,7 @@ export async function handleAdsPost({ request, env, now = new Date() }) {
       } else {
         return { status: 400, notice: 'Unknown action.' };
       }
-      saves = edit ? [{ plan: cleanPlan(edit.plan), version: target.version + 1, change: edit.change }] : [];
+      saves = edit ? [{ plan: cleanPlan(edit.plan, now), version: target.version + 1, change: edit.change }] : [];
     }
     if (!saves.length) return { status: 200, notice: 'Nothing changed. This was already saved.' };
     await env.ADS_DB.batch(saves.map(one => saveStatement(env.ADS_DB, one, now.toISOString())));
@@ -174,7 +168,7 @@ export async function exportAds(db) {
   if (!db) return new Response('ADS_DB is not bound.', { status: 503, headers });
   try {
     const channels = (await loadAds(db)).map(one => one.plan);
-    return new Response(`${JSON.stringify({ channels }, null, 2)}\n`, {
+    return new Response(`${JSON.stringify({ channels })}\n`, {
       headers: { ...headers, 'Content-Type': 'application/json; charset=utf-8', 'Content-Disposition': 'attachment; filename="neuronook-ads-plan.json"' },
     });
   } catch (error) {
@@ -193,22 +187,23 @@ function judgeCampaign(campaign, reading) {
   const { after_spend: after, max_cost: most } = campaign.stop;
   if (reading.spend < after) return { note: `Too early to judge: ${dollars.format(reading.spend)} of ${dollars.format(after)}.` };
   if (reading.downloads === null) return { note: 'The downloads are not shown yet, so the cost is not known.' };
-  if (reading.downloads && reading.spend / reading.downloads <= most) return { note: `Inside the limit of ${dollars.format(most)} for each download.` };
+  if (reading.downloads && cents(reading.spend) <= reading.downloads * cents(most)) return { note: `Inside the limit of ${dollars.format(most)} for each download.` };
   return { act: true, note: `Over the limit of ${dollars.format(most)} for each download.` };
 }
 
 function alertsFor(plan, last, today, zone) {
   const alerts = [];
-  const spent = sum([...last.values()], 'spend');
+  const spent = spentIn([...last.values()]);
   const running = plan.campaigns.filter(row => row.status === 'running');
-  const { cap, stop_at: stop, watch_at: watch } = plan.money;
+  const { cap, stop_at: stop, watch_at: watch, approval } = plan.money;
+  if (approval !== 'approved' && (spent || running.length)) alerts.push(`This money is not approved, but ${spent ? `spending is ${dollars.format(spent)}` : 'a campaign is marked as running'}.`);
   if (stop !== undefined && spent >= stop) alerts.push(`Spending is ${dollars.format(spent)}. The stop amount is ${dollars.format(stop)}. ${running.length ? 'Pause every campaign now.' : 'No campaign is marked as running.'}`);
-  else if (spent >= cap && cap) alerts.push(`Spending is ${dollars.format(spent)}. That reaches the limit of ${dollars.format(cap)}.`);
+  else if (spent && spent >= cap) alerts.push(`Spending is ${dollars.format(spent)}. That reaches the limit of ${dollars.format(cap)}.`);
   else if (watch !== undefined && spent >= watch) alerts.push(`Spending is ${dollars.format(spent)}. Read it each day from ${dollars.format(watch)}.`);
   for (const row of running) {
-    if (row.ends < today) { alerts.push(`${row.name} ended on ${showDay(row.ends)}, but it is still marked as running.`); continue; }
+    if (row.ends < today) alerts.push(`${row.name} ended on ${showDay(row.ends)}, but it is still marked as running.`);
     const used = last.get(row.id)?.spend ?? 0;
-    if (row.cap && used >= row.cap) alerts.push(`${row.name}: spending is ${dollars.format(used)}. That reaches its total budget of ${dollars.format(row.cap)}.`);
+    if (row.cap !== undefined && used && used >= row.cap) alerts.push(`${row.name}: spending is ${dollars.format(used)}. That reaches its total budget of ${dollars.format(row.cap)}.`);
     const verdict = judgeCampaign(row, last.get(row.id));
     if (verdict?.act) alerts.push(`${row.name}: ${verdict.note}`);
     const since = last.has(row.id) ? dayIn(zone, Date.parse(last.get(row.id).at)) : row.starts;
@@ -240,31 +235,31 @@ function campaignTable(plan, last) {
   return `<table class="ads"><thead><tr><th scope="col">Campaign</th><th scope="col">spent</th><th scope="col">downloads</th><th scope="col">taps</th><th scope="col">views</th></tr></thead><tbody>${rows}</tbody></table>${[...last.values()].some(row => row.downloads === null) ? '<p class="note after">A ? means the ad site does not show the downloads yet.</p>' : ''}`;
 }
 
-const start = (channel, action) => `<form method="post" action="${PAGE}" class="admin-form"><input type="hidden" name="channel" value="${channel}"><input type="hidden" name="action" value="${action}">`;
+const start = (seen, action, channel = '') => `<form method="post" action="${PAGE}" class="admin-form"><input type="hidden" name="seen" value="${seen}"><input type="hidden" name="action" value="${action}">${channel && `<input type="hidden" name="channel" value="${channel}">`}`;
 const field = (label, input) => `<label><span>${label}</span>${input}</label>`;
 const drawer = (title, body) => body ? `<details class="admin-drawer"><summary>${title}</summary>${body}</details>` : '';
 const list = rows => rows.length ? `<ul>${rows.map(row => `<li>${row}</li>`).join('')}</ul>` : '';
 
-function taskList(plan, today) {
+function taskList(plan, today, seen) {
   const open = plan.tasks.filter(row => row.status === 'open').sort((a, b) => (a.date || '9') < (b.date || '9') ? -1 : 1);
   if (!open.length) return '<p class="empty">No open task.</p>';
-  return `<ul class="tasks">${open.map(row => `<li><div><b>${escape(row.title)}</b><span class="note sub">${row.date ? `${showDay(row.date)}${row.date < today ? ', late' : row.date === today ? ', today' : ''}` : 'No date'} · ${OWNER_NAMES[row.owner]}${row.note ? ` · ${escape(row.note)}` : ''}</span></div>${start(plan.channel, 'task')}<input type="hidden" name="task" value="${escape(row.id)}"><button type="submit" aria-label="Mark done: ${escape(row.title)}">Done</button></form></li>`).join('')}</ul>`;
+  return `<ul class="tasks">${open.map(row => `<li><div><b>${escape(row.title)}</b><span class="note sub">${row.date ? `${showDay(row.date)}${row.date < today ? ', late' : row.date === today ? ', today' : ''}` : 'No date'} · ${OWNER_NAMES[row.owner]}${row.note ? ` · ${escape(row.note)}` : ''}</span></div>${start(seen, 'task', plan.channel)}<input type="hidden" name="task" value="${escape(row.id)}"><button type="submit" aria-label="Mark done: ${escape(row.title)}">Done</button></form></li>`).join('')}</ul>`;
 }
 
-function forms({ plan, version, history }, last) {
-  const live = plan.campaigns.filter(row => ['running', 'paused'].includes(row.status));
-  const reading = live.length ? `<p class="note after">Copy the totals since each campaign started. Leave a campaign empty to skip it. Leave downloads empty if the ad site does not show them.</p>${start(plan.channel, 'reading')}${live.map(row => {
+function forms({ plan, version, history }, last, seen) {
+  const live = plan.campaigns.filter(row => !['draft', 'waiting'].includes(row.status));
+  const reading = live.length ? `<p class="note after">Copy the totals since each campaign started. Leave a campaign empty to skip it. Leave downloads empty if the ad site does not show them.</p>${start(seen, 'reading', plan.channel)}${live.map(row => {
     const before = last.get(row.id);
     const input = (name, label, mode) => field(label, `<input type="text" name="${name}:${escape(row.id)}" inputmode="${mode}" autocomplete="off" placeholder="${before && before[name] !== null ? before[name] : ''}">`);
     return `<fieldset><legend>${escape(row.name)}</legend>${input('spend', 'Spent, $', 'decimal')}${input('views', 'Views', 'numeric')}${input('taps', 'Taps', 'numeric')}${input('downloads', 'Downloads', 'numeric')}</fieldset>`;
   }).join('')}<button type="submit">Save the reading</button></form>` : '';
-  const change = plan.campaigns.length ? `<p class="note after">First make the change on the ad site. This form only records it.</p>${start(plan.channel, 'campaign')}${field('Campaign', `<select name="campaign">${plan.campaigns.map(row => `<option value="${escape(row.id)}">${escape(row.name)}</option>`).join('')}</select>`)}${field('New status', `<select name="status"><option value="">No change</option>${CAMPAIGN_STATES.map(value => `<option value="${value}">${STATE_NAMES[value]}</option>`).join('')}</select>`)}${field('New daily budget, $ (empty for no change)', '<input type="text" name="daily" inputmode="decimal" autocomplete="off">')}<button type="submit">Record the change</button></form>` : '';
+  const change = plan.campaigns.length ? `<p class="note after">First make the change on the ad site. This form only records it.</p>${start(seen, 'campaign', plan.channel)}${field('Campaign', `<select name="campaign">${plan.campaigns.map(row => `<option value="${escape(row.id)}">${escape(row.name)}</option>`).join('')}</select>`)}${field('New status', `<select name="status"><option value="">No change</option>${CAMPAIGN_STATES.map(value => `<option value="${value}">${STATE_NAMES[value]}</option>`).join('')}</select>`)}${field('New daily budget, $ (empty for no change)', '<input type="text" name="daily" inputmode="decimal" autocomplete="off">')}<button type="submit">Record the change</button></form>` : '';
   const older = history.filter(row => row.version !== version);
   return [
     drawer('Add a reading', reading),
     drawer('Record a campaign change', change),
-    drawer('Add a note or a decision', `${start(plan.channel, 'note')}${field('Note', '<textarea name="note" rows="3" maxlength="1000" required></textarea>')}<button type="submit">Save the note</button></form>`),
-    drawer('Restore an earlier version', older.length ? `<p class="note after">Use this to correct a mistake. The current version stays in the list.</p>${start(plan.channel, 'restore')}${field('Version', `<select name="version">${older.map(row => `<option value="${row.version}">${row.version}. ${escape(row.change)} (${row.saved_at.slice(0, 16).replace('T', ' ')} UTC)</option>`).join('')}</select>`)}<button type="submit">Restore this version</button></form>` : ''),
+    drawer('Add a note or a decision', `${start(seen, 'note', plan.channel)}${field('Note', '<textarea name="note" rows="3" maxlength="1000" required></textarea>')}<button type="submit">Save the note</button></form>`),
+    drawer('Restore an earlier version', older.length ? `<p class="note after">Use this to correct a mistake. The current version stays in the list.</p>${start(seen, 'restore', plan.channel)}${field('Version', `<select name="version">${older.map(row => `<option value="${row.version}">${row.version}. ${escape(row.change)} (${row.saved_at.slice(0, 16).replace('T', ' ')} UTC)</option>`).join('')}</select>`)}<button type="submit">Restore this version</button></form>` : ''),
   ].join('');
 }
 
@@ -280,24 +275,24 @@ function reference(plan) {
   ].join('');
 }
 
-function channelSection(saved, today, zone) {
+function channelSection(saved, today, zone, seen) {
   const { plan } = saved;
   const last = latestReadings(plan);
-  const spent = sum([...last.values()], 'spend');
+  const spent = spentIn([...last.values()]);
   const idle = plan.state === 'running' && !plan.campaigns.some(row => row.status === 'running');
   const newest = [...last.values()].map(row => row.at).sort((a, b) => Date.parse(b) - Date.parse(a))[0];
-  const note = [plan.state_note, plan.resume_when, newest ? `Last reading ${showDay(dayIn(zone, Date.parse(newest)))}.` : 'No reading yet.'].filter(Boolean).join(' ');
+  const note = [plan.state_note, plan.resume_when && `Starts when: ${plan.resume_when}`, newest ? `Last reading ${showDay(dayIn(zone, Date.parse(newest)))}.` : 'No reading yet.'].filter(Boolean).join(' ');
   return `<section class="wide"><h2>${escape(plan.name)}: ${idle ? 'no campaign is running' : STATE_NAMES[plan.state].toLowerCase()}</h2><p class="note">${escape(note)}</p>${budgetBar(plan, spent)}${campaignTable(plan, last)}
 ${plan.links.length ? `<div class="bar-links">${plan.links.map(row => `<a class="pill" href="${escape(row.url)}" rel="noreferrer">${escape(row.label)}</a>`).join('')}</div>` : ''}
-<h2 class="next">What happens next</h2>${taskList(plan, today)}
-${forms(saved, last)}${reference(plan)}</section>`;
+<h2 class="next">What happens next</h2>${taskList(plan, today, seen)}
+${forms(saved, last, seen)}${reference(plan)}</section>`;
 }
 
-const importForm = hasPlans => `<section class="wide"><h2>Move the plan</h2><p class="note">In the market research dashboard, open Ads and select <b>Copy the ads plan</b>. Paste it here. Readings, notes and finished tasks on this page stay.</p>
-${hasPlans ? `<div class="bar-links"><a class="pill" href="${PAGE}&amp;export=json">Download the ads plan (JSON)</a></div>` : ''}
-<form method="post" action="${PAGE}" class="admin-form"><input type="hidden" name="action" value="import">
+const importForm = seen => `<section class="wide"><h2>Move the plan</h2><p class="note">In the market research dashboard, open Ads and select <b>Copy the ads plan</b>. Paste it here. Readings, notes and finished tasks on this page stay.</p>
+${seen ? `<div class="bar-links"><a class="pill" href="${PAGE}&amp;export=json">Download the ads plan (JSON)</a></div>` : ''}
+${start(seen, 'import')}
 ${field('Ads plan (JSON)', '<textarea name="plans" rows="6" required spellcheck="false"></textarea>')}
-<label class="check-row"><input type="checkbox" name="replace" value="yes"><span>Use the limits, budgets and statuses from the file if they are different here.</span></label>
+<label class="check-row"><input type="checkbox" name="replace" value="yes"><span>Use the file where it is different. It can change limits, approval, campaigns, dates, stop rules and readings here.</span></label>
 <button type="submit">Import the plan</button></form></section>`;
 
 export async function renderAds({ request, env, nav, notice = '' }) {
@@ -316,20 +311,21 @@ ${body}
     console.error('ads read failed', error.message);
     return page('<section class="wide"><h2>The ads plan could not be read</h2><p class="note">Try again later. If this is a new setup, run <code>functions/ads-schema.sql</code> in the D1 console.</p></section>', 503);
   }
-  if (!saved.length) return page(`<section class="wide"><h2>No ads plan yet</h2><p class="empty">Import the plan below to start.</p></section>${importForm(false)}`);
+  if (!saved.length) return page(`<section class="wide"><h2>No ads plan yet</h2><p class="empty">Import the plan below to start.</p></section>${importForm('')}`);
 
+  const seen = seenIn(saved);
   const readings = saved.flatMap(one => [...latestReadings(one.plan).values()]);
   const counted = readings.filter(row => row.downloads !== null);
   const downloads = sum(counted, 'downloads');
   const tiles = [
-    [readings.length ? dollars.format(sum(readings, 'spend')) : '–', `spent of ${dollars.format(saved.filter(one => one.plan.money.approval === 'approved').reduce((total, one) => total + one.plan.money.cap, 0))} approved`],
+    [readings.length ? dollars.format(spentIn(readings)) : '–', `spent of ${dollars.format(saved.filter(one => one.plan.money.approval === 'approved').reduce((total, one) => total + one.plan.money.cap, 0))} approved`],
     [counted.length ? number.format(downloads) : '–', counted.length < readings.length ? 'downloads (some are not shown yet)' : 'downloads from ads'],
-    [downloads ? dollars.format(sum(counted, 'spend') / downloads) : '–', 'for each download'],
+    [downloads ? dollars.format(spentIn(counted) / downloads) : '–', 'for each download'],
     [readings.length ? number.format(sum(readings, 'taps')) : '–', 'taps'],
   ].map(([value, label]) => `<div><b>${value}</b><span>${label}</span></div>`).join('');
   const alerts = saved.flatMap(one => alertsFor(one.plan, latestReadings(one.plan), today, zone).map(alert => `<b>${escape(one.plan.name)}.</b> ${escape(alert)}`));
   return page(`<section class="wide"><div class="tiles">${tiles}</div></section>
 <section class="wide"><h2>Needs attention now</h2>${list(alerts) || '<p class="empty">Nothing needs attention now.</p>'}</section>
-${saved.map(one => channelSection(one, today, zone)).join('\n')}
-${importForm(true)}`);
+${saved.map(one => channelSection(one, today, zone, seen)).join('\n')}
+${importForm(seen)}`);
 }
