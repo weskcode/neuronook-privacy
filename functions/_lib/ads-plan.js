@@ -199,7 +199,7 @@ export function planDifferences(stored, incoming) {
       if (row.status !== 'ended') found.push(`${row.name} is not in the file`);
       continue;
     }
-    for (const [key, label] of [['status', 'status'], ['daily', 'daily budget'], ['cap', 'total budget'], ['starts', 'start'], ['ends', 'end'], ['pause_after_taps', 'taps before a pause']]) compare(`${row.name} ${label}`, row[key], after[key]);
+    for (const [key, label] of [['status', 'status'], ['daily', 'daily budget'], ['cap', 'total budget'], ['bid', 'bid'], ['starts', 'start'], ['ends', 'end'], ['pause_after_taps', 'taps before a pause']]) compare(`${row.name} ${label}`, row[key], after[key]);
     for (const [key, label] of [['after_spend', 'spending before the stop rule'], ['max_cost', 'most for each download']]) compare(`${row.name} ${label}`, row.stop?.[key], after.stop?.[key]);
   }
   for (const row of missingFrom(incoming.campaigns, stored.campaigns)) {
@@ -207,6 +207,15 @@ export function planDifferences(stored, incoming) {
     found.push(`${row.name} is new in the file: ${row.status}, ${budgets || 'no budget'}`);
   }
   for (const row of compareReadings(stored, incoming).clashes) found.push(`the ${next.get(row.campaign)?.name ?? row.campaign} reading at ${row.at} does not agree with the file`);
-  for (const row of missingFrom(stored.tasks, incoming.tasks)) if (row.status === 'open') found.push(`the open task "${row.title}" is not in the file`);
+  const tasks = new Map(incoming.tasks.map(row => [row.id, row]));
+  for (const row of stored.tasks.filter(one => one.status === 'open')) {
+    const after = tasks.get(row.id);
+    if (!after) found.push(`the open task "${row.title}" is not in the file`);
+    else for (const [key, label] of [['status', 'status'], ['date', 'date']]) compare(`the task "${row.title}" ${label}`, row[key] || undefined, after[key] || undefined);
+  }
+  for (const [name, what, title] of [['rules', 'rule', 'when'], ['gated', 'approval item', 'title']]) {
+    const kept = new Set(incoming[name].map(row => JSON.stringify(row)));
+    for (const row of stored[name]) if (!kept.has(JSON.stringify(row))) found.push(`the ${what} "${row[title]}" is changed or not in the file`);
+  }
   return found;
 }

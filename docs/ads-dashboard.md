@@ -24,11 +24,15 @@ The plan holds campaigns, budgets, stop rules, readings, tasks, notes and links.
 
 An import keeps the readings, notes and finished tasks that are already on the page. The page saves nothing and lists the differences if the file does one of these:
 
-- It changes a limit, an approval, a date, a status, a budget or a stop rule.
-- It adds or removes a campaign, or removes an open task.
+- It changes a limit, an approval, a date, a status, a budget, a bid or a stop rule.
+- It adds or removes a campaign.
+- It closes, moves or removes an open task.
+- It changes or removes a rule or an approval item.
 - It has a reading that does not agree with a reading on the page.
 
 Tick the box to accept the file. A campaign that is not in the file, but has readings, then stays on the page as ended. The version before the import stays in the list, so you can restore it.
+
+A plan with more than about 1,000 readings can need more than 10 ms of processor time to import. That is the limit for each request on the free Cloudflare plan. If an import fails with a Cloudflare error, remove old readings from the file.
 
 Each form works only for the version that it was made from. If you refresh after a save, or use an old tab, the page saves nothing and shows the current plan.
 

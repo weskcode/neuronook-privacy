@@ -245,6 +245,9 @@ test('the page says what needs attention', async () => {
     const attention = html.slice(html.indexOf('Needs attention now'), html.indexOf('Example channel: '));
     assert.match(attention, expected);
   }
+  const outside = database();
+  await load(outside, plan({ money: { currency: 'USD', cap: 50, approval: 'not_approved' } }));
+  assert.match(await show(outside), /<b>\$3\.00<\/b><span>spent, and \$3\.00 of it is not approved/);
   const fine = database();
   await load(fine, plan({ readings: [{ ...plan().readings[0], spend: 12, downloads: 6 }] }));
   assert.match(await show(fine), /Nothing needs attention now[\s\S]*Inside the limit of \$2\.00/);
@@ -338,7 +341,29 @@ test('an import lists every guard and campaign that it changes before it saves',
   await refuse({ window: { from: dayAt(-6), to: dayAt(90) } }, 'Example channel last day:');
   await refuse({ tasks: [] }, 'the open task "Read the numbers" is not in the file');
   await refuse({ readings: [{ ...plan().readings[0], spend: 1 }] }, 'the Campaign One reading at', 'does not agree with the file');
+  const [task] = plan().tasks;
+  await refuse({ tasks: [{ ...task, status: 'done' }] }, 'the task "Read the numbers" status: open here, done in the file');
+  await refuse({ tasks: [{ ...task, date: dayAt(60) }] }, `the task "Read the numbers" date: ${dayAt(3)} here, ${dayAt(60)} in the file`);
+  await refuse({ tasks: [{ ...task, date: null }] }, `date: ${dayAt(3)} here, none in the file`);
+  await refuse({ campaigns: [{ ...one, bid: '$9 at most' }, two] }, 'Campaign One bid: none here, $9 at most in the file');
+  await refuse({ rules: [] }, 'the rule "Spending reaches $40." is changed or not in the file');
   assert.equal(db.versions().length, 1);
+});
+
+test('an import lists a removed approval item, and new rows need no question', async () => {
+  const db = database();
+  await load(db, plan({ gated: [{ title: 'Spend more' }] }));
+  assert.match((await load(db)).notice, /the approval item "Spend more" is changed or not in the file/);
+  const more = plan({ gated: [{ title: 'Spend more' }, { title: 'Add a country' }], rules: [...plan().rules, { when: 'A', then: 'B' }], tasks: [...plan().tasks, { id: 'new', title: 'New', owner: 'agent', status: 'open' }] });
+  assert.equal((await load(db, more)).status, 200);
+  assert.equal(last(db).tasks.length, 2);
+});
+
+test('the newest version is found without a read of each large plan', () => {
+  const { sqlite } = database();
+  const columns = sqlite.prepare('PRAGMA table_info(ad_plans)').all().map(row => row.name);
+  assert.equal(columns.at(-1), 'body');
+  assert.doesNotThrow(() => sqlite.prepare('SELECT rowid FROM ad_plans').all());
 });
 
 test('an accepted import keeps page readings and finished tasks, also for a campaign that left the file', async () => {
@@ -399,6 +424,8 @@ test('an earlier version can be restored and nothing is lost', async () => {
   assert.match(await show(db), /<option value="1">1\. Imported a plan/);
   assert.match((await send(db, { action: 'restore', channel: 'apple', version: '1' })).notice, /Restored version 1/);
   assert.equal(last(db).readings.length, 1);
+  assert.equal(last(db).updated, dayAt(0));
+  assert.match((await load(db, plan({ updated: dayAt(-1) }))).notice, /was updated/);
   assert.equal(db.versions().length, 3);
   assert.equal(db.versions()[1].plan.readings.length, 2);
   for (const version of ['99', '0', 'x', '']) assert.equal((await send(db, { action: 'restore', channel: 'apple', version })).status, 400);

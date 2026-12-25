@@ -146,11 +146,11 @@ export async function handleAdsPost({ request, env, now = new Date() }) {
         edit = { plan: JSON.parse(old.body), change: `Restored version ${version}` };
       } else if (Object.hasOwn(edits, action)) {
         edit = edits[action](target.plan, form, action === 'reading' ? now : today);
-        if (edit) edit.plan = { ...edit.plan, updated: today > target.plan.updated ? today : target.plan.updated };
       } else {
         return { status: 400, notice: 'Unknown action.' };
       }
-      saves = edit ? [{ plan: cleanPlan(edit.plan, now), version: target.version + 1, change: edit.change }] : [];
+      const updated = today > target.plan.updated ? today : target.plan.updated;
+      saves = edit ? [{ plan: cleanPlan({ ...edit.plan, updated }, now), version: target.version + 1, change: edit.change }] : [];
     }
     if (!saves.length) return { status: 200, notice: 'Nothing changed. This was already saved.' };
     await env.ADS_DB.batch(saves.map(one => saveStatement(env.ADS_DB, one, now.toISOString())));
@@ -317,8 +317,10 @@ ${body}
   const readings = saved.flatMap(one => [...latestReadings(one.plan).values()]);
   const counted = readings.filter(row => row.downloads !== null);
   const downloads = sum(counted, 'downloads');
+  const [approved, unapproved] = ['approved', 'not_approved'].map(state => saved.filter(one => one.plan.money.approval === state));
+  const outside = spentIn(unapproved.flatMap(one => [...latestReadings(one.plan).values()]));
   const tiles = [
-    [readings.length ? dollars.format(spentIn(readings)) : '–', `spent of ${dollars.format(saved.filter(one => one.plan.money.approval === 'approved').reduce((total, one) => total + one.plan.money.cap, 0))} approved`],
+    [readings.length ? dollars.format(spentIn(readings)) : '–', outside ? `spent, and ${dollars.format(outside)} of it is not approved` : `spent of ${dollars.format(approved.reduce((total, one) => total + one.plan.money.cap, 0))} approved`],
     [counted.length ? number.format(downloads) : '–', counted.length < readings.length ? 'downloads (some are not shown yet)' : 'downloads from ads'],
     [downloads ? dollars.format(spentIn(counted) / downloads) : '–', 'for each download'],
     [readings.length ? number.format(sum(readings, 'taps')) : '–', 'taps'],
