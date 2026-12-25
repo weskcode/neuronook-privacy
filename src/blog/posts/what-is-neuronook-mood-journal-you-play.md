@@ -4,7 +4,7 @@ seoTitle: "What Is NeuroNook? The Mood Journal You Play"
 description: NeuroNook is a private mood journal for iPhone and iPad. Answer nine short questions a day with small construction games, and build a street of houses.
 date: 2026-11-15
 updated: 2026-12-24
-keywords: NeuroNook, NeuroNook app, NeuroNook Mood Journal, what is NeuroNook, mood journal iPhone, daily check-in app, private mood journal
+keywords: NeuroNook, NeuroNook app, what is NeuroNook, mood journal iPhone, daily check-in app, private mood journal
 ct: note-what-is
 related:
   - gamified-mood-journal-what-helps

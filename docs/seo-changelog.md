@@ -30,6 +30,7 @@ One line per change: what changed, the query it aims at, and the result when the
 | 2026-12-24 | New guide: get back into journaling | how to get back into journaling | | |
 | 2026-12-24 | `/about/` facts table for writers, with links to the main pages | brand queries | | |
 | 2026-12-24 | "Read next" follows the topic (`related` in the front matter), and notes show their updated date | all notes | | |
+| 2026-12-24 | About page says Wesley designed and built NeuroNook alone | who made NeuroNook | | |
 
 ## Rank checks
 

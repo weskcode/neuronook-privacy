@@ -137,13 +137,18 @@ test('check-site rejects protocol-relative addresses, inline styles and old app 
     [html.replace('</main>', 'Needs iOS&nbsp;18.2 or later.</main>'), /"iOS 18\.2" does not match minimumOS/],
     [html.replace('</main>', 'Plus costs $3.99 a month.</main>'), /"\$3\.99 a month" does not match the Plus prices/],
     [html.replace('</main>', 'Plus costs $4.99 a year.</main>'), /"\$4\.99 a year" does not match the Plus prices/],
+    [html.replace('</main>', 'Plus costs $3.99 per month.</main>'), /"\$3\.99 per month" does not match the Plus prices/],
+    ...['The app is in English.', 'The app is only in English, for now.', 'Available in English only.', 'English only.'].map(text => [html.replace('</main>', `${text}</main>`), /language list does not match app\.json/]),
     [html.replace('</main>', 'In English, Spanish and Japanese.</main>'), /language list does not match app\.json/],
     [html.replace('</main>', 'NeuroNook: Mood Journal</main>'), /old App Store name/],
     [html.replace('</main>', 'Plus adds 27 more mini-games.</main>'), /"27 more mini-games" does not match miniGames/],
     [html.replace('</main>', 'It has 12 free mini-games.</main>'), /"12 free mini-games" does not match miniGames/],
     [html.replace('</main>', 'Coming in version 1.1.</main>'), /without a version number/],
+    [html.replace('</main>', 'Open **Settings**.</main>'), /raw Markdown bold marks/],
     [html.replace('</main>', 'Email weskcode@duck.com.</main>'), /old contact email/],
   ];
+  writeFileSync(page, html.replace('</main>', 'Plus costs $4.99 per month or $34.99/year.</main>'));
+  assert.equal(check().status, 0, check().stderr);
   for (const [broken, message] of cases) {
     assert.notEqual(broken, html);
     writeFileSync(page, broken);

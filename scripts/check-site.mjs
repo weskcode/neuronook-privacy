@@ -50,7 +50,7 @@ const checkAppFacts = (file, source) => {
   for (const [found, version] of text.matchAll(/\b(?:iOS|iPadOS) (\d+(?:\.\d+)*)/g)) {
     assert.equal(version.replace(/\.0$/, ''), app.minimumOS, `${file}: "${found}" does not match minimumOS in app.json`);
   }
-  for (const [found, price, period] of text.matchAll(/(\$\d+(?:\.\d+)?)(?: a (month|year))?/g)) {
+  for (const [found, price, period] of text.matchAll(/(\$\d+(?:\.\d+)?)(?:(?: a | per | ?\/ ?)(month|year))?/g)) {
     assert.equal(price, { month: app.plus.monthly, year: app.plus.yearly }[period], `${file}: "${found}" does not match the Plus prices in app.json`);
   }
   const { free, plus } = app.miniGames;
@@ -58,6 +58,7 @@ const checkAppFacts = (file, source) => {
     const allowed = !tier ? [free, plus, free + plus] : /free/i.test(tier) ? [free] : [plus];
     assert(allowed.includes(Number(count)), `${file}: "${found}" does not match miniGames in app.json`);
   }
+  assert(!/\b(?:(?:is|only|available) in English\b(?!, Spanish)|English[- ]only\b)/i.test(text), `${file}: language list does not match app.json, expected "${languageList}"`);
   if (app.languages.filter(({ name }) => text.includes(name)).length > 1) {
     assert(text.includes(languageList), `${file}: language list does not match app.json, expected "${languageList}"`);
   }
@@ -106,6 +107,7 @@ for (const file of [...pages, ...variants]) {
   assert(!/gmail\.com/i.test(html), `${file}: private contact address`);
   // The app repository generates the changelog text, which names old versions on purpose.
   checkAppFacts(file, file === 'changelog/index.html' ? html.replace(/<main[\s\S]*<\/main>/, '') : html);
+  assert(!/\*\*[^*<>\n]+\*\*/.test(html), `${file}: raw Markdown bold marks`);
   const storeLinks = [...html.matchAll(/href="(https:\/\/apps\.apple\.com\/[^"]*id6745560129[^"]*)"/g)].map(match => match[1].replaceAll('&amp;', '&'));
   const [campaign, ...extraCampaigns] = new Set(storeLinks.map(link => new URL(link).searchParams.get('ct')));
   assert(/^[a-z0-9-]{1,30}$/.test(campaign || '') && !extraCampaigns.length, `${file}: App Store links need one campaign name per page`);
