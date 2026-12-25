@@ -53,7 +53,7 @@ const checkAppFacts = (file, source) => {
     const allowed = !tier ? [free, plus, free + plus] : /free/i.test(tier) ? [free] : [plus];
     assert(allowed.includes(Number(count)), `${file}: "${found}" does not match miniGames in app.json`);
   }
-  assert(!/\b(?:is|only) in English\b(?!, )/.test(text), `${file}: language list does not match app.json, expected "${languageList}"`);
+  assert(!/\b(?:(?:is|only|available) in English\b(?!, Spanish)|English[- ]only\b)/i.test(text), `${file}: language list does not match app.json, expected "${languageList}"`);
   if (app.languages.filter(({ name }) => text.includes(name)).length > 1) {
     assert(text.includes(languageList), `${file}: language list does not match app.json, expected "${languageList}"`);
   }
