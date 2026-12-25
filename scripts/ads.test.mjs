@@ -344,6 +344,7 @@ test('an import lists every guard and campaign that it changes before it saves',
   const [task] = plan().tasks;
   await refuse({ tasks: [{ ...task, status: 'done' }] }, 'the task "Read the numbers" status: open here, done in the file');
   await refuse({ tasks: [{ ...task, date: dayAt(60) }] }, `the task "Read the numbers" date: ${dayAt(3)} here, ${dayAt(60)} in the file`);
+  await refuse({ tasks: [{ ...task, title: 'Something else' }] }, 'the task "Read the numbers" words: Read the numbers here, Something else in the file');
   await refuse({ tasks: [{ ...task, date: null }] }, `date: ${dayAt(3)} here, none in the file`);
   await refuse({ campaigns: [{ ...one, bid: '$9 at most' }, two] }, 'Campaign One bid: none here, $9 at most in the file');
   await refuse({ rules: [] }, 'the rule "Spending reaches $40." is changed or not in the file');

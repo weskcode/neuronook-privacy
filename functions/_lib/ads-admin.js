@@ -292,7 +292,7 @@ const importForm = seen => `<section class="wide"><h2>Move the plan</h2><p class
 ${seen ? `<div class="bar-links"><a class="pill" href="${PAGE}&amp;export=json">Download the ads plan (JSON)</a></div>` : ''}
 ${start(seen, 'import')}
 ${field('Ads plan (JSON)', '<textarea name="plans" rows="6" required spellcheck="false"></textarea>')}
-<label class="check-row"><input type="checkbox" name="replace" value="yes"><span>Use the file where it is different. It can change limits, approval, campaigns, dates, stop rules and readings here.</span></label>
+<label class="check-row"><input type="checkbox" name="replace" value="yes"><span>Use the file where it is different. It can change limits, approval, campaigns, bids, dates, rules, approval items, open tasks and readings here.</span></label>
 <button type="submit">Import the plan</button></form></section>`;
 
 export async function renderAds({ request, env, nav, notice = '' }) {

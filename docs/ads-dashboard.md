@@ -26,7 +26,7 @@ An import keeps the readings, notes and finished tasks that are already on the p
 
 - It changes a limit, an approval, a date, a status, a budget, a bid or a stop rule.
 - It adds or removes a campaign.
-- It closes, moves or removes an open task.
+- It closes, moves, rewords or removes an open task.
 - It changes or removes a rule or an approval item.
 - It has a reading that does not agree with a reading on the page.
 

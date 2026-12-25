@@ -211,7 +211,7 @@ export function planDifferences(stored, incoming) {
   for (const row of stored.tasks.filter(one => one.status === 'open')) {
     const after = tasks.get(row.id);
     if (!after) found.push(`the open task "${row.title}" is not in the file`);
-    else for (const [key, label] of [['status', 'status'], ['date', 'date']]) compare(`the task "${row.title}" ${label}`, row[key] || undefined, after[key] || undefined);
+    else for (const [key, label] of [['title', 'words'], ['status', 'status'], ['date', 'date']]) compare(`the task "${row.title}" ${label}`, row[key] || undefined, after[key] || undefined);
   }
   for (const [name, what, title] of [['rules', 'rule', 'when'], ['gated', 'approval item', 'title']]) {
     const kept = new Set(incoming[name].map(row => JSON.stringify(row)));
